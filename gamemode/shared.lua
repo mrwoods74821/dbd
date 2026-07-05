@@ -1,0 +1,44 @@
+GM.Name = "Dead By Daylight"
+GM.Author = "dayflare"
+GM.Version = "0.2"
+
+DeriveGamemode("sandbox")
+
+TEAM_SURVIVOR = 1
+TEAM_KILLER = 2
+TEAM_SPECTATOR = 3
+
+function GM:CreateTeams()
+    team.SetUp(TEAM_SURVIVOR, "Survivors", Color(80, 150, 255), false)
+    team.SetUp(TEAM_KILLER, "Killer", Color(200, 40, 40), false)
+    team.SetUp(TEAM_SPECTATOR, "Spectators", Color(150, 150, 150), true)
+end
+
+GM.DBD_Killers = {
+    "npc_drg_dbdtrapper",
+    "npc_drg_dbdhillbilly",
+    "npc_drg_dbdwraith",
+    "npc_drg_dbdnurse",
+}
+
+GM.DBD_Survivors = {
+    "npc_drg_dbd_s01_dwight",
+    "npc_drg_dbd_s02_meg",
+    "npc_drg_dbd_s03_claudette",
+    "npc_drg_dbd_s04_jake",
+    "npc_drg_dbd_s05_nea",
+}
+
+GM.DBD_GeneratorModel = "models/dbd/interactable_objects/generator/generator_ref.mdl"
+
+ROUND_WAITING = 0
+ROUND_PREP = 1
+ROUND_ACTIVE = 2
+ROUND_ENDED = 3
+
+WIN_NONE = 0
+WIN_SURVIVOR = 1
+WIN_KILLER = 2
+WIN_DRAW = 3
+
+DBD_GEN_MAX = 7

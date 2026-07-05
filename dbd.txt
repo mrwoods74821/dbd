@@ -1,0 +1,7 @@
+"dbd"
+{
+    "base"       "base"
+    "title"      "Dead By Daylight"
+    "author"     "elijah"
+    "menusystem" "1"
+}

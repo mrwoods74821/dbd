@@ -1,0 +1,14 @@
+# Compiled Lua cache
+*.lua.bin
+
+# GMod data cache
+data/cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor backups
+*.bak
+*.swp
+*~
