@@ -129,7 +129,7 @@ ENT.DeathDropHeight = 420
 ENT.JumpHeight = 68
 
 -- Movement --
-ENT.DefaultRunSpeed = 350 -- Was 210 as 4.0 m/s (280 by request, cause Jmar's DBD killers in Gmod are faster by default)
+ENT.DefaultRunSpeed = 280 -- Slower than all killers (308-322); was 350 which made survivors faster than killers
 ENT.DefaultWalkSpeed = ENT.DefaultRunSpeed * 0.565
 ENT.DefaultCrouchSpeed = ENT.DefaultRunSpeed * 0.2825
 ENT.DefaultCrawlSpeed = ENT.DefaultRunSpeed * 0.175

@@ -444,10 +444,12 @@ hook.Add( "HUDPaint", "DBDsingularity_PossessorPowerStuff", function()
 	setvalue = setvalue/maxvalue
 	if bottbl[bot:GetClass()] then
 	
-	surface.SetTexture(DBDIcon("overlays/dbdsingularity/dbdsingularity_icon")) 
+	if CurTime() > dispcd then
+	surface.SetTexture(DBDIcon("overlays/dbdtrapper/dbdtrapper_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	end
 
 	------- pod Count -------
 	surface.SetFont( "HudNumbers" ) 
@@ -2466,14 +2468,14 @@ hook.Add( "HUDPaint", "DBDTrapper_PossessorPowerStuff", function()
 	local maxvalue =  8
 	local setvalue = bot:GetNWInt('DBDTrapper_SetTime',0)*1000
 	setvalue = setvalue/maxvalue
-
-
 	if bottbl[bot:GetClass()] then
 	
 	surface.SetTexture(DBDIcon("overlays/dbdtrapper/dbdtrapper_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+
+
 
 
 	-------------------- Cloak Bar ---------------------------------------------
@@ -4460,6 +4462,8 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 	local bottbl = {npc_drg_dbdwraith = true, npc_drg_dbdwraithteam = true}
 	if bottbl[bot:GetClass()] then
 	
+	local dispcd = bot:GetNWInt('DBDKiller_DispCD',0)
+
 	----------------- set values -------------
 	local maxuvalue =  7.5
 	local uncloakvalue = bot:GetNWInt('DBDWraith_UncloakTime',0)*1000
@@ -4479,8 +4483,8 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 
 	
 	------------------- Button Binding ----------------------------------------------	
-
 	
+	if CurTime() > dispcd then
 	
 	surface.SetTextColor( col.r, col.g, col.b )
 	surface.SetTextPos( scrw / 2 + boxW *0.1, scrh / 1.18  - boxH / 2 ) 
@@ -4499,6 +4503,8 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 		surface.SetTextPos( scrw / 2 + boxW *0.1, scrh / 1.18  - boxH / 2 ) 
 		surface.DrawText( "Cloak",true)
 		end
+	end
+
 	end
 
 	-------------------- Cloak Bar ---------------------------------------------

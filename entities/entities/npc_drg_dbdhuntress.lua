@@ -352,6 +352,10 @@ function ENT:SetCustomStats()
 	self:SetMaxHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 	self:SetHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 
+	self.RunSpeed = Creator:GetInfoNum( "dbd_huntress_speed", 308 )
+	self.WalkSpeed = self.RunSpeed
+	self.DefaultRunSpeed = self.RunSpeed
+
 	self.MeleeHitSpeedDecrease = Creator:GetInfoNum( "dbd_killer_wipespeed_decrease", 1 )
 	self.LungeSpeedAdd = Creator:GetInfoNum( "dbd_killer_lungespeedadd", 1 )
 	self.LungeTime = Creator:GetInfoNum( "dbd_killer_lungetime", 1 )
