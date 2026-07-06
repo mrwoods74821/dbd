@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture" "hud/survivornbs/status/T_UI_KillerEffect_K30_RGB"
+	"$translucent" "1"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+	"$color" "[0.5 3 3]"
+}

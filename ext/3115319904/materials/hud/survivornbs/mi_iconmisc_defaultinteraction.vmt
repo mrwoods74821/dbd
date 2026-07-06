@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "hud/survivornbs/iconMisc_defaultInteraction"
+	"$translucent" "1"
+}

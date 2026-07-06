@@ -1,0 +1,23 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/dbd/survivornbs/21zarina_kassir/T_USLegs01_BC"
+	"$bumpmap" "models/dbd/survivornbs/21zarina_kassir/T_USLegs01_N"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+	"$rimlight" "1"
+	"$rimlightexponent" "2"
+	"$rimlightboost" "0.2"
+
+	"$emissiveBlendEnabled" "1"
+	"$emissiveBlendStrength" "1"
+	"$emissiveBlendTexture" "models/dbd/survivornbs/21zarina_kassir/T_USLegs01_BC"
+	"$emissiveBlendBaseTexture" "models/dbd/survivornbs/21zarina_kassir/T_USLegs01_BDE_2048"
+	"$emissiveBlendFlowTexture" "vgui/white"
+	"$emissiveBlendTint" 	" [ 1 2 1 ] "
+	"$emissiveBlendScrollVector" " [ 0 0 ] "
+}

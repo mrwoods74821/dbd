@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$basetexture"		"hud/killicons/dbd/T_DBD_power_demogorgon"
+	"$vertexcolor" 		1
+	"$vertexalpha" 		1
+	"$nolod" 			1
+	"$additive"		1 // hldm style!
+}

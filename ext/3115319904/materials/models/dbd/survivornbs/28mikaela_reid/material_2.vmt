@@ -1,0 +1,22 @@
+"VertexLitGeneric"
+{
+	// Lambert material, used in the original game
+
+	"$basetexture" "models/dbd/survivornbs/28mikaela_reid/T_S28Torso01_BC"
+	"$bumpmap" "models/dbd/survivornbs/28mikaela_reid/T_S28Torso01_N"
+	"$alphatest" "1"
+	"$alphatestreference" "0.25"
+	"$allowalphatocoverage" "0"
+	"$nocull" "1"
+	"$no_draw" "1"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.01"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+	"$rimlight" "1"
+	"$rimlightexponent" "2"
+	"$rimlightboost" "0.2"
+}

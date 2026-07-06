@@ -1,0 +1,17 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/dbd/survivornbs/12detective_tapp/T_FSHat_Acc01_BC"
+	"$bumpmap" "models/dbd/survivornbs/12detective_tapp/T_FSHat_Acc01_N"
+
+	"$nocull" "1"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.01"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+	"$rimlight" "1"
+	"$rimlightexponent" "2"
+	"$rimlightboost" "0.2"
+}

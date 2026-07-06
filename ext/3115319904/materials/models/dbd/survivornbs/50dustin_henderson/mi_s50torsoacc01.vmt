@@ -1,0 +1,15 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/dbd/survivornbs/50dustin_henderson/T_S50TorsoAcc01_BC"
+	"$bumpmap" "models/dbd/survivornbs/50dustin_henderson/T_S50TorsoAcc01_N"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.01"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+	"$rimlight" "1"
+	"$rimlightexponent" "2"
+	"$rimlightboost" "0.2"
+}

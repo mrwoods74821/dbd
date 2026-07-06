@@ -1,0 +1,23 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/dbd/survivornbs/34vittorio_toscano/T_S34Torso00_BC"
+	"$bumpmap" "models/dbd/survivornbs/34vittorio_toscano/T_S34Torso00_N"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+	"$rimlight" "1"
+	"$rimlightexponent" "2"
+	"$rimlightboost" "0.2"
+
+	"$emissiveBlendEnabled" "1"
+	"$emissiveBlendStrength" "1"
+	"$emissiveBlendTexture" "models/dbd/survivornbs/34vittorio_toscano/T_S34Base_E"
+	"$emissiveBlendBaseTexture" "models/dbd/survivornbs/34vittorio_toscano/T_S34Torso00_BDE"
+	"$emissiveBlendFlowTexture" "models/dbd/survivornbs/34vittorio_toscano/T_S34Base_FLOW"
+	"$emissiveBlendTint" 	" [ 50 50 50 ] "
+	"$emissiveBlendScrollVector" " [ 0.01 0.01 ] "
+}

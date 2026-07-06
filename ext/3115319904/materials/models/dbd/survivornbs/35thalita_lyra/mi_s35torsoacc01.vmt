@@ -1,0 +1,17 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/dbd/survivornbs/35thalita_lyra/T_S35TorsoAcc01_BC"
+	"$bumpmap" "models/dbd/survivornbs/35thalita_lyra/T_S35TorsoAcc01_N"
+	"$alphatest" 1
+	"$allowalphatocoverage" 1
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+	"$rimlight" "1"
+	"$rimlightexponent" "2"
+	"$rimlightboost" "0.2"
+}

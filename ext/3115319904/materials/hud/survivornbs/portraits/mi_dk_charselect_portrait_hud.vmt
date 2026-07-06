@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "hud/survivornbs/portraits/T_DK_charSelect_portrait_HUD"
+	"$translucent" "1"
+}

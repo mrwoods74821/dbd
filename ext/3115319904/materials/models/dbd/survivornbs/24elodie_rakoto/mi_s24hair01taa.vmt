@@ -1,0 +1,22 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/dbd/survivornbs/24elodie_rakoto/T_CMM_S24Hair01_A"
+	"$bumpmap" "models/dbd/survivornbs/24elodie_rakoto/T_CMM_S24Hair01_N"
+	"$alphatest" 1
+	"$alphatestreference" 0.5
+	"$allowalphatocoverage" 0.9
+	"$nocull" 1
+
+	"$phong" "1"
+	"$phongexponent" "100"
+	"$phongboost" "0.025"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+	//"$rimlight" "1"
+	//"$rimlightexponent" "2"
+	//"$rimlightboost" "0.2"
+
+	// Some fix to Elodie's hair color
+	"$color2" "[0.2 0.2 0.2]"
+}

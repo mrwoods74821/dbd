@@ -1,0 +1,23 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/dbd/survivornbs/09feng_min/T_FMTorso01_BC"
+	"$bumpmap" "models/dbd/survivornbs/09feng_min/T_FMTorso01_N"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.01"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+	"$rimlight" "1"
+	"$rimlightexponent" "2"
+	"$rimlightboost" "0.2"
+
+	"$emissiveBlendEnabled" "1"
+	"$emissiveBlendStrength" "1"
+	"$emissiveBlendTexture" "vgui/white"
+	"$emissiveBlendBaseTexture" "models/dbd/survivornbs/09feng_min/T_FMTorso01_E"
+	"$emissiveBlendFlowTexture" "vgui/white"
+	"$emissiveBlendTint" 	" [ 1 1 1 ] "
+	"$emissiveBlendScrollVector" " [ 0 0 ] "
+}

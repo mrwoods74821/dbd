@@ -1,0 +1,11 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "vgui/white"
+	"$bumpmap" "models/dbd/survivornbs/13kate_denson/T_GSBracelette01_ACC01_N"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.01"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

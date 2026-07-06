@@ -1,0 +1,15 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/dbd/survivornbs/24elodie_rakoto/T_S24Legs01_BC"
+	"$bumpmap" "models/dbd/survivornbs/24elodie_rakoto/T_S24Legs01_N"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.025"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+	"$rimlight" "1"
+	"$rimlightexponent" "2"
+	"$rimlightboost" "0.2"
+}

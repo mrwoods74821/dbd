@@ -1,0 +1,12 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/dbd/interactable_objects/generator/generator02_bc"
+	"$surfaceprop" "metalpanel"
+	"$bumpmap" "models/dbd/interactable_objects/generator/generator02_n"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}
