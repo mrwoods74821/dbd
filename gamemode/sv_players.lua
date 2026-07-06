@@ -232,7 +232,10 @@ DBD_LAST_PRESS = DBD_LAST_PRESS or {}
 hook.Add("StartCommand", "DBD_InputFilter", function(ply, cmd)
     if not DBD_PLAYER_NPCS[ply] then return end
 
-    cmd:RemoveKey(IN_JUMP)
+    -- Killers can't jump (keeps them grounded); survivors need IN_JUMP to vault.
+    if DBD_NPC_ROLE[DBD_PLAYER_NPCS[ply]] == "killer" then
+        cmd:RemoveKey(IN_JUMP)
+    end
     cmd:RemoveKey(KEY_V)
 
     local prev = DBD_PREV_BUTTONS[ply] or {}

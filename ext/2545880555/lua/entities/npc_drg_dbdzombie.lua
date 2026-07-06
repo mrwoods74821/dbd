@@ -481,7 +481,7 @@ function ENT:PrepareMeleeAttack()
 	if !trace.HitWorld then
 	local seq = self:LookupSequence("Attack"..math.random(1,3))
 	local dur = self:SequenceDuration(seq) 
-	self.MeleeCD = CurTime() + 2.25
+	self.MeleeCD = CurTime() + 1.5
 	self.StunCD = CurTime() + 2.25
 	self:ResetSequenceInfo()
 	self:Custom_PlaySequence(seq)
@@ -753,4 +753,4 @@ end
 end
 -- DO NOT TOUCH --
 AddCSLuaFile()
-DrGBase.AddNextbot(ENT)
+DrGBase.AddNextbot(ENT)

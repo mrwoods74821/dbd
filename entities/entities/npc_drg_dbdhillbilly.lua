@@ -441,10 +441,10 @@ function ENT:SetCustomStats()
 
 	if Creator:GetInfoNum( "dbd_hillbilly_sprintpatrol", 1 ) == 0 then self.PatrolSprint = false else self.PatrolSprint = true end
 	
-	local lungespeed = self.LungeSpeedAdd*0.1
-	local meleedist = math.min(220,100+lungespeed)
-	meleedist = math.max(45,meleedist*self.LungeTime)
-	self.MeleeDist = math.min(225,meleedist)
+	local lungespeed = self.LungeSpeedAdd*0.5
+	local meleedist = math.min(350,100+lungespeed)
+	meleedist = math.max(100,meleedist*self.LungeTime)
+	self.MeleeDist = math.min(350,meleedist)
 	
 	end
 end
@@ -1189,7 +1189,7 @@ function ENT:ChainsawEndCode()
 	self.PowerCD = CurTime() + 2
 	self.MoveLimitCD = CurTime() + 1
 	self.BloodlustCD = CurTime() + 3 + self.BloodlustTime
-	self.MeleeCD = CurTime() + 2
+	self.MeleeCD = CurTime() + 1.5
 	self.DoorCheckCD = CurTime() + 1
 	self.CloseRangeCD = CurTime() + math.random(3,9)
 	self.CanMelee = true
@@ -1388,7 +1388,7 @@ end
 function ENT:MissMeleeAttack()
 	if CurTime() > self.EndMeleeCD and self.IsMeleeAttacking == true then
 	self:EndMeleeAttack()
-	self.MeleeCD = CurTime() + 2
+	self.MeleeCD = CurTime() + 1.5
 	self.OpenCD = CurTime() + 3
 	self:Custom_PlaySequence("Miss",1)
 	self:DBDFPV_ForcePlayerLook(1.4,true,false)
@@ -1433,7 +1433,7 @@ function ENT:CancelMeleePossessor()
 	self.RunSpeed = self.DefaultRunSpeed 
 	self.WalkSpeed = self.DefaultRunSpeed
 	self:EmitSound("dbd/hillbilly/swing"..math.random(1,2)..".mp3",80,100)
-	self.MeleeCD = CurTime() + 2.25
+	self.MeleeCD = CurTime() + 1.5
 	self.PowerCD = CurTime() + 3
 	self.OpenCD = CurTime() + 3
 	self:DoPropDamage()
@@ -1451,11 +1451,11 @@ end
 ------------------------------------------------
 function ENT:DoMeleeDamageCode(v)
 	if self:NoWipeLimit(v) then
-	self.WipeTime = 1.25
+	self.WipeTime = 2.55
 	self.WipeGest = ACT_RELOAD_LOW
 
 	else
-	self.WipeTime = 3
+	self.WipeTime = 2.55
 	self.WipeGest = ACT_MELEE_ATTACK2
 	end
 	

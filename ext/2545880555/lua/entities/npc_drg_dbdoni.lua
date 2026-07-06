@@ -493,10 +493,10 @@ function ENT:SetCustomStats()
 	self.BloodOrbChargesGain = Creator:GetInfoNum("dbd_oni_bloodorb_charges", 10)
 	self.DemonDashYawRate = Creator:GetInfoNum("dbd_oni_dash_yawrate", 30) + 75
 	
-	local lungespeed = self.LungeSpeedAdd*0.1
-	local meleedist = math.min(220,100+lungespeed)
-	meleedist = math.max(45,meleedist*self.LungeTime)
-	self.MeleeDist = math.min(225,meleedist)
+	local lungespeed = self.LungeSpeedAdd*0.5
+	local meleedist = math.min(350,100+lungespeed)
+	meleedist = math.max(100,meleedist*self.LungeTime)
+	self.MeleeDist = math.min(350,meleedist)
 	end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -2093,7 +2093,7 @@ function ENT:MissMeleeAttack()
 	if CurTime() > self.EndMeleeCD and self.IsMeleeAttacking == true then
 	self.IsWiping = true
 	self:EndMeleeAttack()
-	self.MeleeCD = CurTime() + 2
+	self.MeleeCD = CurTime() + 1.5
 	self.DisplayCD = CurTime() + 2
 	self:RemoveIdleGestureTemp(2)
 	self:Custom_PlaySequence("Miss",1)
@@ -2135,7 +2135,7 @@ function ENT:CancelMeleePossessor()
 	self.RunSpeed = self.DefaultRunSpeed 
 	self.WalkSpeed = self.DefaultRunSpeed
 	self:EmitSound("dbd/oni/swing"..math.random(1,3)..".mp3",80,100)
-	self.MeleeCD = CurTime() + 2.25
+	self.MeleeCD = CurTime() + 1.5
 	self:RemoveIdleGestureTemp(2)
 	self:DoPropDamage(self.MeleeDamage)
 	timer.Simple(2,function() if IsValid(self) then self.IsWiping = false end end)
@@ -2162,11 +2162,11 @@ end
 function ENT:DoMeleeDamageCode(v)
 	
 	if self:NoWipeLimit(v) then
-		self.WipeTime = 1.25
+		self.WipeTime = 2.55
 		self.WipeGest = ACT_RELOAD_LOW
 		self:AddBlood(v)
 	else
-		self.WipeTime = 3
+		self.WipeTime = 2.55
 		if self.BloodCharges < self.MaxBloodCharges then
 			self.WipeGest = self:LookupSequence("hitabsorbgesture")
 			self:AddBlood(v)

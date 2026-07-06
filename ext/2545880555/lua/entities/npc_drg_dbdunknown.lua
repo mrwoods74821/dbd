@@ -277,10 +277,10 @@ function ENT:SetCustomStats()
 
 	if Creator:GetInfoNum( "dbd_unknown_team", 1 ) == 1 then self:JoinFaction("FACTION_DBD") end
 	
-	local lungespeed = self.LungeSpeedAdd*0.1
-	local meleedist = math.min(220,100+lungespeed)
-	meleedist = math.max(45,meleedist*self.LungeTime)
-	self.MeleeDist = math.min(225,meleedist)
+	local lungespeed = self.LungeSpeedAdd*0.5
+	local meleedist = math.min(350,100+lungespeed)
+	meleedist = math.max(100,meleedist*self.LungeTime)
+	self.MeleeDist = math.min(350,meleedist)
 	end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -1177,7 +1177,7 @@ function ENT:StartAim()
 	self.ChatterCD = CurTime() + 2
 	self.ACharges = math.max(0,self.ACharges - 3)
 	self.AIAimCancelCD = CurTime() + math.random(6,8)
-	self.MeleeCD = CurTime() + 2
+	self.MeleeCD = CurTime() + 1.5
 	self.AimCharges = 40
 	self.CanMelee = false
 	self.Aiming = true
@@ -1498,7 +1498,7 @@ function ENT:MissMeleeAttack()
 	self:EndMeleeAttack()
 	self:WeaponSwingEffect()
 	self.OpenCD = CurTime() + 3
-	self.MeleeCD = CurTime() + 2
+	self.MeleeCD = CurTime() + 1.5
 	self.DisplayCD = CurTime() + 2
 	self.ACD = CurTime() + 2
 	self.MeleeDamageCD = CurTime() + 2
@@ -1542,7 +1542,7 @@ function ENT:CancelMeleePossessor()
 	self.WalkSpeed = self.CurrentWalkSpeed
 	self:EmitSound("dbd/unknown/wpn/attack_"..math.random(1,5)..".mp3",80,100)
 	self:DBD_SwingSound()
-	self.MeleeCD = CurTime() + 2.25
+	self.MeleeCD = CurTime() + 1.5
 	self.ACD = CurTime() + 2.25
 	self.MeleeDamageCD = CurTime() + 2
 	self.DisplayCD = CurTime() + 2
@@ -1563,11 +1563,11 @@ end
 ------------------------------------------------
 function ENT:DoMeleeDamageCode(v)
 	if self:NoWipeLimit(v) then
-		self.WipeTime = 1.25
+		self.WipeTime = 2.55
 		self.WipeGest = ACT_RELOAD_LOW
 
 	else
-		self.WipeTime = 3
+		self.WipeTime = 2.55
 		self.WipeGest = ACT_MELEE_ATTACK2
 	end
 

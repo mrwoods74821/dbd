@@ -128,13 +128,18 @@ local function GetNearestSurvivors(count)
 
 	if !DrGBase or count <= 0 then return end
 
-	-- Getting player's survivor
+	-- Getting player's survivor (nil when spectating)
 	local ply = LocalPlayer()
-	if !(ply:DrG_IsPossessing() and ply:DrG_Possessing():GetNWBool("DBD_IsNextbot", false)) then return end
-	local plySurvivor = ply:DrG_Possessing()
+	local plySurvivor = NULL
+	if isfunction(ply.DrG_IsPossessing) and ply:DrG_IsPossessing() then
+		local possessing = ply:DrG_Possessing()
+		if IsValid(possessing) and possessing:GetNWBool("DBD_IsNextbot", false) then
+			plySurvivor = possessing
+		end
+	end
 
 	-- Register player's own survivor
-	if plySurvivor:GetNWBool("DBD_IsSurvivor", false) then
+	if IsValid(plySurvivor) and plySurvivor:GetNWBool("DBD_IsSurvivor", false) then
 		local key = plySurvivor:GetClass()
 		if !survivorsHUDs[key] then survivorsHUDs[key] = {entity = plySurvivor, effectOpacity = 0} end
 		survivorsHUDs[key].entity = plySurvivor
@@ -533,19 +538,7 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 			h = bleedTimerFillHeight * size / 160
 		}
 
-		if survivorState == "healthy" and survivorHealth < survivorMaxHealth and survivorHealth > math.Round(survivorMaxHealth / 2, 0) then
-			-- Health bar
-			bleedTimerFill.w = bleedTimerFill.w * ((survivorHealth - math.Round(survivorMaxHealth / 2, 0)) / math.Round(survivorMaxHealth / 2, 0) )
-			draw.TexturedQuad(bleedTimerBG)
-			draw.TexturedQuad(bleedTimerFill)
-		elseif survivorState == "injured" and survivorHealth < math.Round(survivorMaxHealth / 2, 0) then
-			-- Deep wound bar
-			bleedTimerBG.color = deepWoundColor
-			bleedTimerFill.color = deepWoundColor
-			bleedTimerFill.w = bleedTimerFill.w * (survivorHealth / math.Round(survivorMaxHealth / 2, 0))
-			draw.TexturedQuad(bleedTimerBG)
-			draw.TexturedQuad(bleedTimerFill)
-		elseif survivorState == "dying" then
+		if survivorState == "dying" then
 			-- Bleed out bar
 			bleedTimerBG.color = bleedColor
 			bleedTimerFill.color = bleedColor
@@ -628,6 +621,18 @@ local function DrawButton(binding, xPos, yPos, width, height)
 		draw.DrawText(keyName, "TargetIDSmall", btn.x + btn.w / 2.1, y + h / 2.8, color_white, TEXT_ALIGN_CENTER)
 	end
 
+end
+
+local function DrawHealPrompt(yPosActionKey)
+	local actionText = language.GetPhrase("hud.prompt.action.heal")
+	surface.SetFont("TargetID")
+	local textW, textH = surface.GetTextSize(actionText)
+	local btnSize = 64
+	local gap = 8
+	local groupW = btnSize + gap + textW
+	local groupX = ScrW() / 2 - groupW / 2
+	DrawButton("+attack", groupX, yPosActionKey)
+	draw.DrawText(actionText, "TargetID", groupX + btnSize + gap, yPosActionKey + btnSize / 2 - textH / 2, color_white, TEXT_ALIGN_LEFT)
 end
 
 local function DrawActionPrompts(survivor)
@@ -740,26 +745,22 @@ local function DrawActionPrompts(survivor)
 
 			-- If our teammate is injured
 			if actions[teammate:GetNWString("DBD_SurvivorAction", "idle")] and (teammateState == "injured" or teammateState == "dying") then
-				-- If we are healing our teammate
-				if survivorAction == "healing" then
-					-- Show the active heal progress of our teammate
-					progBarFillTexture.w = widthFill / 100 * teammate:GetNW2Int("DBD_SurvivorHealProgress", 0)
-					draw.TexturedQuad(progBarTexture)
-					draw.TexturedQuad(progBarFillTexture)
-					DrawButton("+attack", xPos, yPosActionKey)
-					draw.DrawText(language.GetPhrase("hud.prompt.action.heal"), "TargetIDSmall", xPos, yPosBarText)
-					draw.DrawText(language.GetPhrase("hud.prompt.action.heal"), "TargetID", xPosActionText, yPosActionText)
-					return
-				elseif survivorAction == "idle" then
-					progBarTexture.color = semiTransparentColor
-					progBarFillTexture.color = semiTransparentColor
-					progBarFillTexture.w = widthFill / 100 * teammate:GetNW2Int("DBD_SurvivorHealProgress", 0)
-					draw.TexturedQuad(progBarTexture)
-					draw.TexturedQuad(progBarFillTexture)
-					DrawButton("+attack", xPos, yPosActionKey)
-					draw.DrawText(language.GetPhrase("hud.prompt.action.heal"), "TargetIDSmall", xPos, yPosBarText)
-					draw.DrawText(language.GetPhrase("hud.prompt.action.heal"), "TargetID", xPosActionText, yPosActionText)
-				end
+			-- If we are healing our teammate
+			if survivorAction == "healing" then
+				-- Show the active heal progress of our teammate
+				progBarFillTexture.w = widthFill / 100 * teammate:GetNW2Int("DBD_SurvivorHealProgress", 0)
+				draw.TexturedQuad(progBarTexture)
+				draw.TexturedQuad(progBarFillTexture)
+				DrawHealPrompt(yPosActionKey)
+				return
+			elseif survivorAction == "idle" then
+				progBarTexture.color = semiTransparentColor
+				progBarFillTexture.color = semiTransparentColor
+				progBarFillTexture.w = widthFill / 100 * teammate:GetNW2Int("DBD_SurvivorHealProgress", 0)
+				draw.TexturedQuad(progBarTexture)
+				draw.TexturedQuad(progBarFillTexture)
+				DrawHealPrompt(yPosActionKey)
+			end
 			end
 		end
 	end
@@ -879,28 +880,31 @@ timer.Simple(0.25, function()
 	
 	hook.Add("HUDPaint", "DBDNB_Survivor_HUDDrawPortraits", function()
 		local ply = LocalPlayer()
-		if !DrGBase or not ply:DrG_IsPossessing() or cvarHUDShowCount:GetInt() <= 0 then return end
+		if !DrGBase or cvarHUDShowCount:GetInt() <= 0 then return end
 
-		local dbdent = ply:DrG_Possessing()
-		if !dbdent:GetNWBool("DBD_IsNextbot", false) then return end
+		-- dbdent is nil when spectating (dead/escaped) — still draw the list
+		local dbdent = NULL
+		if isfunction(ply.DrG_IsPossessing) and ply:DrG_IsPossessing() then
+			dbdent = ply:DrG_Possessing()
+		end
 
-		local noHUDActions = {
-			["mori"] = true,
-		}
+		local isSurvivor = IsValid(dbdent) and dbdent:GetNWBool("DBD_IsNextbot", false) and dbdent:GetNWBool("DBD_IsSurvivor", false)
 
-		-- Don't draw HUD in specific actions
-		if (
-			noHUDActions[dbdent:GetNWString("DBD_SurvivorAction", "idle")] or
-			IsValid(dbdent:GetNWEntity("DBDKiller_ViewCam", nil))
-		) then return end
+		-- Don't draw HUD during mori or killer view-cam
+		if IsValid(dbdent) and dbdent:GetNWBool("DBD_IsNextbot", false) then
+			local noHUDActions = { ["mori"] = true }
+			if noHUDActions[dbdent:GetNWString("DBD_SurvivorAction", "idle")] or
+			   IsValid(dbdent:GetNWEntity("DBDKiller_ViewCam", nil)) then return end
+		end
 
-		if ply:DrG_Possessing():GetNWBool("DBD_IsSurvivor", false) then
+		-- Draw player's own portrait (only when possessing a survivor)
+		if isSurvivor then
 			local plyHud = survivorsHUDs[dbdent:GetClass()]
 			if plyHud then DrawSurvivorIcon(plyHud, 0, 0) end
 		end
 
 		local offsetY = ScrH() * 0.09
-		if !dbdent:GetNWBool("DBD_IsSurvivor", false) then offsetY = 0 end
+		if not isSurvivor then offsetY = 0 end
 
 		for i, hud in ipairs(nearestSurvivors) do
 			if IsValid(hud.entity) and hud.entity == dbdent then continue end

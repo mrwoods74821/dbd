@@ -144,27 +144,149 @@ if CLIENT then
     DBD_SVR_CVAR_AURA_COLOR_DOWNED = CreateClientConVar("dbd_survivor_aura_color_downed", "255 0 0", true, false, "Changes the RGB aura color for downed survivors.")
 end
 
--- Precahing Particles
-game.AddParticles("particles/blood_impact.pcf")
-PrecacheParticleSystem("blood_advisor_puncture")
-PrecacheParticleSystem("blood_advisor_shrapnel_spray_1")
+-- Precaching Particles
+-- PCFs are registered via content/particles/manifest.txt, which the engine
+-- parses at startup (before any lua runs). We only need to precache the named
+-- systems, and that must happen AFTER InitPostEntity so the manifest has been
+-- loaded -- calling PrecacheParticleSystem during gamemode init is too early
+-- and produces "unknown particle system" warnings.
 
-game.AddParticles("particles/impact_fx.pcf")
-PrecacheParticleSystem("impact_wood")
-PrecacheParticleSystem("impact_wood_cheap")
+local DBD_PARTICLES = {
+	-- HL2 / generic impacts (used by gamemode code)
+	"blood_advisor_puncture",
+	"blood_advisor_shrapnel_spray_1",
+	"impact_wood",
+	"impact_wood_cheap",
 
-game.AddParticles("particles/dbd/dbd_particles_fx.pcf")
-PrecacheParticleSystem("hatch_fog")
+	-- Map fog / atmosphere
+	"dbd_mapfog",
+	"dbd_fog2",
+	"dbd_fog3",
+	"dbdhawkins_entitydust",
 
-game.AddParticles("particles/dbddoctor_fx.pcf")
-PrecacheParticleSystem("doctor_sparkblast")
-PrecacheParticleSystem("doctor_sparktherapy")
-PrecacheParticleSystem("doctor_staticblast")
-PrecacheParticleSystem("therapy_spark")
-PrecacheParticleSystem("victim_shock")
+	-- Artist
+	"artist_crowswarm",
+	"artist_featherburst",
 
-game.AddParticles("particles/dbdnurse_fx.pcf")
-PrecacheParticleSystem("nurse_handparticle")
+	-- Blight / Mori
+	"blood_impact_red_01_blight",
+	"blood_impact_red_01_chunk_blight",
+	"blood_impact_red_01_goop_blight",
+	"blood_impact_red_01_mist_blight",
+	"blood_impact_red_01_smalldroplets_blight",
+	"dbdblight_moribubbles_01",
+	"dbdblight_moribubbles_01_main",
+
+	-- Cenobite
+	"cenobite_chainportal",
+	"cenobite_chainportalicon",
+	"cenobite_chainportalmini",
+	"cenobite_chainportaliconmini",
+	"cenobite_portalwipe",
+	"cenobite_portalwipeicon",
+
+	-- Clown
+	"dbdclown_gascloud",
+	"dbdclown_gascloudb",
+	"dbdclown_gascloudc",
+
+	-- Doctor
+	"doctor_sparkblast",
+	"doctor_sparktherapy",
+	"doctor_staticblast",
+	"therapy_spark",
+	"victim_shock",
+	"victim_shockb",
+
+	-- Dredge
+	"remnant_puff",
+	"remnant_puffb",
+	"dredge_smoke",
+	"dredge_smoke2",
+
+	-- Executioner
+	"executioner_previz",
+	"executioner_previzb",
+	"executioner_previzc",
+	"executioner_barbedwire",
+
+	-- Ghostface
+	"ghostface_puff",
+
+	-- Hag
+	"hag_dirtsplash",
+
+	-- Knight
+	"dbdknight_fire",
+	"dbdknight_targetring",
+	"dbdknight_carni",
+	"dbdknight_assassin",
+	"dbdknight_jailer",
+	"dbdknight_puff",
+	"dbdknight_puffb",
+	"dbdknight_patrolpoint",
+	"dbdknight_patrolpoint_b",
+	"dbdknight_sizzle",
+	"knight_standardbase",
+	"knight_standardbase_b",
+	"knight_standardpassive",
+
+	-- Nemesis
+	"dbdnem_fire1",
+	"dbdnem_contamination",
+
+	-- Nurse
+	"nurse_handparticle",
+
+	-- Oni
+	"oni_explosion",
+	"oni_fire",
+	"oni_bloodparticle",
+	"oni_bloodpassive",
+
+	-- Plague
+	"plague_purge1",
+	"plague_single_vomit_b",
+	"plague_vomit_single",
+	"plague_corrupt_single",
+	"plague_corruptparticles",
+
+	-- Singularity
+	"singularity_goop",
+	"singularity_teleportgoop",
+	"singularity_teleportgoop_b",
+	"singularity_teleportgoop_c",
+	"singularity_overclockstatic",
+	"ocstatic_b",
+	"ocstatic_c",
+	"singularity_empblast",
+	"singularity_empblast_b",
+	"singularity_empblast_c",
+
+	-- Unknown
+	"unknown_ball",
+	"unknown_goop",
+	"unknown_goop_drip",
+	"unknown_dust_mori",
+	"unknown_impact",
+
+	-- Xeno
+	"dbdxeno_flame",
+	"dbdxeno_smoke",
+	"dbdxeno_explosion",
+
+	-- Nightmare (Freddy)
+	"nightmare_bloodsplatter_b",
+	"nightmare_bloosplatter",
+	"nightmare_bloosplatter_c",
+	"nightmare_dreamparticles",
+}
+
+hook.Add("InitPostEntity", "DBD_PrecacheParticles", function()
+	for _, name in ipairs(DBD_PARTICLES) do
+		PrecacheParticleSystem(name)
+	end
+end)
 
 -- Network Strings
 if SERVER then

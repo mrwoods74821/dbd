@@ -34,9 +34,9 @@ ENT.HearingCoefficient = 1
 
 -- Movements --
 ENT.UseWalkframes = false
-ENT.WalkSpeed = 375
-ENT.RunSpeed = 375
-ENT.DefaultRunSpeed = 375
+ENT.WalkSpeed = 322
+ENT.RunSpeed = 322
+ENT.DefaultRunSpeed = 322
 
 -- Animations --
 ENT.WalkAnimation = ACT_RUN
@@ -52,11 +52,11 @@ ENT.JumpAnimRate = 1
 ENT.IsMeleeAttacking = false
 ENT.CanMelee = true
 ENT.IsWiping = false 
-ENT.MeleeDist = 200
-ENT.MeleeAttackRange = 75
+ENT.MeleeDist = 315
+ENT.MeleeAttackRange = 85
 ENT.MeleeHitSpeedDecrease = 250
-ENT.LungeTime = 1
-ENT.LungeSpeedAdd = 250
+ENT.LungeTime = 0.8
+ENT.LungeSpeedAdd = 300
 ENT.MeleeDamage = 50
 ENT.MeleeCD = 0
 ENT.MeleeDamageCD = 0
@@ -115,10 +115,10 @@ ENT.IsKicking = false
 ENT.HasPower = true
 ENT.CanKickDoors = true
 ENT.CanBloodLust = true
-ENT.BloodlustTime = 15
+ENT.BloodlustTime = 10
 ENT.MaxBloodlustCharges = 3
 ENT.BloodlustCharges = 0
-ENT.BloodlustSpeedAdd = 25
+ENT.BloodlustSpeedAdd = 14
 ENT.WeaponModel = nil
 ENT.WeaponEnt = nil
 ENT.DeathDropHeight = 10000
@@ -1081,4 +1081,4 @@ end
 end
 -- DO NOT TOUCH --
 AddCSLuaFile()
-DrGBase.AddNextbot(ENT)
+DrGBase.AddNextbot(ENT)

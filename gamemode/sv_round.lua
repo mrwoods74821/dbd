@@ -74,12 +74,8 @@ function DBD_StartRound()
     end
 
     local killerPly
-    if #players == 1 then
-        killerPly = players[1]
-    elseif volunteerStillValid() then
+    if volunteerStillValid() then
         killerPly = DBD_VOLUNTEER_KILLER
-    else
-        killerPly = players[math.random(#players)]
     end
 
     DBD_NPCS = { killer = NULL, survivors = {} }

@@ -2,13 +2,13 @@ CreateConVar( "dbd_killer_health", 1500, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_killer_damage", 	50, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_killer_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO })
+CreateConVar( "dbd_killer_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }, "Killer base movement speed in units/sec (322 = 4.6 m/s, matches DBD 115% killer tier)" )
 
 CreateConVar( "dbd_killer_wipespeed_decrease", 250, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_killer_lungespeedadd", 250, {FCVAR_ARCHIVE, FCVAR_USERINFO })
+CreateConVar( "dbd_killer_lungespeedadd", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_killer_lungetime", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
+CreateConVar( "dbd_killer_lungetime", 0.8, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_killer_wanderdistance", 	3000, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
@@ -20,9 +20,9 @@ CreateConVar( "dbd_killer_bloodlust", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_killer_climb", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_killer_bloodlust_time", 8, {FCVAR_ARCHIVE, FCVAR_USERINFO })
+CreateConVar( "dbd_killer_bloodlust_time", 10, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_killer_bloodlust_add", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO })
+CreateConVar( "dbd_killer_bloodlust_add", 14, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_killer_bloodlust_max", 3, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
@@ -79,19 +79,19 @@ hook.Add( "PopulateToolMenu", "CustomMenuSettingsDBDKillerGeneral", function()
 		panel:ControlHelp("Sets their HP to this amount (Default : 1500)")
 
 		panel:NumSlider( "Lunge Speed Add", "dbd_killer_lungespeedadd", 0, 600,0 )
-		panel:ControlHelp("Sets how much speed is added when lunging (Default : 250)")
+		panel:ControlHelp("Sets how much speed is added when lunging (Default : 300)")
 
 		panel:NumSlider( "Wipe Speed Decrease", "dbd_killer_wipespeed_decrease", 0, 300 )
 		panel:ControlHelp("Decreases this amount of move speed while playing their wipe animation (Default : 250)")
 		
-		panel:NumSlider( "Lunge Time", "dbd_killer_lungetime", 1, 5 )
-		panel:ControlHelp("Coup de grace (Default : 1)")
+		panel:NumSlider( "Lunge Time", "dbd_killer_lungetime", 0.3, 2 )
+		panel:ControlHelp("Duration of the lunge attack in seconds (Default : 0.8, matches DBD)")
 		
 		panel:NumSlider( "Bloodlust Time", "dbd_killer_bloodlust_time", 5, 60,0 )
-		panel:ControlHelp("how long until a new bloodlust level is added (Default : 8)")
+		panel:ControlHelp("how long until a new bloodlust level is added (Default : 10)")
 		
 		panel:NumSlider( "Bloodlust Speed Add", "dbd_killer_bloodlust_add", 0, 100,0 )
-		panel:ControlHelp("How much speed does each level add (Default : 50)")
+		panel:ControlHelp("How much speed does each level add (Default : 14)")
 		
 		panel:NumSlider( "Max bloodlust levels", "dbd_killer_bloodlust_max", 1, 20,0 )
 		panel:ControlHelp("Maxmimum amount of levels allowed for bloodlust (Default : 3)")

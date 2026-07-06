@@ -419,10 +419,10 @@ function ENT:SetCustomStats()
 
 	if Creator:GetInfoNum( "dbd_huntress_instakillhatchets", 1 ) == 0 then self.InstaKillHatchets = false else self.InstaKillHatchets = true end
 	
-	local lungespeed = self.LungeSpeedAdd*0.1
-	local meleedist = math.min(220,100+lungespeed)
-	meleedist = math.max(45,meleedist*self.LungeTime)
-	self.MeleeDist = math.min(225,meleedist)
+	local lungespeed = self.LungeSpeedAdd*0.5
+	local meleedist = math.min(350,100+lungespeed)
+	meleedist = math.max(100,meleedist*self.LungeTime)
+	self.MeleeDist = math.min(350,meleedist)
 	end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -1387,7 +1387,7 @@ function ENT:MissMeleeAttack()
 	self:WeaponSwingEffect()
 	self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self.OpenCD = CurTime() + 3
-	self.MeleeCD = CurTime() + 2
+	self.MeleeCD = CurTime() + 1.5
 	self:Custom_PlaySequence("Miss",1)
 	self.RunSpeed = self.CurrentRunSpeed
 	self.WalkSpeed = self.CurrentWalkSpeed
@@ -1426,7 +1426,7 @@ function ENT:CancelMeleePossessor()
 	self.WalkSpeed = self.CurrentWalkSpeed
 	self:EmitSound("dbd/huntress/swing"..math.random(1,3)..".mp3",80,100)
 	self:DoAttackSound()
-	self.MeleeCD = CurTime() + 2.25
+	self.MeleeCD = CurTime() + 1.5
 	self:DoPropDamage()
 	self.IsWiping = true
 	timer.Simple(2,function() if IsValid(self) then self.IsWiping = false end end)
@@ -1443,11 +1443,11 @@ end
 ------------------------------------------------
 function ENT:DoMeleeDamageCode(v)
 	if self:NoWipeLimit(v) then
-		self.WipeTime = 1.25
+		self.WipeTime = 2.55
 		self.WipeGest = ACT_RELOAD_LOW
 
 	else
-		self.WipeTime = 3
+		self.WipeTime = 2.55
 		self.WipeGest = ACT_MELEE_ATTACK2
 	end
 
@@ -1654,4 +1654,4 @@ end
 end
 -- DO NOT TOUCH --
 AddCSLuaFile()
-DrGBase.AddNextbot(ENT)
+DrGBase.AddNextbot(ENT)

@@ -109,9 +109,9 @@ ENT.JumpAnimRate = 1
 
 -- Movements --
 ENT.UseWalkframes = false
-ENT.WalkSpeed = 300
-ENT.RunSpeed = 300
-ENT.DefaultRunSpeed = 300
+ENT.WalkSpeed = 308
+ENT.RunSpeed = 308
+ENT.DefaultRunSpeed = 308
 
 -- Detection --
 ENT.EyeBone = "joint_Head_01"
@@ -167,11 +167,11 @@ ENT.BloodPool = nil
 ENT.IsMeleeAttacking = false
 ENT.CanMelee = true
 ENT.IsWiping = false 
-ENT.MeleeDist = 180
-ENT.MeleeAttackRange = 70
+ENT.MeleeDist = 315
+ENT.MeleeAttackRange = 85
 ENT.MeleeHitSpeedDecrease = 250
-ENT.LungeTime = 1
-ENT.LungeSpeedAdd = 250
+ENT.LungeTime = 0.8
+ENT.LungeSpeedAdd = 300
 ENT.MeleeDamage = 50
 ENT.MeleeCD = 0
 ENT.MeleeDamageCD = 0
@@ -356,10 +356,10 @@ function ENT:SetCustomStats()
 
 	self.TeleportCD = CurTime() + self.TeleportCDAdd	
 	
-	local lungespeed = self.LungeSpeedAdd*0.1
-	local meleedist = math.min(220,100+lungespeed)
-	meleedist = math.max(45,meleedist*self.LungeTime)
-	self.MeleeDist = math.min(225,meleedist)
+	local lungespeed = self.LungeSpeedAdd*0.5
+	local meleedist = math.min(350,100+lungespeed)
+	meleedist = math.max(100,meleedist*self.LungeTime)
+	self.MeleeDist = math.min(350,meleedist)
 	end
 end 
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -1379,7 +1379,7 @@ function ENT:CancelMeleePossessor()
 	self.RunSpeed = self.DefaultRunSpeed 
 	self.WalkSpeed = self.DefaultRunSpeed
 	self:EmitSound("dbd/nightmare/swing"..math.random(1,3)..".mp3",70,100)
-	self.MeleeCD = CurTime() + 2.25
+	self.MeleeCD = CurTime() + 1.5
 	self.DisplayCD = CurTime() + 2
 	self:DoPropDamage()
 	end
@@ -1425,7 +1425,7 @@ function ENT:MissMeleeAttack()
 	if CurTime() > self.EndMeleeCD and self.IsMeleeAttacking == true then
 	self:EndMeleeAttack()
 	self:DoPropDamage()
-	self.MeleeCD = CurTime() + 2
+	self.MeleeCD = CurTime() + 1.5
 	self.DisplayCD = CurTime() + 2
 	self:Custom_PlaySequence("Miss",1)
 	self.RunSpeed = self.DefaultRunSpeed 
@@ -1468,11 +1468,11 @@ end
 ------------------------------------------------
 function ENT:DoMeleeDamageCode(v)
 	if self:NoWipeLimit(v) then
-	self.WipeTime = 1.25
+	self.WipeTime = 2.55
 	self.WipeGest = ACT_RELOAD_LOW
 
 	else
-	self.WipeTime = 3
+	self.WipeTime = 2.55
 	self.WipeGest = ACT_MELEE_ATTACK2
 	end
 	

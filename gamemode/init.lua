@@ -15,6 +15,7 @@ AddCSLuaFile("cl_dbd_killer_convars_qz.lua")
 AddCSLuaFile("cl_dbd_survivor_hud.lua")
 AddCSLuaFile("cl_dbd_survivor_menu.lua")
 AddCSLuaFile("cl_dbd_killicons.lua")
+AddCSLuaFile("cl_dbd_music.lua")
 AddCSLuaFile("sh_dbd_survivor_setup.lua")
 AddCSLuaFile("sh_dbd_lockers.lua")
 AddCSLuaFile("sh_dbd_niknaks.lua")
@@ -79,8 +80,9 @@ end)
 function GM:Think()
     DBD_Think()
 
-    -- Force first-person view (preset 2) on every possessed DBD killer.
-    -- This locks the view: KEY_V cycling is immediately overridden next Think.
+    -- Force first-person view (preset 2) on possessed DBD killers only.
+    -- Survivors stay in third-person (preset 1). This locks the view for
+    -- killers: KEY_V cycling is immediately overridden next Think.
     -- For FPV-enabled killers (trapper/hillbilly/wraith/huntress) this shows
     -- the FPV body model; for nurse/doctor it uses eyepos (camera in head).
     for _, ply in ipairs(player.GetAll()) do
@@ -88,6 +90,7 @@ function GM:Think()
         if not ply:DrG_IsPossessing() then continue end
         local bot = ply:DrG_Possessing()
         if not IsValid(bot) or not bot:GetNWBool("DBD_IsNextbot", false) then continue end
+        if DBD_NPC_ROLE[bot] ~= "killer" then continue end
         if bot:GetNW2Int("DrGBasePossessionView", 1) ~= 2 then
             bot:SetNW2Int("DrGBasePossessionView", 2)
         end
