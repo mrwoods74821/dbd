@@ -603,8 +603,8 @@ if SERVER then
 
         -- Is there an obstacle?
         local dist = self:GetSequenceMoveDist(self:LookupSequence(vaultType))
-        local min = self:OBBMins() * Vector(0.01, 0.01, 1)
-        local max = self:OBBMaxs() * Vector(0.01, 0.01, 0.5)
+        local min = self:OBBMins() * Vector(0.3, 0.3, 1)
+        local max = self:OBBMaxs() * Vector(0.3, 0.3, 0.5)
         local obstacle = util.TraceHull({
             mins = min,
             maxs = max,

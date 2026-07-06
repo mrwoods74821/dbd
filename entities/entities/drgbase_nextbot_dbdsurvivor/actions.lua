@@ -164,11 +164,24 @@ if SERVER then -- [[ SERVER SECTION ]] --
         for seqName, _ in pairs(self.VaultingSeqs) do
             if self:IsPlayingSequence(seqName) then return end
         end
+
+        local possessor = self:GetPossessor()
+        local fwd, right
+        if IsValid(possessor) then
+            local ang = Angle(0, possessor:EyeAngles().y, 0)
+            fwd = ang:Forward()
+            right = ang:Right()
+        else
+            fwd = self:GetForward()
+            right = self:GetRight()
+        end
+
         if self:IsRunning() and not self:IsCrouching() then
             local fastSpeed = self.DefaultRunSpeed * self.DefaultRunSpeed - self.DefaultRunSpeed * self.DefaultRunSpeed * 0.05
             if self:GetVelocity():DistToSqr(vector_origin) >= fastSpeed then
-                if self:CheckVault("VaultFast") then
+                if self:CheckVault("VaultFast", fwd, right) then
                     self.VaultCD = CurTime() + 1
+                    self:FaceInstant(self:GetPos() + fwd * 100)
                     self.VaultMomentum = true
                     self:EffortLightSound()
                     self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
@@ -176,8 +189,9 @@ if SERVER then -- [[ SERVER SECTION ]] --
                     self:Custom_PlaySequence("VaultFast", 1, 2)
                 end
             else
-                if self:CheckVault("VaultMid") then
+                if self:CheckVault("VaultMid", fwd, right) then
                     self.VaultCD = CurTime() + 1
+                    self:FaceInstant(self:GetPos() + fwd * 100)
                     self:EffortLightSound()
                     self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
                     self:RemoveAllGestures()
@@ -185,8 +199,9 @@ if SERVER then -- [[ SERVER SECTION ]] --
                 end
             end
         else
-            if self:CheckVault("VaultSlow") then
+            if self:CheckVault("VaultSlow", fwd, right) then
                 self.VaultCD = CurTime() + 1
+                self:FaceInstant(self:GetPos() + fwd * 100)
                 self:EffortLightSound()
                 self:RemoveAllGestures()
                 self:Custom_PlaySequence("VaultSlow", 1, 2)
@@ -211,31 +226,32 @@ if SERVER then -- [[ SERVER SECTION ]] --
         end
     end
 
-    function ENT:CheckVault(vaultType)
+    function ENT:CheckVault(vaultType, fwd, right)
         local dist = self:GetSequenceMoveDist(self:LookupSequence(vaultType))
+        if dist <= 0 then return false end
         local filter = {self}
         for k, ent in ipairs(ents.FindInSphere(self:GetPos(), dist * 1.5)) do
             if ent:IsPlayer() or ent:IsNPC() or ent:IsNextBot() or not ent:GetVelocity():IsZero() then table.insert(filter, #filter, ent) end
         end
 
         -- Is there an obstacle?
-        local min = self:OBBMins() * Vector(0.01, 0.01, 1)
-        local max = self:OBBMaxs() * Vector(0.01, 0.01, 0.5)
+        local min = self:OBBMins() * Vector(0.3, 0.3, 1)
+        local max = self:OBBMaxs() * Vector(0.3, 0.3, 0.5)
         local offset = vector_origin
         if vaultType ~= "VaultFast" then -- Other vault animations have a slight offset to the left in the movement
-            offset = self:GetRight() * 5
+            offset = right * 5
         end
 
         local obstacle = util.TraceHull({
             mins = min,
             maxs = max,
             start = self:GetPos() + self:GetUp() * (self.StepHeight + 5),
-            endpos = self:GetPos() + self:GetUp() * (self.StepHeight + 5) + self:GetForward() * dist - offset,
+            endpos = self:GetPos() + self:GetUp() * (self.StepHeight + 5) + fwd * dist - offset,
             filter = filter,
             mask = MASK_NPCSOLID
         })
 
-        if obstacle.Hit then debugoverlay.Box(self:GetPos() + self:GetUp() * (self.StepHeight + 5) + self:GetForward() * dist - offset, min, max, 0.5, Color(255, 255, 0, 0)) end
+        if obstacle.Hit then debugoverlay.Box(self:GetPos() + self:GetUp() * (self.StepHeight + 5) + fwd * dist - offset, min, max, 0.5, Color(255, 255, 0, 0)) end
         -- Is there a space behind the obstacle?
         local margin = 1.2
         min = self:OBBMins() * Vector(margin, margin, 1)
@@ -243,13 +259,13 @@ if SERVER then -- [[ SERVER SECTION ]] --
         local space = util.TraceHull({
             mins = min,
             maxs = max,
-            start = self:GetPos() + self:GetUp() * self.StepHeight + self:GetForward() * dist - offset,
-            endpos = self:GetPos() + self:GetUp() * self.StepHeight + self:GetForward() * dist - offset,
+            start = self:GetPos() + self:GetUp() * self.StepHeight + fwd * dist - offset,
+            endpos = self:GetPos() + self:GetUp() * self.StepHeight + fwd * dist - offset,
             filter = self,
             mask = MASK_NPCSOLID
         })
 
-        if not space.Hit then debugoverlay.Box(self:GetPos() + self:GetUp() * self.StepHeight + self:GetForward() * dist - offset, min, max, 0.5, Color(0, 255, 0, 0)) end
+        if not space.Hit then debugoverlay.Box(self:GetPos() + self:GetUp() * self.StepHeight + fwd * dist - offset, min, max, 0.5, Color(0, 255, 0, 0)) end
         -- Is there a space to vault over an obstacle?
         margin = 5
         min = Vector(-margin, -margin, -margin)
@@ -258,12 +274,12 @@ if SERVER then -- [[ SERVER SECTION ]] --
             mins = min,
             maxs = max,
             start = self:GetPos() + self:GetUp() * 60,
-            endpos = self:GetPos() + self:GetUp() * 60 + self:GetForward() * dist - offset,
+            endpos = self:GetPos() + self:GetUp() * 60 + fwd * dist - offset,
             filter = self,
             mask = MASK_NPCSOLID
         })
 
-        if not vaultSpace.Hit then debugoverlay.Box(self:GetPos() + self:GetUp() * 60 + self:GetForward() * dist - offset, min, max, 0.5, Color(255, 0, 0, 0)) end
+        if not vaultSpace.Hit then debugoverlay.Box(self:GetPos() + self:GetUp() * 60 + fwd * dist - offset, min, max, 0.5, Color(255, 0, 0, 0)) end
         if obstacle.Hit and not space.Hit and not vaultSpace.Hit then
             return true
         else
