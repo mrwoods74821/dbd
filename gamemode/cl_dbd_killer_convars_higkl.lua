@@ -327,7 +327,7 @@ hook.Add( "HUDPaint", "DBDHag_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbdhag/dbdhag_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 	surface.SetFont( "HudSelectionText" )
 
 	------------------- Place Trap ----------------------------------------------
@@ -995,7 +995,7 @@ hook.Add( "HUDPaint", "DBDLegion_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbdlegion/legion_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
@@ -1451,7 +1451,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbdhillbilly/dbdhillbilly_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
  
 	
 	------------------- Button Binding ----------------------------------------------
@@ -1852,7 +1852,7 @@ hook.Add( "HUDPaint", "DBDHuntress_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdhuntress/dbdhuntress_icon"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
 
 	if CurTime() > dispcd then
