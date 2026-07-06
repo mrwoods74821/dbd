@@ -43,7 +43,6 @@ function DBD_Think()
         DBD_MonitorPlayers()
         DBD_MonitorGenerators()
         DBD_MonitorEscape()
-        DBD_MonitorOutOfBounds()
         if DBD_CheckWin() then
             DBD_EndRound(DBD_WINNER)
         elseif CurTime() >= DBD_STATE_DEADLINE then
@@ -223,51 +222,4 @@ function DBD_CheckWin()
     end
 
     return false
-end
-
--- Out-of-bounds detection: periodically checks all DBD NPCs for void positions.
--- Uses NikNaks IsSphereOutsideMap when available; falls back to a simple
--- downward trace (if no solid ground beneath, NPC is likely in the void).
--- Affected NPCs are teleported to the nearest valid spawn point.
-DBD_OOB_CHECK_INTERVAL = 5
-DBD_OOB_LAST_CHECK = 0
-
-function DBD_MonitorOutOfBounds()
-    if CurTime() < DBD_OOB_LAST_CHECK then return end
-    DBD_OOB_LAST_CHECK = CurTime() + DBD_OOB_CHECK_INTERVAL
-
-    local npcs = {}
-    if IsValid(DBD_NPCS.killer) then npcs[#npcs + 1] = DBD_NPCS.killer end
-    for _, surv in ipairs(DBD_NPCS.survivors) do
-        if IsValid(surv) and surv:Health() > 0 and not surv.DBD_Escaped then
-            npcs[#npcs + 1] = surv
-        end
-    end
-
-    local spawns = DBD_GetSpawnPoints()
-    if #spawns == 0 then return end
-
-    for _, npc in ipairs(npcs) do
-        local pos = npc:GetPos()
-        local oob = false
-
-        if DBD.HasNikNaks and DBD.BSP then
-            oob = DBD.BSP:IsSphereOutsideMap(pos, 32)
-        else
-            local tr = util.TraceLine({
-                start = pos,
-                endpos = pos - Vector(0, 0, 4000),
-                mask = MASK_SOLID_BRUSHONLY,
-            })
-            oob = not tr.Hit or tr.HitSky
-        end
-
-        if oob then
-            local rescue = spawns[math.random(#spawns)]
-            npc:SetPos(rescue + Vector(0, 0, 8))
-            MsgC(Color(255, 200, 0), string.format(
-                "[DBD] Rescued %s from out-of-bounds at %s\n",
-                npc:GetClass(), tostring(pos)))
-        end
-    end
 end
