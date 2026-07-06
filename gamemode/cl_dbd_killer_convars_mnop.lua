@@ -1582,9 +1582,6 @@ hook.Add( "HUDPaint", "DBDnurse_PossessorPowerStuffs", function()
 		
 		if charging == true then
 		
-		surface.SetTextColor( col.r, col.g, col.b )
-		surface.SetTextPos( scrw / 2 + boxW *0.075, scrh / 1.18 - boxH / 2 ) 
-		surface.DrawText(chargetime)
 		
 		end
 		
