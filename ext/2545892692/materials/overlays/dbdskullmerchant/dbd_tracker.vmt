@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdskullmerchant/dbd_tracker"
+	"$translucent" 1
+}

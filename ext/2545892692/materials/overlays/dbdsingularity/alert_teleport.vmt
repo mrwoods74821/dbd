@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdsingularity/alert_teleport"
+	"$translucent" 1
+}

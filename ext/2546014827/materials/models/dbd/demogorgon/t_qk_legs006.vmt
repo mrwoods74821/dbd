@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/demogorgon/t_qk_legs006"
+	"$bumpmap" "models/dbd/demogorgon/normlegs6"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.25"	
+	"$lightwarptexture" "models/dbd/demogorgon/demo_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

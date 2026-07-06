@@ -1,0 +1,18 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/oni/skin4/mi_sklegs007"
+	"$alphatest" 1
+	"$nocull" 1
+	"$bumpmap" "models/dbd/oni/skin4/norm_legs"
+
+	"$phong" "1"
+	"$phongexponent" "20"
+	"$phongboost" "0.2"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"  
+
+	"$detail" "models/dbd/oni/skin4/bde_legs"
+    	 $detailscale 1        
+       	 $detailblendfactor 2
+      	 $detailblendmode 5   
+}

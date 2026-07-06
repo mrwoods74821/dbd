@@ -1,0 +1,15 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/oni/skin2/mi_skchest02"
+	"$bumpmap" "models/dbd/oni/skin2/norm_chest2"
+	"$detail" "models/dbd/oni/skin2/bde_chest"
+    	 $detailscale 1        
+       	 $detailblendfactor 3
+      	 $detailblendmode 5    
+
+	"$phong" "1"
+	"$phongexponent" "20"
+	"$phongboost" "0.2"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"  
+}

@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/knight/prestige/p_torsoacc01"
+	"$nocull" 1
+	"$bumpmap" "models/dbd/knight/norm_torsoacc1"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.075"	
+	"$phongfresnelranges"	"[0.85 5 15]"
+	"$halflambert" "1"
+}

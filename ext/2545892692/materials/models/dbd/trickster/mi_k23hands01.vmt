@@ -1,0 +1,14 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/trickster/mi_k23hands01"
+	"$bumpmap"    "models/dbd/trickster/normhands1"
+
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/trickster/trickster_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

@@ -1,0 +1,15 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/legion/mi_kkmask01"
+	"$bumpmap" "models/dbd/legion/normmask1"
+
+
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/legion/legion_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

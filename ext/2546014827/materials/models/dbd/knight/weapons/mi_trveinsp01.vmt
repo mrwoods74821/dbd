@@ -1,0 +1,11 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/knight/weapons/mi_trveinsp01"
+	"$bumpmap" "models/dbd/knight/weapons/norm_veins"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.125"	
+	"$phongfresnelranges"	"[0.85 5 15]"
+	"$halflambert" "1"
+}

@@ -1,0 +1,15 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/artist/mi_k26legsacc02"
+	"$bumpmap" "models/dbd/artist/normlegacc2"
+	"$alphatest" 1
+	"$nocull" 1
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"	
+	"$lightwarptexture" "models/dbd/artist/artist_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

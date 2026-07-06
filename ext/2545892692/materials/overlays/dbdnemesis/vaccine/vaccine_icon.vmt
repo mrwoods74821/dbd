@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdnemesis/vaccine/vaccine_icon"
+	"$translucent" 1
+}

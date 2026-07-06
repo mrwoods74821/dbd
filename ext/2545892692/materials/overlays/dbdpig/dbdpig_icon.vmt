@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdpig/dbdpig_icon"
+	"$translucent" 1
+}

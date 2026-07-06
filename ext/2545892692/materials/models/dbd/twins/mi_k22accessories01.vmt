@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/twins/mi_k22accessories01"
+	"$bumpmap" "models/dbd/twins/normaccs"
+
+	"$phong" "1"
+	"$phongexponent" "15"
+	"$phongboost" "0.35"	
+	"$lightwarptexture" "models/dbd/twins/twins_lightwarp"
+	"$phongfresnelranges"	"[2 15 60]"
+	"$halflambert" "1"
+}

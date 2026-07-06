@@ -1,0 +1,17 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/plague/water"
+	"$translucent" "1"
+
+"Proxies"
+	{
+	"TextureScroll"
+		{
+		"texturescrollvar" "$baseTextureTransform"
+		"texturescrollrate" "0.5"
+		"texturescrollangle" "10.0"
+		}
+	}
+}
+
+

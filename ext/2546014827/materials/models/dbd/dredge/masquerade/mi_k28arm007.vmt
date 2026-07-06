@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/dredge/masquerade/mi_k28arm007"
+	"$bumpmap" "models/dbd/dredge/masquerade/normarm7"
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/dredge/dredge_lightwarp"
+	"$phongfresnelranges"	"[1 1 1]"
+	"$halflambert" "1"
+}

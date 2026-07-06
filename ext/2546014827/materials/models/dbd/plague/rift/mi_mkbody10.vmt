@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/plague/rift/mi_mkbody10"
+	"$bumpmap" "models/dbd/plague/rift/normbody10"
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.25"	
+	"$lightwarptexture" "models/dbd/plague/plague_lightwarp"
+	"$phongfresnelranges"	"[1.5 15 60]"
+	"$halflambert" "1"
+}

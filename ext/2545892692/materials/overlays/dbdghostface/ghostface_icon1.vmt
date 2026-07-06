@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdghostface/ghostface_icon1"
+	"$translucent" 1
+}

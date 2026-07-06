@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/mastermind/mi_k29head00"
+	"$bumpmap" "models/dbd/mastermind/norm_head0"
+	"$detail" "models/dbd/mastermind/bde_head0"
+    	 $detailscale 1  
+       	 $detailblendfactor 2
+      	 $detailblendmode 5 
+
+	"$phong" "1"
+	"$phongexponent" "50"
+	"$phongboost" "0.065"	
+
+	"$phongfresnelranges"	"[1 1 1]"
+
+}

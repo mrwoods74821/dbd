@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/spirit/bloodytorso"
+	"$bumpmap"    "models/dbd/spirit/torsonorm"
+}

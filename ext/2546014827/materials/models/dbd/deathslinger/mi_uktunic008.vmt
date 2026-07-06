@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/deathslinger/mi_uktunic008"
+	"$bumpmap" "models/dbd/deathslinger/normtunic8"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/deathslinger/deathslinger_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

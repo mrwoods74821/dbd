@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/pig/mi_fktorso01"
+	"$bumpmap"   "models/dbd/pig/torsonorm" 
+	$nocull 1
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.25"	
+	"$lightwarptexture" "models/dbd/pig/pig_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1" 
+}

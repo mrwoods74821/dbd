@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdshared/keys/mouse3"
+	"$translucent" 1
+}

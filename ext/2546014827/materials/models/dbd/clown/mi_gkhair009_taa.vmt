@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/clown/mi_gkhair009_taa"
+	"$translucent" 1
+}

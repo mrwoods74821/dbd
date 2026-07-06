@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/onryo/tv/mi_kep_vhs_glass"
+	"$translucent" 1
+}

@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdnemesis/nemesis_brainicon"
+	"$translucent" 1
+}

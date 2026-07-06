@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/nemesis/zombies/mi_m_k24_01torso"
+	"$bumpmap" "models/dbd/nemesis/zombies/normtorsom"
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"	
+	"$lightwarptexture" "models/dbd/nemesis/nemesis_lightwarp"
+	"$phongfresnelranges"	"[2 15 60]"
+	"$halflambert" "1"
+}

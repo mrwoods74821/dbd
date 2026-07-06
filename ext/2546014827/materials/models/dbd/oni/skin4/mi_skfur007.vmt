@@ -1,0 +1,6 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/oni/skin4/mi_skfur007_hide"
+	"$alphatest" 1
+	"$nocull" 1
+}

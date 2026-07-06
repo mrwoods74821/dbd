@@ -1,0 +1,18 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/blight/mi_k21acc01"
+	"$bumpmap"    "models/dbd/blight/normacc1"
+	"$detail" "models/dbd/blight/bdeacc1"
+    	 $detailscale 1        //scales the detail texture to same size as diffuse.
+       	 $detailblendfactor 2  //lower values make the texture less visible. 0.0 - 1.0
+      	 $detailblendmode 5    //6 also works.
+	"$alphatest" 1
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.45"	
+	"$lightwarptexture" "models/dbd/blight/blight_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

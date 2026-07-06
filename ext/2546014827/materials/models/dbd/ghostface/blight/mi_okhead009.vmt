@@ -1,0 +1,18 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/ghostface/blight/mi_okhead009"
+	"$bumpmap"    "models/dbd/ghostface/blight/normhead9"
+	"$detail" "models/dbd/ghostface/blight/bdehead9"
+    	 $detailscale 1        //scales the detail texture to same size as diffuse.
+       	 $detailblendfactor 1  //lower values make the texture less visible. 0.0 - 1.0
+      	 $detailblendmode 5    //6 also works.
+	"$alphatest" 1
+	"$nocull" 1
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/ghostface/gf_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

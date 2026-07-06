@@ -1,0 +1,17 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdsingularity/singu_possview"
+	"$translucent" 1
+	"$alpha" 0.25
+Proxies
+      {
+               Sine
+               {
+               sinemin      "0.01"   
+               sinemax      "1"
+               sineperiod   "1.5"
+               resultVar     "$alpha[0]"  
+               }
+               } 
+      }  
+

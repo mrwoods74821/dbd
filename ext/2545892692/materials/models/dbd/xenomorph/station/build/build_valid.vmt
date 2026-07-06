@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/dbd/xenomorph/station/build/Build_Valid"
+	$translucent 1
+}

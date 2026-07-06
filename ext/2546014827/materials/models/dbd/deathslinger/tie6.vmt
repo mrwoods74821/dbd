@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/deathslinger/mi_uktorso006"
+	"$bumpmap" "models/dbd/deathslinger/normtorso6"
+}

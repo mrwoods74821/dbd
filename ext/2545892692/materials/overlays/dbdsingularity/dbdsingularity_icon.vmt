@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdsingularity/dbdsingularity_icon"
+	"$translucent" 1
+}

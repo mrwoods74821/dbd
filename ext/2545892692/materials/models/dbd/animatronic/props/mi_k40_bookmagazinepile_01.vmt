@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/animatronic/props/mi_k40_bookmagazinepile_01"
+	"$bumpmap" "models/dbd/animatronic/props/norm_book"
+
+ 
+	"$phong" "1"
+	"$phongexponent" "25"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[.5 5 15]"
+	"$halflambert" "1"
+}

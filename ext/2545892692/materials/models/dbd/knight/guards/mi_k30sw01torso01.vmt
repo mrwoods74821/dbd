@@ -1,0 +1,11 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/knight/guards/mi_k30sw01torso01"
+	"$bumpmap" "models/dbd/knight/guards/norm_carni_torso"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.08"	
+	"$phongfresnelranges"	"[0.75 5 15]"
+	"$halflambert" "1"
+}

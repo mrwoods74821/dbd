@@ -1,0 +1,36 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/skullmerchant/effects/tilt_gradient"   
+	"$translucent" 1
+
+$EmissiveBlendEnabled 		1					
+$EmissiveBlendStrength 		0.5					
+$EmissiveBlendTexture 		"models/dbd/skullmerchant/effects/tilt_gradient"  	 			
+$EmissiveBlendBaseTexture 	"models/dbd/skullmerchant/effects/alpha_gradient"
+$EmissiveBlendFlowTexture 	"models/dbd/skullmerchant/effects/tilt_gradient"  
+$EmissiveBlendTint 			" [ 1 1 1 ] "
+$EmissiveBlendScrollVector 	" [ 0 0.25 ] " 		
+
+
+
+	$additive 1
+	 $nocull 1 
+	"$detail" "models/dbd/skullmerchant/effects/alpha_gradient"
+    	 $detailscale 2
+       	 $detailblendfactor 1
+      	 $detailblendmode 8
+	
+
+
+
+"Proxies"
+	{
+	"TextureScroll"
+		{
+		"texturescrollvar" "$baseTextureTransform"
+		"texturescrollrate" "-0.3"
+		"texturescrollangle" "90"
+		}
+
+
+}

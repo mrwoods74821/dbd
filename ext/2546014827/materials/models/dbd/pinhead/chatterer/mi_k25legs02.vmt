@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/pinhead/chatterer/mi_k25legs02"
+	"$bumpmap" "models/dbd/pinhead/chatterer/normlegs2"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"	
+	"$lightwarptexture" "models/dbd/pinhead/pinhead_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/onryo/tv/MI_TV_StaticNoise_01"
+	 $selfillum 1
+	$selfillummask  "models/dbd/onryo/tv/MI_TV_StaticNoise_01"
+
+"Proxies"
+{
+"AnimatedTexture"
+{
+"animatedTextureVar" "$basetexture"
+"animatedTextureFrameNumVar" "$frame"
+"animatedTextureFrameRate" "8"
+}
+}
+}

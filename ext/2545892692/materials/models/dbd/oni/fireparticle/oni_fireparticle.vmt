@@ -1,0 +1,18 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/dbd/oni/fireparticle/oni_fireparticle"
+	$vertexcolor 1
+	$vertexalpha 1
+	$translucent 1
+
+"Proxies"
+{
+"AnimatedTexture"
+{
+"animatedTextureVar" "$basetexture"
+"animatedTextureFrameNumVar" "$frame"
+"animatedTextureFrameRate" "20"
+}
+}
+}
+

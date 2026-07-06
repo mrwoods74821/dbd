@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/doctor/madness_iconinsane"
+	"$translucent" 1
+}

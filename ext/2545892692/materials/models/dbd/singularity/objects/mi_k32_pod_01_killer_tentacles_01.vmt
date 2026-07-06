@@ -1,0 +1,26 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/singularity/objects/mi_k32_pod_01_killer_Tentacles_01"
+	"$bumpmap" "models/dbd/singularity/objects/norm_pod"
+	"$detail" "models/dbd/singularity/objects/E_tentacles"
+    	 $detailscale 1     
+       	 $detailblendfactor 1
+      	 $detailblendmode 5    
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+     Proxies
+      {
+               Sine
+               {
+               sinemin      "0.3"   
+               sinemax      "0.6"
+               sineperiod   "2" 
+               resultVar     "$detailblendfactor[0]"  
+               }
+               } 
+      }  

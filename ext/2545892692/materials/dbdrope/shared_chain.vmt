@@ -1,0 +1,9 @@
+"UnlitGeneric"
+{
+	"$basetexture"		"dbdrope/shared_chain"
+	"$alphatest" 1
+	"$nocull"			1
+	"$MinLight"		0.1
+	"$MaxLight"		1
+
+}

@@ -1,0 +1,10 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/ghostface/classic/MI_OKMask007"
+	"$bumpmap" "models/dbd/ghostface/normmask"
+	$phong 1
+
+	$phongexponent			1			// either/or
+	$phongboost				1
+	$phongfresnelranges		"[1 1 1]"
+}

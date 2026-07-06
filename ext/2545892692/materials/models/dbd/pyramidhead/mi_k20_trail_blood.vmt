@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/pyramidhead/mi_blood"
+	"$bumpmap" "models/dbd/pyramidhead/normblood"
+
+
+	"$phong" "1"
+	"$phongexponent" "5"
+	"$phongboost" "0.099"	
+	"$lightwarptexture" "models/dbd/pyramidhead/ph_lightwarp"
+	"$phongfresnelranges"	"[1 5 5]"
+	"$halflambert" "1"
+}

@@ -1,0 +1,14 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/xenomorph/station/mi_winterlights05"
+	"$detail" "models/dbd/xenomorph/station/mi_winterlights05_on"
+    	 $detailscale 1        
+       	 $detailblendfactor 0.75
+      	 $detailblendmode 5    
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.5"	
+	"$phongfresnelranges"	"[0.5 0.5 60]"
+	"$halflambert" "1"
+}

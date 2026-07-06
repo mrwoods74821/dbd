@@ -1,0 +1,11 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/oni/skin3/mi_skaccs006"
+	"$bumpmap" "models/dbd/oni/skin3/norm_acc"
+	$nocull 1
+	"$phong" "1"
+	"$phongexponent" "20"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"  
+}

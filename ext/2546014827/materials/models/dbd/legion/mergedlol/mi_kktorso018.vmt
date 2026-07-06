@@ -1,0 +1,18 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/legion/mergedlol/mi_kktorso018"
+	"$bumpmap" "models/dbd/legion/mergedlol/normtorso18"
+	"$detail" "models/dbd/legion/mergedlol/bdetorso18"
+    	 $detailscale 1       
+       	 $detailblendfactor 3
+      	 $detailblendmode 5    
+
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/legion/legion_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

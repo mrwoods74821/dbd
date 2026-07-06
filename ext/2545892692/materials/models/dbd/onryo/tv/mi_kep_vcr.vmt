@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/onryo/tv/mi_kep_vcr"
+	"$bumpmap" "models/dbd/onryo/tv/norm_vcr"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.12"	
+	"$lightwarptexture" "models/dbd/onryo/onryo_lightwarp"
+	"$phongfresnelranges"	"[1 1 1]"
+	"$halflambert" "1" 
+}

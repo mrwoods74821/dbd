@@ -1,0 +1,15 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/singularity/mi_k32leftarm01"
+	"$bumpmap" "models/dbd/singularity/norm_leftarm1"
+	"$detail" "models/dbd/singularity/E_leftarm"
+    	 $detailscale 1     
+       	 $detailblendfactor 0.5
+      	 $detailblendmode 5    
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.5"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

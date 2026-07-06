@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/trickster/outfit2/mi_k23head02"
+	"$bumpmap"    "models/dbd/trickster/normhead1"
+	"$detail" "models/dbd/trickster/outfit2/bdehead2"
+    	 $detailscale 1        
+       	 $detailblendfactor 1.5 
+      	 $detailblendmode 5 
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/trickster/trickster_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

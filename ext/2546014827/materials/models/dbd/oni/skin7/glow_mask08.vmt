@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/oni/skin7/mi_skmask008"
+	"$bumpmap" "models/dbd/oni/skin7/norm_mask8"
+
+	"$phong" "1"
+	"$phongexponent" "20"
+	"$phongboost" "0.2"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"  
+
+	"$detail" "models/dbd/oni/skin7/bde_mask"
+    	 $detailscale 1        
+       	 $detailblendfactor 6
+      	 $detailblendmode 5   
+}

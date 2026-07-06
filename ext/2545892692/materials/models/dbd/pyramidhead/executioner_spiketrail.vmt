@@ -1,0 +1,8 @@
+"Sprite"
+{
+	"$basetexture" "models/dbd/pyramidhead/executioner_spiketrail"
+	$vertexcolor 1
+	$vertexalpha 1
+	$translucent 1
+	$Additive 1
+}

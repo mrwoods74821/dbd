@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/blight/weps/mi_k21_006"
+	"$bumpmap"    "models/dbd/blight/weps/normwep6"
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.45"	
+	"$lightwarptexture" "models/dbd/blight/blight_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

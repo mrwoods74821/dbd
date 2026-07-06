@@ -1,0 +1,7 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/dredge/plaything/MI_K28BlondeHair006"
+	$alphatest 1
+	$nocull 1
+       	$allowalphatocoverage 1
+}

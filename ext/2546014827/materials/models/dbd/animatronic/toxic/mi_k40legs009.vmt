@@ -1,0 +1,17 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/animatronic/toxic/mi_k40legs009"
+	"$bumpmap" "models/dbd/animatronic/toxic/norm_legs"
+
+	"$detail" "models/dbd/animatronic/toxic/bde_legs"
+    	 $detailscale 1       
+       	 $detailblendfactor 1
+      	 $detailblendmode 5    
+
+ 
+	"$phong" "1"
+	"$phongexponent" "25"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[.5 5 15]"
+	"$halflambert" "1"
+}

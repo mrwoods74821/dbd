@@ -1,0 +1,11 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/skullmerchant/outfit4/mi_k31w008"
+	"$bumpmap" "models/dbd/skullmerchant/outfit4/norm_wep8"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[0.33 1 15]"
+	"$halflambert" "1"
+}

@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/animatronic/structures/mi_k40_rubber_01"
+	"$bumpmap" "models/dbd/animatronic/structures/norm_plastic"
+	$color2 "{ 100 100 115 }"
+ 
+	"$phong" "1"
+	"$phongexponent" "25"
+	"$phongboost" "0.2"	
+	"$phongfresnelranges"	"[.5 5 15]"
+	"$halflambert" "1"
+}

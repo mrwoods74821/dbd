@@ -1,0 +1,15 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/doctor/outfit4/mi_doacc011"
+	"$bumpmap" "models/dbd/doctor/outfit4/normacc11"
+	"$alphatest" 1
+	"$nocull" 1
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.4"	
+	"$lightwarptexture" "models/dbd/doctor/doctor_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/animatronic/clown/mi_k40sleeves008"
+	"$bumpmap" "models/dbd/animatronic/clown/norm_sleeves8"
+
+ 
+	"$phong" "1"
+	"$phongexponent" "25"
+	"$phongboost" "0.05"	
+	"$phongfresnelranges"	"[.5 5 15]"
+	"$halflambert" "1"
+}

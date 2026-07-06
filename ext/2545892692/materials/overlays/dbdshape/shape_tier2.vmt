@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdshape/shape_tier2"
+	"$translucent" 1
+}

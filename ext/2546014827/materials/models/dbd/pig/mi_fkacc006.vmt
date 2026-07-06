@@ -1,0 +1,8 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/pig/mi_fkacc006"
+	"$bumpmap" "models/dbd/pig/normacc006"
+	"$nocull" 1
+	"$alphatest" 1
+
+}

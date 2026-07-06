@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/animatronic/structures/mi_k40_pipes"
+	"$bumpmap" "models/dbd/animatronic/structures/norm_pipes"
+
+ 
+	"$phong" "1"
+	"$phongexponent" "25"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[.5 5 15]"
+	"$halflambert" "1"
+}

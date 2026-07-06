@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/animatronic/structures/mi_k40_concretbigblock_01"
+	"$bumpmap" "models/dbd/animatronic/structures/norm_block"
+
+ 
+	"$phong" "1"
+	"$phongexponent" "25"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[.5 5 15]"
+	"$halflambert" "1"
+}

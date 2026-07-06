@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/singularity/mi_k32rock01"
+	"$bumpmap" "models/dbd/singularity/norm_Body1"
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "1"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+	$translucent 1
+}

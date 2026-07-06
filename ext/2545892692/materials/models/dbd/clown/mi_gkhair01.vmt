@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/clown/mi_gkhair01"
+	"$bumpmap" "models/dbd/clown/hairnorm"
+	$alphatest 1
+	$nocull 1 
+        $alphatestreference 0.3
+        $allowalphatocoverage 1
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/clown/clown_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

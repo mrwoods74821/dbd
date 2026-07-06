@@ -1,0 +1,8 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/twins/alt/mi_k22fur006"
+	"$alphatest" 1
+	"$nocull" 1
+        $alphatestreference .5
+        $allowalphatocoverage 1
+}

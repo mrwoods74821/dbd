@@ -1,0 +1,9 @@
+"UnlitGeneric"
+{
+	"$basetexture"		"dbdrope/pod_tendrils2"
+	"$alphatest" 1
+	"$alphatestreference" .7
+	"$nocull"			1
+
+
+}

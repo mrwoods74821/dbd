@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/ghostface/viper/mi_okw008"
+	"$bumpmap" "models/dbd/ghostface/viper/normwep"
+}

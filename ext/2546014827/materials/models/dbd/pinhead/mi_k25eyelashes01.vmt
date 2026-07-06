@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/pinhead/mi_k25eyelashes01"
+	"$alphatest" 1
+}

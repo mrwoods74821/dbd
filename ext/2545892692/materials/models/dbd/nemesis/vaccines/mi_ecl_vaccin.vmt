@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/nemesis/vaccines/mi_ecl_vaccin"
+	"$bumpmap" "models/dbd/nemesis/vaccines/normvaccine"
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.25"	
+	"$lightwarptexture" "models/dbd/nemesis/nemesis_lightwarp"
+	"$phongfresnelranges"	"[2 15 60]"
+	"$halflambert" "1"
+}

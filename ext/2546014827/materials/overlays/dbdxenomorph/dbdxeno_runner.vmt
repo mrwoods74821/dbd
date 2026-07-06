@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdxenomorph/dbdxeno_runner"
+	"$translucent" 1
+}

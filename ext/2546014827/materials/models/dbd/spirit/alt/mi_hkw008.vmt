@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/spirit/mi_hkw008"
+	"$bumpmap"    "models/dbd/spirit/normwep8"
+	"$detail" "models/dbd/spirit/bdewep8"
+    	 $detailscale 1     
+       	 $detailblendfactor 8 
+      	 $detailblendmode 5   
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/spirit/spirit_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

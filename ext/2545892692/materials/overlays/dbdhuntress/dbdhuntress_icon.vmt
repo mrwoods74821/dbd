@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdhuntress/dbdhuntress_icon"
+	"$translucent" 1
+}

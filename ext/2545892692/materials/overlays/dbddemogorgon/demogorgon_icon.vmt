@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbddemogorgon/demogorgon_icon"
+	"$translucent" 1
+}

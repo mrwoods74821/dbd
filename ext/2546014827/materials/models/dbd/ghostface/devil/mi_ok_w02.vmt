@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/ghostface/devil/MI_OK_W02"
+	"$surfaceprop" "Metal"
+}

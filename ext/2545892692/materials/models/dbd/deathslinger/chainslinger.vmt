@@ -1,0 +1,9 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/dbd/deathslinger/chain"
+	"$vertexcolor"		1
+	"$nocull"			1
+	"$MinLight"		2
+	"$MaxLight"		1
+	"$alphatest"		1
+}

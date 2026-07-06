@@ -1,0 +1,11 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/oni/skin5/mi_skarms010"
+	"$bumpmap" "models/dbd/oni/skin5/norm_arms10"
+
+	"$phong" "1"
+	"$phongexponent" "20"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"  
+}

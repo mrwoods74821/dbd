@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/spirit/alt/mi_hkoutfit011"
+	"$bumpmap"    "models/dbd/spirit/alt/normoutfit11"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.35"	
+	"$lightwarptexture" "models/dbd/spirit/spirit_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

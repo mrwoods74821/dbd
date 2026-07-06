@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/hag/Hag_TrapTex1"
+	"$translucent" 1
+}

@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/oni/weps/mi_skw01"
+	"$bumpmap" "models/dbd/oni/weps/normwep1"
+
+	"$phong" "1"
+	"$phongexponent" "20"
+	"$phongboost" "0.4"	
+	"$lightwarptexture" "models/dbd/oni/oni_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"  
+}

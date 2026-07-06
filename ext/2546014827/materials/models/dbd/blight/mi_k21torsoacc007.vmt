@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/blight/mi_k21torsoacc007"
+	"$bumpmap"    "models/dbd/blight/normtorsoacc7"
+	"$detail" "models/dbd/blight/bdetorsoacc7"
+    	 $detailscale 1        	 
+	$detailblendfactor 2  
+      	 $detailblendmode 5  
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.65"	
+	"$lightwarptexture" "models/dbd/blight/blight_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

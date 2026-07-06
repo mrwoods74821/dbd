@@ -1,0 +1,14 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/ghostface/MI_OKMask01"
+	"$bumpmap" "models/dbd/ghostface/normmask"
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.33"	
+	"$lightwarptexture" "models/dbd/ghostface/gf_lightwarp"
+	"$phongfresnelranges"	"[1.1 5 60]"
+	"$halflambert" "1"
+
+}

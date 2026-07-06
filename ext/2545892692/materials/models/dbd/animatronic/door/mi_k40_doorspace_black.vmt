@@ -1,0 +1,8 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/animatronic/door/mi_black"
+	"$detail" "models/dbd/animatronic/door/mi_black"
+    	 $detailscale 1
+       	 $detailblendfactor .1
+      	 $detailblendmode 5
+}

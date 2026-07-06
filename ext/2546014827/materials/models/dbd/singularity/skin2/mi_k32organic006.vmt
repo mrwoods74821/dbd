@@ -1,0 +1,25 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/singularity/skin2/mi_k32organic006"
+	"$bumpmap" "models/dbd/singularity/skin2/norm_organic6"
+	"$detail" "models/dbd/singularity/skin2/E_organic6"
+    	 $detailscale 1     
+       	 $detailblendfactor 1
+      	 $detailblendmode 5    
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.5"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+     Proxies
+      {
+               Sine
+               {
+               sinemin      "0.2"   
+               sinemax      "0.6"
+               sineperiod   "12" 
+               resultVar     "$detailblendfactor[0]"  
+               }
+               } 
+      }  

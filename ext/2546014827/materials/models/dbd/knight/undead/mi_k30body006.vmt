@@ -1,0 +1,15 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/knight/undead/mi_k30body006"
+	"$detail" "models/dbd/knight/undead/bde_body"
+    	 $detailscale 1    
+       	 $detailblendfactor 2.25
+      	 $detailblendmode 5  
+	"$bumpmap" "models/dbd/knight/undead/norm_body6"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.12"	
+	"$phongfresnelranges"	"[0.75 5 15]"
+	"$halflambert" "1"
+}

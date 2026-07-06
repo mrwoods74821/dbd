@@ -1,0 +1,31 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/dbd/animatronic/door/detail_space"
+	"$translucent" 1
+	$color2 "{ 75 155 155 }"
+	"$detail" "models/dbd/animatronic/door/mi_K40_doorspace"
+    	 $detailscale 1
+       	 $detailblendfactor 1
+      	 $detailblendmode 4
+	
+
+
+
+"Proxies"
+	{
+	"TextureScroll"
+		{
+		"texturescrollvar" "$baseTextureTransform"
+		"texturescrollrate" "-0.5"
+		"texturescrollangle" "90.0"
+		}
+
+	"TextureScroll"
+		{
+		"texturescrollvar" "$detailtexturetransform" 
+		"texturescrollrate" "-0.1"
+		"texturescrollangle" "90.0"
+		}
+	}
+
+}

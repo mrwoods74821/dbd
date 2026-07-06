@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/clown/mi_gklegs009"
+	"$bumpmap"    "models/dbd/clown/normlegs9"
+	"$detail" "models/dbd/clown/bdelegs9"
+    	 $detailscale 1        //scales the detail texture to same size as diffuse.
+       	 $detailblendfactor 2  //lower values make the texture less visible. 0.0 - 1.0
+      	 $detailblendmode 5    //6 also works.
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/clown/clown_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/hag/mi_wilegs008"
+	"$bumpmap"    "models/dbd/hag/normlegs8"
+	"$detail" "models/dbd/hag/bdelegs8"
+    	 $detailscale 1     
+       	 $detailblendfactor 4
+      	 $detailblendmode 5   
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.5"	
+	"$lightwarptexture" "models/dbd/hag/hag_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

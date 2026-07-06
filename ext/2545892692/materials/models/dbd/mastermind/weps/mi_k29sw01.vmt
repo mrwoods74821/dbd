@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/mastermind/weps/mi_k29sw01"
+	"$bumpmap" "models/dbd/mastermind/weps/norm_wep1"
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.15"	
+	"$lightwarptexture" "models/dbd/mastermind/mastermind_lightwarp"
+	"$phongfresnelranges"	"[0.8 1 5]"
+	"$halflambert" "1"
+}

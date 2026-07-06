@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/animatronic/door/mi_k40_doorframe_01"
+	"$bumpmap" "models/dbd/animatronic/door/norm_doorframe"
+
+ 
+	"$phong" "1"
+	"$phongexponent" "25"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[.5 5 15]"
+	"$halflambert" "1"
+}

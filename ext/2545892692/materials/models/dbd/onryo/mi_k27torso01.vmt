@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/onryo/MI_K27Torso01"
+	"$bumpmap" "models/dbd/onryo/norm_torso1"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.33"	
+	"$lightwarptexture" "models/dbd/onryo/onryo_lightwarp"
+	"$phongfresnelranges"	"[1 1 1]"
+	"$halflambert" "1" 
+}

@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/trapper/mi_trtorso02"
+	"$bumpmap" "models/dbd/trapper/normtorso2"
+
+
+	"$phong" "1"
+	"$phongexponent" "25"
+	"$phongboost" "0.25"	
+	"$lightwarptexture" "models/dbd/trapper/trapper_lightwarp"
+	"$phongfresnelranges"	"[0.5 5 60]"
+	"$halflambert" "1"
+}

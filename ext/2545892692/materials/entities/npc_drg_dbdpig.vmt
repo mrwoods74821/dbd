@@ -1,0 +1,5 @@
+"Sprite"
+{
+	"$basetexture" "entities/npc_vj_pigdbd"
+	"$translucent" 1
+}

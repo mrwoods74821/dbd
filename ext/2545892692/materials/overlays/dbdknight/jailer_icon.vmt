@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdknight/jailer_icon"
+	"$translucent" 1
+}

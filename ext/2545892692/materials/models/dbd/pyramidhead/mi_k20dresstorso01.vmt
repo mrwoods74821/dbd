@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/pyramidhead/mi_k20dresstorso01"
+	"$bumpmap" "models/dbd/pyramidhead/dtorsonorm1"
+	"$alphatest" 1
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.25"	
+	"$lightwarptexture" "models/dbd/pyramidhead/ph_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

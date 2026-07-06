@@ -1,0 +1,8 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/unknown/mi_k35hair01"
+	$alphatest				1
+	$alphatestreference		0.05
+	$allowalphatocoverage	0
+	$nocull 1
+}

@@ -1,0 +1,26 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/singularity/mi_k32headmetal01"
+	"$bumpmap" "models/dbd/singularity/norm_Headmetal1"
+	"$detail" "models/dbd/singularity/E_headmetal"
+    	 $detailscale 1     
+       	 $detailblendfactor 1
+      	 $detailblendmode 5    
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+     Proxies
+      {
+               Sine
+               {
+               sinemin      "0.15"   
+               sinemax      "2"
+               sineperiod   "3" 
+               resultVar     "$detailblendfactor[0]"  
+               }
+               } 
+      }  
+

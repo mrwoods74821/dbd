@@ -1,0 +1,14 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/demogorgon/portal/mi_qkportalmid"
+	"$bumpmap"    "models/dbd/demogorgon/portal/normportal"
+	"$nocull" "1"
+	"$alphatest" "1"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/demogorgon/demo_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

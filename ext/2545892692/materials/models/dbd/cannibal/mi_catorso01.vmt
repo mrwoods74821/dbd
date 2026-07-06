@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/cannibal/mi_catorso01"
+	"$bumpmap" "models/dbd/cannibal/torsonorm"
+	"$nocull" 1
+
+	"$phong" "1"
+	"$phongexponent" "20"
+	"$phongboost" "0.15"	
+	"$lightwarptexture" "models/dbd/cannibal/cannibal_lightwarp"
+	"$phongfresnelranges"	"[0.8 5 60]"
+	"$halflambert" "1"  
+}

@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/oni/mi_skw01"
+	"$bumpmap" "models/dbd/oni/normwep1"
+}

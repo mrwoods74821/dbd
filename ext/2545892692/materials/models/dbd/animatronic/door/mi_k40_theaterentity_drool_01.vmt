@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/animatronic/door/mi_k40_entitywebs"
+	"$translucent" 1
+}

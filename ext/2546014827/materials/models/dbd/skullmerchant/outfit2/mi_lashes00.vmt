@@ -1,0 +1,6 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/skullmerchant/mi_lashes00"
+	"$alphatest" 1
+	"$nocull" 1
+}

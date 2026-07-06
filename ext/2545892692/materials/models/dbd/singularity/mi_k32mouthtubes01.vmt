@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/singularity/mi_k32mouthtubes01"
+	"$bumpmap" "models/dbd/singularity/norm_tube1"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+
+}

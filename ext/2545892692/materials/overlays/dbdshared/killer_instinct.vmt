@@ -1,0 +1,16 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdshared/killer_instinct"
+	"$translucent" 1
+
+     Proxies
+      {
+               Sine
+               {
+               sinemin      "0"   
+               sinemax      "1"
+               sineperiod   "2" 
+               resultVar     "$alpha[0]"  
+               }
+               } 
+      }  

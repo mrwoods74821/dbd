@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/hag/mi_wibody03.vmt"
+	"$bumpmap" "models/dbd/hag/normbody3.vmt"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.45"
+	"$lightwarptexture" "models/dbd/hag/hag_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

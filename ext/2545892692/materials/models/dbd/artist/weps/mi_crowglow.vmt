@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/artist/weps/mi_crowglow"
+	"$selfillum" 1
+	"$detail" "models/dbd/artist/weps/bdecrow"
+    	 $detailscale 1  
+       	 $detailblendfactor 1
+      	 $detailblendmode 5 
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.01"	
+	"$lightwarptexture" "models/dbd/artist/artist_lightwarp"
+	"$phongfresnelranges"	"[0.8 2 0.8]"
+	"$halflambert" "1"
+}

@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/onryo/rotten/MI_K27Head006"
+	"$bumpmap" "models/dbd/onryo/rotten/norm_head6"
+	"$detail" "models/dbd/onryo/rotten/bde_head6"
+    	 $detailscale 1  
+       	 $detailblendfactor 0.33
+      	 $detailblendmode 5 
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.15"	
+	"$lightwarptexture" "models/dbd/onryo/onryo_lightwarp"
+	"$phongfresnelranges"	"[1 1 1]"
+	"$halflambert" "1" 
+}

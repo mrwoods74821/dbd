@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/skullmerchant/mi_k31scanneracc00"
+
+
+	"$detail" "models/dbd/skullmerchant/mi_k31scanneracc00"
+    	 $detailscale 1       
+       	 $detailblendfactor 1
+      	 $detailblendmode 5  
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[1 1 15]"
+	"$halflambert" "1"
+}

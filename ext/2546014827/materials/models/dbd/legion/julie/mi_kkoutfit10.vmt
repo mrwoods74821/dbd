@@ -1,0 +1,18 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/legion/julie/MI_KKOutfit10"
+	"$bumpmap" "models/dbd/legion/julie/normoutfit10"
+	"$detail" "models/dbd/legion/julie/bdeoutfit10"
+    	 $detailscale 1        //scales the detail texture to same size as diffuse.
+       	 $detailblendfactor 4  //lower values make the texture less visible. 0.0 - 1.0
+      	 $detailblendmode 5    //6 also works.
+
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"	
+	"$lightwarptexture" "models/dbd/legion/legion_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

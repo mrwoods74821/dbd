@@ -1,0 +1,31 @@
+"UnlitGeneric"
+{
+	"$basetexture" "models/dbd/artist/weps/detail_arrow"
+	"$translucent" 1
+
+	"$detail" "models/dbd/artist/weps/artist_arrow"
+    	 $detailscale 1
+       	 $detailblendfactor 1
+      	 $detailblendmode 4
+	
+
+
+
+"Proxies"
+	{
+	"TextureScroll"
+		{
+		"texturescrollvar" "$baseTextureTransform"
+		"texturescrollrate" "-0.5"
+		"texturescrollangle" "90.0"
+		}
+
+	"TextureScroll"
+		{
+		"texturescrollvar" "$detailtexturetransform" 
+		"texturescrollrate" "-0.1"
+		"texturescrollangle" "90.0"
+		}
+	}
+
+}

@@ -1,0 +1,41 @@
+"VertexLitGeneric"
+{
+	"$bumpmap" "models/shadertest/shader3_normal"
+	"$model" 1
+	"$phong" "1"
+	"$phongexponent" "0"
+	"$phongboost" "0"	
+	"$lightwarptexture" "models/dbd/wraith/wraith_lightwarp"
+	"$phongfresnelranges"	"[1 5 1]"
+	"$halflambert" "1"  
+
+	// Use separate self-illum mask on Pre DX9 hardware
+	">=dx90_20b"
+	{
+		"$baseTexture" 		"models/dbd/wraith/cloak"
+	}
+
+	// Use redundant self-illum in base alpha on Pre DX9 hardware
+	"<dx90_20b"
+	{
+		"$baseTexture" 	"models/dbd/wraith/cloak"
+	}
+
+	"$cloakpassenabled"	"1"
+      	"$alphatest"            "1"
+	"$cloakfactor"		"0.95"
+	"$cloakcolortint"	"[1 1 1]"
+	"$refractamount"	"0.15"
+	"Proxies"
+	{
+		"Invisibility"
+		{ 
+		}
+	"TextureScroll"
+		{
+		"texturescrollvar" "$baseTextureTransform"
+		"texturescrollrate" "4"
+		"texturescrollangle" "-90.0"
+		}
+	}
+}

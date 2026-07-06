@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/knight/undead/mi_k30cloth006"
+	"$alphatest" 1
+	"$nocull" 1
+	"$bumpmap" "models/dbd/knight/undead/norm_cloth6"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.08"	
+	"$phongfresnelranges"	"[0.75 5 15]"
+	"$halflambert" "1"
+}

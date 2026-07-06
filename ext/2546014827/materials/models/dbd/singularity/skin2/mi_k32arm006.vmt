@@ -1,0 +1,27 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/singularity/skin2/mi_k32arm006"
+	"$bumpmap" "models/dbd/singularity/skin2/norm_arm6"
+	"$detail" "models/dbd/singularity/skin2/E_arm6"
+    	 $detailscale 1     
+       	 $detailblendfactor 1
+      	 $detailblendmode 5    
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.5"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+     Proxies
+      {
+               Sine
+               {
+               sinemin      "0.25"   
+               sinemax      "1"
+               sineperiod   "4" 
+               resultVar     "$detailblendfactor[0]"  
+               }
+               } 
+      }  
+
+

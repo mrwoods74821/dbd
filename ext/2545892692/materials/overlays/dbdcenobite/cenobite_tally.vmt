@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdcenobite/cenobite_tally"
+	"$translucent" 1
+}

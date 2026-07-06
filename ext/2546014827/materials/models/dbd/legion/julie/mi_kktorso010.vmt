@@ -1,0 +1,6 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/legion/julie/mi_kktorso010"
+	"$selfillum"        1
+	"$selfillummask" "models/dbd/legion/julie/bdetorso10"
+}

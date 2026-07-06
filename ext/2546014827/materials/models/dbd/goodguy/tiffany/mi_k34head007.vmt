@@ -1,0 +1,11 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/goodguy/tiffany/mi_k34head007"
+	"$bumpmap" "models/dbd/goodguy/tiffany/norm_head7"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

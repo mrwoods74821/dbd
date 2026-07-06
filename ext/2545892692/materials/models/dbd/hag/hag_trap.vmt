@@ -1,0 +1,5 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/hag/hag_trap"
+	"$alphatest" "1"
+}

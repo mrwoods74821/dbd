@@ -1,0 +1,17 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/hag/mi_wibody04"
+	"$bumpmap" "models/dbd/hag/normbody4"
+	"$detail" "models/dbd/hag/bdebody4.vmt"
+    	 $detailscale 1        //scales the detail texture to same size as diffuse.
+       	 $detailblendfactor 5 //lower values make the texture less visible. 0.0 - 1.0
+      	 $detailblendmode 5 //6 also works.
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.35"	
+	"$lightwarptexture" "models/dbd/hag/hag_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

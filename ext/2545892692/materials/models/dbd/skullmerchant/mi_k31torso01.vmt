@@ -1,0 +1,11 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/skullmerchant/mi_k31torso01"
+	"$bumpmap" "models/dbd/skullmerchant/norm_torso1"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.1"	
+	"$phongfresnelranges"	"[0.33 1 15]"
+	"$halflambert" "1"
+}
