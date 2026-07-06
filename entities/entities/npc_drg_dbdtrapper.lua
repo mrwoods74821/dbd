@@ -183,6 +183,7 @@ function ENT:DBDFPV_ForcePlayerLook(dur,useview,usepos,cusang)
 		local base = self.FPVBase
 		local attn = base:LookupAttachment("CamDetails")
 		local att = base:GetAttachment(attn)
+		if not att then return end
 		local ang = att.Ang
 
 		if usepos then
@@ -231,7 +232,7 @@ function ENT:SetupFPVBase()
 	if self.UseFPVBase == true then
 	self.FPVBase = ents.Create("prop_dbdfpv")
 	self:DeleteOnRemove(self.FPVBase)
-	self.FPVBase:SetModel("models/dbd/trapper_ref.mdl")
+	self.FPVBase:SetModel("models/dbd/fpvmdls/trapper_fpv.mdl")
 	self.FPVBase:SetParent(self)
 	self.FPVBase:SetAngles(self:GetAngles())
 

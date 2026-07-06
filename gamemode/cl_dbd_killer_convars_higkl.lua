@@ -1460,27 +1460,18 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	------------------- Chainsaw Bar ----------------------------------------------	
 	if CurTime() > dispcd then
 
-	local tempValue = bot:GetNWInt('DBDHillbilly_Temp',0)
-	local tempFill = math.Clamp(tempValue / 100, 0, 1)
-
 	local maxcvalue =  bot:GetNWInt('DBDHillbilly_RevTime',0)*3
 	local chargevalue = bot:GetNWInt('DBDHillbilly_RevCD',0)*1000
 	chargevalue = chargevalue/maxcvalue
 
-	if revving == true or tempValue > 0 then
+	if revving == true then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 	surface.SetDrawColor( Color(255,0,0,128) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25  - boxH / 2, boxW*1, boxH*0.2 )
 
-	if revving == true then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25  - boxH / 2, boxW-chargevalue, boxH*0.18 )
-	else
-	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25  - boxH / 2, boxW*tempFill, boxH*0.18 )
-	end
 	end
 	
 	--------------- CS cooldown ----------------------------

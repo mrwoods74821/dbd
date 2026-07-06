@@ -31,6 +31,10 @@ function GM:ContextMenuOpen()
     return false
 end
 
+function GM:ScoreboardShow()
+    return false
+end
+
 -- Completely disable the chatbox: no opening, no messages displayed.
 function GM:StartChat(isTeamChat)
     chat.Close()

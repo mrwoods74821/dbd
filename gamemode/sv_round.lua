@@ -76,6 +76,8 @@ function DBD_StartRound()
     local killerPly
     if volunteerStillValid() then
         killerPly = DBD_VOLUNTEER_KILLER
+    else
+        killerPly = players[1]
     end
 
     DBD_NPCS = { killer = NULL, survivors = {} }

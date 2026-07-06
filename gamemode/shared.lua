@@ -28,7 +28,6 @@ GM.DBD_Killers = {
     "npc_drg_dbdwraith",
     "npc_drg_dbdnurse",
     "npc_drg_dbdhuntress",
-    "npc_drg_dbddoctor",
 }
 
 GM.DBD_Survivors = {
@@ -37,7 +36,6 @@ GM.DBD_Survivors = {
     "npc_drg_dbd_s03_claudette",
     "npc_drg_dbd_s04_jake",
     "npc_drg_dbd_s05_nea",
-    "npc_drg_dbd_s09_feng",
 }
 
 GM.DBD_GeneratorModel = "models/dbd/interactable_objects/generator/generator_ref.mdl"
