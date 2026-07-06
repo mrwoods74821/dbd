@@ -18,6 +18,7 @@ AddCSLuaFile("cl_dbd_killicons.lua")
 AddCSLuaFile("sh_dbd_survivor_setup.lua")
 AddCSLuaFile("sh_dbd_lockers.lua")
 AddCSLuaFile("sh_dbd_niknaks.lua")
+AddCSLuaFile("cl_dbd_terror_radius.lua")
 
 DBD_CONVARS = {}
 
