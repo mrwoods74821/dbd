@@ -114,6 +114,10 @@ function DBD_Spectate(ply)
     net.Send(ply)
 end
 
+function GM:PlayerSay(ply, text, teamChat)
+    return ""
+end
+
 function DBD_LockPossession(npc)
     if not IsValid(npc) then return end
     npc.CanDispossess = function(self, ply)

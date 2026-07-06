@@ -31,6 +31,22 @@ function GM:ContextMenuOpen()
     return false
 end
 
+-- Completely disable the chatbox: no opening, no messages displayed.
 function GM:StartChat(isTeamChat)
+    chat.Close()
     return true
+end
+
+function GM:ChatText(index, name, text, type)
+    return true
+end
+
+function GM:OnPlayerChat(ply, text, teamChat, isDead)
+    return true
+end
+
+function GM:PlayerBindPress(ply, bind, pressed)
+    if bind == "say" or bind == "say_team" then
+        return true
+    end
 end

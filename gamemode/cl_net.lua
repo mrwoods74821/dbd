@@ -33,7 +33,6 @@ local messages = {}
 net.Receive("DBD_Message", function()
     local text = net.ReadString()
     table.insert(messages, { text = text, t = CurTime() })
-    chat.AddText(Color(255, 180, 60), "[DBD] ", Color(255, 255, 255), text)
 end)
 
 hook.Add("HUDPaint", "DBD_Messages", function()
