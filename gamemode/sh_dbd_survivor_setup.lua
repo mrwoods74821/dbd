@@ -145,11 +145,38 @@ if CLIENT then
 end
 
 -- Precaching Particles
--- PCFs are registered via content/particles/manifest.txt, which the engine
--- parses at startup (before any lua runs). We only need to precache the named
--- systems, and that must happen AFTER InitPostEntity so the manifest has been
--- loaded -- calling PrecacheParticleSystem during gamemode init is too early
--- and produces "unknown particle system" warnings.
+-- game.AddParticles() must be called at FILE SCOPE (not in a hook). The engine
+-- processes the registered PCF list during its initialization phase, BEFORE any
+-- InitPostEntity hooks fire. Calling it inside InitPostEntity is too late --
+-- the engine has already flushed the list, producing "unknown particle system"
+-- warnings. PrecacheParticleSystem() is deferred to InitPostEntity since that's
+-- when entities exist and precaching makes sense.
+
+local DBD_PCF_FILES = {
+	"particles/blood_impact.pcf",
+	"particles/impact_fx.pcf",
+	"particles/dbd/dbd_particles_fx.pcf",
+	"particles/dbdartist_fx.pcf",
+	"particles/dbdcenobite_fx.pcf",
+	"particles/dbdclown_fx.pcf",
+	"particles/dbddoctor_fx.pcf",
+	"particles/dbddredge_fx.pcf",
+	"particles/dbdhag_fx.pcf",
+	"particles/dbdhawkins_fx.pcf",
+	"particles/dbdknight_fx.pcf",
+	"particles/dbd_macmillanestates_fx.pcf",
+	"particles/dbdmori_fx.pcf",
+	"particles/dbdnemesis_fx.pcf",
+	"particles/dbdnurse_fx.pcf",
+	"particles/dbdoni_fx.pcf",
+	"particles/dbdunknown_fx.pcf",
+	"particles/dbdxeno_effects.pcf",
+	"particles/executioner_fx.pcf",
+	"particles/ghostface_fx.pcf",
+	"particles/nightmaredbd_fx.pcf",
+	"particles/plague_fx.pcf",
+	"particles/singularitydbd_fx.pcf",
+}
 
 local DBD_PARTICLES = {
 	-- HL2 / generic impacts (used by gamemode code)
@@ -281,6 +308,12 @@ local DBD_PARTICLES = {
 	"nightmare_bloosplatter_c",
 	"nightmare_dreamparticles",
 }
+
+-- Register all PCF files at file scope so the engine processes them
+-- during its initialization phase (before InitPostEntity hooks fire).
+for _, pcf in ipairs(DBD_PCF_FILES) do
+	game.AddParticles(pcf)
+end
 
 hook.Add("InitPostEntity", "DBD_PrecacheParticles", function()
 	for _, name in ipairs(DBD_PARTICLES) do

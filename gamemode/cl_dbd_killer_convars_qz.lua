@@ -2494,10 +2494,11 @@ hook.Add( "HUDPaint", "DBDTrapper_PossessorPowerStuff", function()
 
 	-- Inventory count
 	local inv = bot:GetNWInt('DBDTrapper_Inventory', 0)
-	surface.SetFont( "HudSelectionText" )
+	surface.SetFont( "HudNumbers" )
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.6, scrh / 1.08 + scrh * 0.04 - boxH / 2 )
-	surface.DrawText( "TRAPS: " .. tostring(inv) )
+	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 )
+	surface.DrawText( inv, true )
+	surface.SetFont( "HudSelectionText" )
 
 	-- Possession prompts for nearest owned trap
 	local nearestTrap = nil
