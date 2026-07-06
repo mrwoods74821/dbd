@@ -73,11 +73,11 @@ function DBD_StartRound()
         return
     end
 
-    local killerPly
+    local survivorPly
     if volunteerStillValid() then
-        killerPly = DBD_VOLUNTEER_KILLER
+        survivorPly = DBD_VOLUNTEER_KILLER
     else
-        killerPly = players[1]
+        survivorPly = players[1]
     end
 
     DBD_NPCS = { killer = NULL, survivors = {} }
@@ -125,12 +125,10 @@ function DBD_StartRound()
 
     local survivorPlayers = {}
     for _, p in ipairs(players) do
-        if p ~= killerPly then table.insert(survivorPlayers, p) end
+        if p ~= survivorPly then table.insert(survivorPlayers, p) end
     end
-
-    if killerPly then
-        killerPly:SetTeam(TEAM_KILLER)
-        DBD_AssignPlayerToNPC(killerPly, DBD_NPCS.killer)
+    if survivorPly then
+        table.insert(survivorPlayers, 1, survivorPly)
     end
 
     for i, npc in ipairs(DBD_NPCS.survivors) do
@@ -140,7 +138,7 @@ function DBD_StartRound()
         end
     end
     for _, p in ipairs(players) do
-        if p ~= killerPly and not DBD_PLAYER_NPCS[p] and not DBD_ESCAPED[p] then
+        if not DBD_PLAYER_NPCS[p] and not DBD_ESCAPED[p] then
             p:SetTeam(TEAM_SPECTATOR)
             DBD_Spectate(p)
         end

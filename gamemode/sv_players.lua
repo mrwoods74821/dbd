@@ -41,6 +41,7 @@ function DBD_PickSpawn(spawns, opts)
     local maxKiller = opts.maxKiller or 0
     local minSurvivor = opts.minSurvivor or 0
     local avoidKillerPVS = opts.avoidKillerPVS or false
+    local bestPos, bestDist = nil, -1
     for _ = 1, 40 do
         local p = spawns[math.random(#spawns)] + Vector(math.random(-128, 128), math.random(-128, 128), 8)
         local tr = util.TraceHull({
@@ -51,8 +52,10 @@ function DBD_PickSpawn(spawns, opts)
         if not tr.StartSolid and not tr.AllSolid then
             local pos = tr.HitPos
             local valid = true
+            local minDist = math.huge
             if IsValid(DBD_NPCS.killer) then
                 local dSqr = DBD_NPCS.killer:GetPos():DistToSqr(pos)
+                minDist = math.min(minDist, math.sqrt(dSqr))
                 if minKiller > 0 and dSqr < minKiller * minKiller then valid = false end
                 if maxKiller > 0 and dSqr > maxKiller * maxKiller then valid = false end
                 if valid and avoidKillerPVS and DBD.BSP then
@@ -61,17 +64,23 @@ function DBD_PickSpawn(spawns, opts)
                     end
                 end
             end
-            if valid and minSurvivor > 0 then
+            if minSurvivor > 0 then
                 for _, npc in ipairs(DBD_NPCS.survivors) do
-                    if IsValid(npc) and npc:GetPos():DistToSqr(pos) < minSurvivor * minSurvivor then
-                        valid = false
-                        break
+                    if IsValid(npc) then
+                        local d = math.sqrt(npc:GetPos():DistToSqr(pos))
+                        minDist = math.min(minDist, d)
+                        if d < minSurvivor then valid = false end
                     end
                 end
             end
             if valid then return pos end
+            if minDist > bestDist then
+                bestPos = pos
+                bestDist = minDist
+            end
         end
     end
+    if bestPos then return bestPos end
     return spawns[math.random(#spawns)]
 end
 
