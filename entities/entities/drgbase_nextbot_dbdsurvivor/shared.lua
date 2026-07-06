@@ -209,6 +209,7 @@ ENT.PossessionBinds = {
     [IN_JUMP] = {
         {
             coroutine = true,
+            onbuttondown = function(self) self:DoGesture("PointTo") end,
             onkeydown = function(self)
                 if self.CanJump then
                     self:JumpCustom()
@@ -224,12 +225,6 @@ ENT.PossessionBinds = {
             onkeydown = function(self)
                 -- Nothing right now
             end
-        }
-    },
-    [KEY_1] = {
-        {
-            coroutine = true,
-            onbuttondown = function(self) self:DoGesture("PointTo") end,
         }
     },
     [KEY_2] = {
