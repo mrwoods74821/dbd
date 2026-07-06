@@ -161,31 +161,35 @@ if SERVER then -- [[ SERVER SECTION ]] --
     -- Vaulting
     function ENT:Vault()
         if self:IsInFallStagger() or not self:IsOnGround() or self.VaultCD > CurTime() or self:IsInAction() then return end
-        if not (self:IsPlayingSequence("VaultFast") or self:IsPlayingSequence("VaultMid") or self:IsPlayingSequence("VaultSlow")) then
-            if self:IsRunning() and not self:IsCrouching() then
-                local fastSpeed = self.DefaultRunSpeed * self.DefaultRunSpeed - self.DefaultRunSpeed * self.DefaultRunSpeed * 0.05
-                if self:GetVelocity():DistToSqr(vector_origin) >= fastSpeed then
-                    if self:CheckVault("VaultFast") then
-                        self.VaultMomentum = true
-                        self:EffortLightSound()
-                        self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
-                        self:RemoveAllGestures()
-                        self:Custom_PlaySequence("VaultFast", 1, 2)
-                    end
-                else
-                    if self:CheckVault("VaultMid") then
-                        self:EffortLightSound()
-                        self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
-                        self:RemoveAllGestures()
-                        self:Custom_PlaySequence("VaultMid", 1, 2)
-                    end
+        for seqName, _ in pairs(self.VaultingSeqs) do
+            if self:IsPlayingSequence(seqName) then return end
+        end
+        if self:IsRunning() and not self:IsCrouching() then
+            local fastSpeed = self.DefaultRunSpeed * self.DefaultRunSpeed - self.DefaultRunSpeed * self.DefaultRunSpeed * 0.05
+            if self:GetVelocity():DistToSqr(vector_origin) >= fastSpeed then
+                if self:CheckVault("VaultFast") then
+                    self.VaultCD = CurTime() + 1
+                    self.VaultMomentum = true
+                    self:EffortLightSound()
+                    self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
+                    self:RemoveAllGestures()
+                    self:Custom_PlaySequence("VaultFast", 1, 2)
                 end
             else
-                if self:CheckVault("VaultSlow") then
+                if self:CheckVault("VaultMid") then
+                    self.VaultCD = CurTime() + 1
                     self:EffortLightSound()
+                    self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
                     self:RemoveAllGestures()
-                    self:Custom_PlaySequence("VaultSlow", 1, 2)
+                    self:Custom_PlaySequence("VaultMid", 1, 2)
                 end
+            end
+        else
+            if self:CheckVault("VaultSlow") then
+                self.VaultCD = CurTime() + 1
+                self:EffortLightSound()
+                self:RemoveAllGestures()
+                self:Custom_PlaySequence("VaultSlow", 1, 2)
             end
         end
     end

@@ -231,7 +231,7 @@ function ENT:SetupFPVBase()
 	if self.UseFPVBase == true then
 	self.FPVBase = ents.Create("prop_dbdfpv")
 	self:DeleteOnRemove(self.FPVBase)
-	self.FPVBase:SetModel("models/dbd/fpvmdls/trapper_fpv.mdl")
+	self.FPVBase:SetModel("models/dbd/trapper_ref.mdl")
 	self.FPVBase:SetParent(self)
 	self.FPVBase:SetAngles(self:GetAngles())
 
