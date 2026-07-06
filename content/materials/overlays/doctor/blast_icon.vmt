@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/doctor/blast_icon"
+	"$translucent" 1
+}

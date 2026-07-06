@@ -1,0 +1,5 @@
+ENT.Base 			= "base_gmodentity"
+ENT.Type 			= "ai"
+ENT.PrintName 		= "Phantasm trap"
+ENT.Author 			= "Jmar"
+ENT.Purpose 		= "Area Control"

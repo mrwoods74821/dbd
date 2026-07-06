@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/hillbilly/mi_tcacc02"
+	"$bumpmap" "models/dbd/hillbilly/normacc2"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/hillbilly/hillbilly_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

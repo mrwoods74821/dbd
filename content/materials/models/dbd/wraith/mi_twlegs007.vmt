@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/wraith/mi_twlegs007"
+	"$bumpmap"    "models/dbd/wraith/normlegs7"
+
+
+	"$phong" "1"
+	"$phongexponent" "20"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/wraith/wraith_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"  
+}

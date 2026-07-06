@@ -1,0 +1,16 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/doctor/outfit6/mi_doaccseringe006"
+	"$bumpmap" "models/dbd/doctor/outfit6/normsyringe"
+	"$detail"	"models/dbd/doctor/outfit6/bdesyringe"
+    	 $detailscale 1     
+       	 $detailblendfactor 3
+      	 $detailblendmode 5
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.3"	
+	"$lightwarptexture" "models/dbd/doctor/doctor_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

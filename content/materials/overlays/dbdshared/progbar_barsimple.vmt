@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdshared/progbar_barsimple"
+	"$translucent" 1
+}

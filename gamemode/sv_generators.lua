@@ -463,6 +463,7 @@ function DBD_MonitorEscape()
             for _, zone in ipairs(DBD_ESCAPE_ZONES) do
                 if surv:GetPos():DistToSqr(zone) <= rangeSqr then
                     surv.DBD_Escaped = true
+                    surv:SetNWBool("DBD_Escaped", true)
                     DBD_ESCAPED_COUNT = (DBD_ESCAPED_COUNT or 0) + 1
                     local ply = DBD_NPC_PLAYER[surv]
                     if IsValid(ply) then
@@ -472,7 +473,11 @@ function DBD_MonitorEscape()
                     end
                     if IsValid(surv) then
                         if surv.IsDrGNextbot and surv:IsPossessed() then surv:Dispossess() end
-                        surv:Remove()
+                        surv:SetNoDraw(true)
+                        surv:SetNotSolid(true)
+                        surv:SetCollisionGroup(COLLISION_GROUP_DEBRIS)
+                        surv:SetMoveType(MOVETYPE_NONE)
+                        surv:SetAIDisabled(true)
                     end
                     if IsValid(ply) then DBD_Spectate(ply) end
                     break

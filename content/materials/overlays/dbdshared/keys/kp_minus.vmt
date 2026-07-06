@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/dbdshared/keys/kp_minus"
+	"$translucent" 1
+}

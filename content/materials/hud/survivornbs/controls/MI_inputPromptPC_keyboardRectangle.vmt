@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "hud/survivornbs/controls/inputPromptPC_keyboardRectangle"
+	"$translucent" "1"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+}

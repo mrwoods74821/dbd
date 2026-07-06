@@ -1,0 +1,14 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/nurse/outfit007/mi_tndress007"
+	"$nocull" 1
+	"$bumpmap" "models/dbd/nurse/outfit007/normdress7"
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.25"	
+	"$lightwarptexture" "models/dbd/nurse/nurse_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

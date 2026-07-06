@@ -1,0 +1,17 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/huntress/mi_behead01"
+	"$bumpmap" "models/dbd/huntress/normhead007"
+	"$detail" "models/dbd/huntress/bdehead007"
+    	 $detailscale 1     
+       	 $detailblendfactor 3
+      	 $detailblendmode 5    
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.05"	
+	"$lightwarptexture" "models/dbd/huntress/huntress_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}
+

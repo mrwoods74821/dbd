@@ -1,0 +1,6 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/wraith/mi_twwebs008_mask"
+	"$nocull" 1
+	"$translucent" 1
+}

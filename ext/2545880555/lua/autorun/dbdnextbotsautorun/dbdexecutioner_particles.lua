@@ -1,0 +1,5 @@
+game.AddParticles( "particles/executioner_fx.pcf" )
+PrecacheParticleSystem( "executioner_previz" )
+PrecacheParticleSystem( "executioner_previzb" )
+PrecacheParticleSystem( "executioner_previzc" )
+PrecacheParticleSystem( "executioner_barbedwire" )

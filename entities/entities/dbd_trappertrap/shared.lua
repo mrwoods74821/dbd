@@ -1,0 +1,5 @@
+ENT.Base 			= "base_gmodentity"
+ENT.Type 			= "ai"
+ENT.PrintName 		= "Beartrap"
+ENT.Author 			= "Jmar"
+ENT.Purpose 		= "Trap people"

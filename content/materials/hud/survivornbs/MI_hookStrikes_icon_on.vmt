@@ -1,0 +1,7 @@
+"UnlitGeneric"
+{
+	"$basetexture" "hud/survivornbs/hookStrikes_icon_on"
+	"$translucent" "1"
+	"$vertexcolor" 1
+	"$vertexalpha" 1
+}

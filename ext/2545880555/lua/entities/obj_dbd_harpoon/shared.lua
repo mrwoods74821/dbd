@@ -1,0 +1,5 @@
+ENT.Base 			= "base_gmodentity"
+ENT.Type 			= "anim"
+ENT.PrintName 		= "The Harpoon"
+ENT.Author 			= "Jmar"
+ENT.Purpose 		= "Impale people" 

@@ -1,0 +1,13 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/nurse/weps/mi_tn_w03"
+	"$bumpmap" "models/dbd/nurse/weps/normwep3"
+
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	"$phongboost" "0.5"	
+	"$lightwarptexture" "models/dbd/nurse/nurse_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

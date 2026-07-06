@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "hud/survivornbs/status/statusIcon_carried"
+	"$translucent" "1"
+}

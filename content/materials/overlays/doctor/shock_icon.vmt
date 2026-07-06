@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "overlays/doctor/shock_icon"
+	"$translucent" 1
+}

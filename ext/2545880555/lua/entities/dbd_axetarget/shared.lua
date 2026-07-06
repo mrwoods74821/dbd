@@ -1,0 +1,5 @@
+ENT.Base 			= "base_gmodentity"
+ENT.Type 			= "anim"
+ENT.PrintName 		= "The Reference"
+ENT.Author 			= "Jmar"
+ENT.Purpose 		= "Used for custom player animations for dbd animatronic"

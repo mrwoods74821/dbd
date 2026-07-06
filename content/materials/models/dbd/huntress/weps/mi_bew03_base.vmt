@@ -1,0 +1,12 @@
+"VertexlitGeneric"
+{
+	"$basetexture" "models/dbd/huntress/weps/mi_bew03_base"
+	"$bumpmap" "models/dbd/huntress/weps/normwep3base"
+
+	"$phong" "1"
+	"$phongexponent" "10"
+	$phongboost	0.005	
+	"$lightwarptexture" "models/dbd/huntress/huntress_lightwarp"
+	"$phongfresnelranges"	"[1 5 60]"
+	"$halflambert" "1"
+}

@@ -1,0 +1,5 @@
+ENT.Base 			= "base_gmodentity"
+ENT.Type 			= "ai"
+ENT.PrintName 		= "The Footfall"
+ENT.Author 			= "Jmar"
+ENT.Purpose 		= "Trick people"

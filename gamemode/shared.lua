@@ -4,6 +4,13 @@ GM.Version = "0.2"
 
 DeriveGamemode("sandbox")
 
+-- DBD NPC framework: must load before entities/entities/ scripts.
+-- sh_dbd_survivor_setup defines DBD_RANGE_METER (used at file-load time by
+-- drgbase_nextbot_dbdsurvivor/shared.lua); sh_dbd_lockers adds Vehicle meta
+-- methods (SearchEmpty/SearchFound) referenced by the killer base.
+include("sh_dbd_survivor_setup.lua")
+include("sh_dbd_lockers.lua")
+
 TEAM_SURVIVOR = 1
 TEAM_KILLER = 2
 TEAM_SPECTATOR = 3
@@ -19,6 +26,8 @@ GM.DBD_Killers = {
     "npc_drg_dbdhillbilly",
     "npc_drg_dbdwraith",
     "npc_drg_dbdnurse",
+    "npc_drg_dbdhuntress",
+    "npc_drg_dbddoctor",
 }
 
 GM.DBD_Survivors = {
@@ -27,6 +36,7 @@ GM.DBD_Survivors = {
     "npc_drg_dbd_s03_claudette",
     "npc_drg_dbd_s04_jake",
     "npc_drg_dbd_s05_nea",
+    "npc_drg_dbd_s09_feng",
 }
 
 GM.DBD_GeneratorModel = "models/dbd/interactable_objects/generator/generator_ref.mdl"

@@ -12,3 +12,6 @@ Thumbs.db
 *.bak
 *.swp
 *~
+
+# Map files (too large for Git, stored in garrysmod/maps/)
+*.bsp

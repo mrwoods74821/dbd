@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$basetexture" "hud/survivornbs/hookStrikes_icon_off"
+	"$translucent" "1"
+}
