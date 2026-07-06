@@ -14,6 +14,13 @@ function DBD_GetSpawnPoints()
             table.insert(pts, e:GetPos())
         end
     end
+    -- Fallback: read spawn points from BSP entity data via NikNaks.
+    -- Works even if map entities haven't spawned yet or were stripped.
+    if #pts == 0 and DBD.HasNikNaks then
+        for _, v in ipairs(DBD.GetMapSpawnPoints()) do
+            table.insert(pts, v)
+        end
+    end
     if #pts == 0 and navmesh.IsLoaded() then
         for _, area in ipairs(navmesh.GetAllNavAreas()) do
             if area:GetSizeX() > 80 and area:GetSizeY() > 80 then
@@ -33,6 +40,7 @@ function DBD_PickSpawn(spawns, opts)
     local minKiller = opts.minKiller or 0
     local maxKiller = opts.maxKiller or 0
     local minSurvivor = opts.minSurvivor or 0
+    local avoidKillerPVS = opts.avoidKillerPVS or false
     for _ = 1, 40 do
         local p = spawns[math.random(#spawns)] + Vector(math.random(-128, 128), math.random(-128, 128), 8)
         local tr = util.TraceHull({
@@ -47,6 +55,11 @@ function DBD_PickSpawn(spawns, opts)
                 local dSqr = DBD_NPCS.killer:GetPos():DistToSqr(pos)
                 if minKiller > 0 and dSqr < minKiller * minKiller then valid = false end
                 if maxKiller > 0 and dSqr > maxKiller * maxKiller then valid = false end
+                if valid and avoidKillerPVS and DBD.BSP then
+                    if DBD.BSP:PVSCheck(DBD_NPCS.killer:EyePos(), pos) then
+                        valid = false
+                    end
+                end
             end
             if valid and minSurvivor > 0 then
                 for _, npc in ipairs(DBD_NPCS.survivors) do

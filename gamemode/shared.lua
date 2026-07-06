@@ -8,6 +8,7 @@ DeriveGamemode("sandbox")
 -- sh_dbd_survivor_setup defines DBD_RANGE_METER (used at file-load time by
 -- drgbase_nextbot_dbdsurvivor/shared.lua); sh_dbd_lockers adds Vehicle meta
 -- methods (SearchEmpty/SearchFound) referenced by the killer base.
+include("sh_dbd_niknaks.lua")
 include("sh_dbd_survivor_setup.lua")
 include("sh_dbd_lockers.lua")
 

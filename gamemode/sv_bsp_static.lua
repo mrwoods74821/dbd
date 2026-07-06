@@ -432,19 +432,38 @@ function DBD_GetGenPositions()
     end
 
     if not raw then
-        DBD_STATIC_PROPS = nil
-        local info, err = DBD_StaticProp_Parse()
-        if not info then
-            MsgC(Color(255, 80, 80), "[DBD] Could not parse BSP for generator positions: " .. tostring(err) .. "\n")
-            DBD_GEN_POSITIONS = {}
-            return DBD_GEN_POSITIONS
+        -- Try NikNaks first (handles all BSP versions cleanly).
+        if DBD.HasNikNaks and DBD.BSP then
+            local props = DBD.BSP:GetStaticProps()
+            if props and #props > 0 then
+                raw = {}
+                for _, p in ipairs(props) do
+                    local mdl = string.lower(p:GetModel() or "")
+                    if string.find(mdl, GEN_MODEL_MATCH, 1, true) then
+                        table.insert(raw, { pos = p:GetPos(), ang = p:GetAngles() })
+                    end
+                end
+                MsgC(Color(0, 255, 100), string.format(
+                    "[DBD] NikNaks found %d generator static prop(s)\n", #raw))
+            end
         end
 
-        raw = {}
-        for _, p in ipairs(info.props) do
-            local mdl = string.lower(p.model or "")
-            if string.find(mdl, GEN_MODEL_MATCH, 1, true) then
-                table.insert(raw, { pos = p.origin, ang = p.angles })
+        -- Fallback: hand-rolled BSP parser.
+        if not raw then
+            DBD_STATIC_PROPS = nil
+            local info, err = DBD_StaticProp_Parse()
+            if not info then
+                MsgC(Color(255, 80, 80), "[DBD] Could not parse BSP for generator positions: " .. tostring(err) .. "\n")
+                DBD_GEN_POSITIONS = {}
+                return DBD_GEN_POSITIONS
+            end
+
+            raw = {}
+            for _, p in ipairs(info.props) do
+                local mdl = string.lower(p.model or "")
+                if string.find(mdl, GEN_MODEL_MATCH, 1, true) then
+                    table.insert(raw, { pos = p.origin, ang = p.angles })
+                end
             end
         end
     end

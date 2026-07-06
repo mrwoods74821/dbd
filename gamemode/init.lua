@@ -17,6 +17,7 @@ AddCSLuaFile("cl_dbd_survivor_menu.lua")
 AddCSLuaFile("cl_dbd_killicons.lua")
 AddCSLuaFile("sh_dbd_survivor_setup.lua")
 AddCSLuaFile("sh_dbd_lockers.lua")
+AddCSLuaFile("sh_dbd_niknaks.lua")
 
 DBD_CONVARS = {}
 
@@ -25,6 +26,7 @@ include("sv_round.lua")
 include("sv_players.lua")
 include("sv_generators.lua")
 include("sv_bsp_static.lua")
+include("sv_dbd_terror_radius.lua")
 include("sv_editor.lua")
 
 -- DBD NPC server-only setup (movement hooks)
