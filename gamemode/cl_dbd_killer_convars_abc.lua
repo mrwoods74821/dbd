@@ -400,12 +400,12 @@ hook.Add( "HUDPaint", "DBDClown_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbdclown/dbdclown_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	------- Bottle Count -------
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( colbot.r, colbot.g, colbot.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 	surface.DrawText( bottles,true)	
 	surface.SetFont( "HudSelectionText" ) 
 
@@ -766,7 +766,7 @@ hook.Add( "HUDPaint", "DBDChucky_PossessorPowerStuff", function()
 		end
 	
 		surface.SetDrawColor( Color(255,0,0,128) ) 
-		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+		surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	-------------------- Charge Bar ---------------------------------------------
 	
@@ -785,7 +785,7 @@ hook.Add( "HUDPaint", "DBDChucky_PossessorPowerStuff", function()
 		if tiptoe and !dashing and !charging  then
 			surface.SetFont( "HudNumbers" ) 
 			surface.SetTextColor( col.r, col.g, col.b )
-			surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+			surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 			surface.DrawText( ttoetext,true)
 		
 			end		
@@ -795,7 +795,7 @@ hook.Add( "HUDPaint", "DBDChucky_PossessorPowerStuff", function()
 	if !tiptoe and !dashing and !charging and CurTime() > dispcd then
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 
 		if CurTime() < cooldown then
 			surface.DrawText( cdtext,true)	
@@ -1169,7 +1169,7 @@ hook.Add( "HUDPaint", "DBDCannibal_PossessorPowerStuff", function()
 	surface.SetTextColor( col.r, col.g, col.b )
 	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetFont( "HudSelectionText" ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 	 
 	 
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
@@ -1178,7 +1178,7 @@ hook.Add( "HUDPaint", "DBDCannibal_PossessorPowerStuff", function()
 	
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.165 + scrh * 0.04 - boxH / 2.6, boxW*0.2, boxH*0.15 )		
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.165  - boxH / 2.6, boxW*0.2, boxH*0.15 )		
 	
 
 	if sweeping == true then
@@ -1188,7 +1188,7 @@ hook.Add( "HUDPaint", "DBDCannibal_PossessorPowerStuff", function()
 	end
 
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.165 + scrh * 0.04 - boxH / 2.6, boxW*cscharges, boxH*0.15 )	
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.165  - boxH / 2.6, boxW*cscharges, boxH*0.15 )	
 	------------------- Button Binding ----------------------------------------------
 
 if CurTime() > dispcd then
@@ -1533,12 +1533,12 @@ hook.Add( "HUDPaint", "DBDBlight_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/blight/blight_powericon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )	
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )	
 	
 	------- Charge Count -------
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 	
 	if fatigued == false then
 	surface.DrawText( charges,true)
@@ -1857,7 +1857,7 @@ hook.Add( "HUDPaint", "DBDArtist_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbdartist/artist_powericon")) 
 	surface.SetFont( "HudSelectionText" ) 
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 
 
 
@@ -1938,7 +1938,7 @@ hook.Add( "HUDPaint", "DBDArtist_PossessorPowerStuff", function()
 	local reloadkey = input.LookupBinding( "+reload" )
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 	surface.DrawText(  crows ,true)
 	
 
@@ -1965,13 +1965,13 @@ hook.Add( "HUDPaint", "DBDArtist_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon(pathkeys..BindD("+duck"))) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.55, scrh / 1.11 + scrh * 0.04 - boxH / 2, boxW*0.15, boxH*0.6 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.55, scrh / 1.11  - boxH / 2, boxW*0.15, boxH*0.6 )
 	
 	surface.SetFont( "HudSelectionText" ) 
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.55, scrh / 1.14 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.55, scrh / 1.14  - boxH / 2 ) 
 	surface.DrawText( "Aim Type : "..aimtype) 
 	
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.39, scrh / 1.08 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.39, scrh / 1.08  - boxH / 2 ) 
 	surface.DrawText( "Change ") 
 	end
 	
@@ -2532,7 +2532,7 @@ hook.Add( "HUDPaint", "DBDAnimatronic_PossessorPowerStuff", function()
 
 
 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	for k,v in pairs(ents.GetAll()) do
 
@@ -2599,7 +2599,7 @@ hook.Add( "HUDPaint", "DBDAnimatronic_PossessorPowerStuff", function()
 	------- Axe Regain Count -------
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 	surface.DrawText( axerespawntime,true)	
 	surface.SetFont( "HudSelectionText" ) 
 	

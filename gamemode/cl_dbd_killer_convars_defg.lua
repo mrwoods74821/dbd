@@ -414,7 +414,7 @@ hook.Add( "HUDPaint", "DBDKnight_PossessorPowerStuff", function()
 	charges = charges/maxcharges
 	surface.SetTexture(DBDIcon("overlays/dbdknight/"..curguard.."_icon"))
 	surface.SetDrawColor( col.r, col.g, col.b ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 	
 	-------------- Power Bar -------------------------------------------------------
 	if summoning then
@@ -429,7 +429,7 @@ hook.Add( "HUDPaint", "DBDKnight_PossessorPowerStuff", function()
 	
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 	surface.DrawText(  ptokens ,true)		
 	
 	end
@@ -497,14 +497,14 @@ hook.Add( "HUDPaint", "DBDKnight_PossessorPowerStuff", function()
 
 	surface.SetTexture(DBDIcon(pathkeys..BindD("+reload"))) 
 	surface.SetTextColor( col.r, col.g, col.b ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.55, scrh / 1.11 + scrh * 0.04 - boxH / 2, boxW*0.15, boxH*0.6 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.55, scrh / 1.11  - boxH / 2, boxW*0.15, boxH*0.6 )
 	
 	
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.59, scrh / 1.14 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.59, scrh / 1.14  - boxH / 2 ) 
 	surface.SetFont( "HudSelectionText" )
 	surface.DrawText( "Summon Type : "..stype) 
 	
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.39, scrh / 1.08 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.39, scrh / 1.08  - boxH / 2 ) 
 	surface.DrawText( "Change")
 	
 	if IsValid(guard) then
@@ -517,14 +517,14 @@ hook.Add( "HUDPaint", "DBDKnight_PossessorPowerStuff", function()
 	
 	surface.SetTexture(DBDIcon(pathkeys..BindD("+duck"))) 
 	surface.SetDrawColor( Color(255,255,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1, scrh / 1 + scrh * 0.04 - boxH / 1, boxW*0.12, boxH*0.5 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1, scrh / 1  - boxH / 1, boxW*0.12, boxH*0.5 )
 	
 	------------------- Timers ----------------------------------------------	
 	if !gghosted then
 	
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 	surface.DrawText(  gexpiretime ,true)	
 	
 	end
@@ -912,7 +912,7 @@ hook.Add( "HUDPaint", "DBDDeathslinger_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbddeathslinger/harpoon_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 
 		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 		surface.SetDrawColor( Color(255,0,0,128) ) 
@@ -1308,7 +1308,7 @@ hook.Add( "HUDPaint", "DBDDemo_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbddemogorgon/demogorgon_icon"))
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	
 	------------------- Binds ----------------------------------------------
@@ -1316,7 +1316,7 @@ hook.Add( "HUDPaint", "DBDDemo_PossessorPowerStuff", function()
 	if tpcd != 0 then
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 	surface.DrawText( tpcd,true)	
 	surface.SetFont( "HudSelectionText" ) 
 	end
@@ -1920,12 +1920,12 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 	surface.SetTexture(DBDIcon("overlays/doctor/dbddoctor_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	if bot:GetNWBool('DBDDoctor_ChargingTherapy',false) == true or bot:GetNWBool('DBDDoctor_ChargingBlast',false) == true then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-0.5, scrh / 1.25 + scrh * 0.04 - boxH / 2.6, boxW*1, boxH*0.2 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25  - boxH / 2.6, boxW*1, boxH*0.2 )
 	end
 
 	--------------------------- Therapy Bar ---------------------------
@@ -1935,7 +1935,7 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 	thervalue = thervalue/maxvalue
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-0.5, scrh / 1.25 + scrh * 0.04 - boxH / 2.6, boxW-thervalue, boxH*0.2 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25  - boxH / 2.6, boxW-thervalue, boxH*0.2 )
 	end
 	--------------------------- Blast Bar ---------------------------
 	if bot:GetNWBool('DBDDoctor_ChargingBlast',false) == true then
@@ -1944,7 +1944,7 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 	blastvalue = blastvalue/maxbvalue
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-0.5, scrh / 1.25 + scrh * 0.04 - boxH / 2.6, boxW-blastvalue, boxH*0.2 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25  - boxH / 2.6, boxW-blastvalue, boxH*0.2 )
 	end
 	---------------------------------------------------------------------------------
 
@@ -1952,7 +1952,7 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 	
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 	surface.DrawText( blastcd,true)	
 	surface.SetFont( "HudSelectionText" ) 
 	
@@ -1984,11 +1984,11 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 	surface.SetTexture(DBDIcon(pathkeys..BindD("+reload"))) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-0.3, scrh / 1.2 + scrh * 0.04 - boxH / 2, boxW*0.15, boxH*0.5 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.3, scrh / 1.2  - boxH / 2, boxW*0.15, boxH*0.5 )
 	
-		surface.SetTextPos( scrw * 0.475 + boxW *-0.125, scrh / 1.185 + scrh * 0.04 - boxH / 2 ) 
+		surface.SetTextPos( scrw / 2 + boxW *-0.125, scrh / 1.185  - boxH / 2 ) 
 		surface.DrawText( "Static",true)
-		surface.SetTextPos( scrw * 0.475 + boxW *-0.12, scrh / 1.17 + scrh * 0.04 - boxH / 2 )  
+		surface.SetTextPos( scrw / 2 + boxW *-0.12, scrh / 1.17  - boxH / 2 )  
 		surface.DrawText( "Blast",true)
 	
 		end
@@ -2001,20 +2001,20 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack2"))) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *therpos2, scrh / 1.2 + scrh * 0.04 - boxH / 2, boxW*0.15, boxH*0.5 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *therpos2, scrh / 1.2  - boxH / 2, boxW*0.15, boxH*0.5 )
 	
 	if tcd == 0 then
 
 		
-		surface.SetTextPos( scrw * 0.475 + boxW *therpos1, scrh / 1.185 + scrh * 0.04 - boxH / 2 ) 
+		surface.SetTextPos( scrw / 2 + boxW *therpos1, scrh / 1.185  - boxH / 2 ) 
 		surface.DrawText( "Shock",true)
-		surface.SetTextPos( scrw * 0.475 + boxW *therpos1, scrh / 1.17 + scrh * 0.04 - boxH / 2 )  
+		surface.SetTextPos( scrw / 2 + boxW *therpos1, scrh / 1.17  - boxH / 2 )  
 		surface.DrawText( "Therapy",true)
 		else
 		
 		surface.SetFont( "HudSelectionText" ) 
 		surface.SetTextColor( col.r, col.g, col.b )
-		surface.SetTextPos( scrw * 0.475 + boxW *therpos1, scrh / 1.18 + scrh * 0.04 - boxH / 2 ) 
+		surface.SetTextPos( scrw / 2 + boxW *therpos1, scrh / 1.18  - boxH / 2 ) 
 		surface.DrawText( tcd,true)
 
 	end
@@ -2381,11 +2381,11 @@ hook.Add( "HUDPaint", "DBDDredge_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbddredge/dredge_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 ) 
+	surface.SetTextPos( scrw / 2 + boxW *-1.632, scrh / 1.17  - boxH / 2 ) 
 	surface.DrawText( charges,true)	
 	surface.SetFont( "HudSelectionText" ) 
 	
@@ -2398,11 +2398,11 @@ hook.Add( "HUDPaint", "DBDDredge_PossessorPowerStuff", function()
 	rvalue = rvalue*0.33
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.58, scrh / 1.07 + scrh * 0.04 - boxH / 2.6, boxW*0.33, boxH*0.15 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.58, scrh / 1.07  - boxH / 2.6, boxW*0.33, boxH*0.15 )
 	
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.58, scrh / 1.07 + scrh * 0.04 - boxH / 2.6, boxW*rvalue, boxH*0.15 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.58, scrh / 1.07  - boxH / 2.6, boxW*rvalue, boxH*0.15 )
 	
 	end
 	
@@ -2413,10 +2413,10 @@ hook.Add( "HUDPaint", "DBDDredge_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbddredge/night_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.6, scrh / 1.1 + scrh * 0.04 - boxH / 2, boxW*0.15, boxH*0.6 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.6, scrh / 1.1  - boxH / 2, boxW*0.15, boxH*0.6 )
 	
 		surface.SetFont( "HudNumbers" ) 
-		surface.SetTextPos( scrw * 0.475 + boxW *-1.45, scrh / 1.08 + scrh * 0.04 - boxH / 2 ) 
+		surface.SetTextPos( scrw / 2 + boxW *-1.45, scrh / 1.08  - boxH / 2 ) 
 		surface.DrawText( nfdur,true)
 		surface.SetFont( "HudSelectionText" )
 	end
@@ -2960,7 +2960,7 @@ hook.Add( "HUDPaint", "DBDExecutioner_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdexecutioner/executioner_icon"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 
 
 
@@ -3343,7 +3343,7 @@ hook.Add( "HUDPaint", "DBDGhostface_PossessorPowerStuff", function()
 		surface.SetTexture(surface.GetTextureID("overlays/dbdghostface/ghostface_icon1"))
 		end
 		surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-1.8, scrh / 1.13  - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	------------------- Power Bar ----------------------------------------------
 
