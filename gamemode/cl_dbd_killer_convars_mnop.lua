@@ -28,7 +28,7 @@ CreateConVar( "dbd_mastermind_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_mastermind_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_mastermind_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_mastermind_speed", 322,{FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_mastermind_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -403,7 +403,7 @@ CreateConVar( "dbd_nemesis_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_nemesis_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_nemesis_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_nemesis_speed", 322,{FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_nemesis_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -880,7 +880,7 @@ CreateConVar( "dbd_nightmare_dreamworld", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
 CreateConVar( "dbd_nightmare_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_nightmare_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_nightmare_speed", 322,{FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_nightmare_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -1170,7 +1170,7 @@ CreateConVar( "dbd_nurse_wanderdistance", 3000, {FCVAR_ARCHIVE, FCVAR_USERINFO} 
 
 CreateConVar( "dbd_nurse_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_nurse_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_nurse_speed", 270,{FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_nurse_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -1623,7 +1623,7 @@ CreateConVar( "dbd_oni_demondashchargerate", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} 
 
 CreateConVar( "dbd_oni_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_oni_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_oni_speed", 322,{FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_oni_tmovespeed", 30, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -2138,7 +2138,7 @@ end )
 
 CreateConVar( "dbd_onryo_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_onryo_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_onryo_speed", 322,{FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_onryo_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -2588,7 +2588,7 @@ CreateConVar( "dbd_pig_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_pig_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_pig_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_pig_speed", 322,{FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_pig_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -2934,7 +2934,7 @@ CreateConVar( "dbd_cenobite_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_cenobite_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_cenobite_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_cenobite_speed", 322,{FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_cenobite_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -3441,7 +3441,7 @@ CreateConVar( "dbd_plague_fountaincorrupttime", 15, {FCVAR_ARCHIVE, FCVAR_USERIN
 
 CreateConVar( "dbd_plague_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_plague_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_plague_speed", 308,{FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_plague_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 

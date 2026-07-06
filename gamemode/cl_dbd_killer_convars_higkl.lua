@@ -16,7 +16,7 @@ CreateConVar( "dbd_hag_mintrapdist", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
 CreateConVar( "dbd_hag_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_hag_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_hag_speed", 308, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_hag_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -417,7 +417,7 @@ CreateConVar( "dbd_legion_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_legion_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_legion_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_legion_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_legion_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -1076,7 +1076,7 @@ end )
 
 CreateConVar( "dbd_hillbilly_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_hillbilly_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_hillbilly_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_hillbilly_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -1532,7 +1532,7 @@ CreateConVar( "dbd_huntress_wanderdistance", 	3000, {FCVAR_ARCHIVE, FCVAR_USERIN
 
 CreateConVar( "dbd_huntress_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_huntress_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_huntress_speed", 308, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_huntress_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 

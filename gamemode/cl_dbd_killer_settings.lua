@@ -2,7 +2,7 @@ CreateConVar( "dbd_killer_health", 1500, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_killer_damage", 	50, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_killer_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO })
+CreateConVar( "dbd_killer_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_killer_wipespeed_decrease", 250, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 

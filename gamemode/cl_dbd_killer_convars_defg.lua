@@ -4,7 +4,7 @@ CreateConVar( "dbd_knight_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_knight_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_knight_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_knight_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_knight_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -636,7 +636,7 @@ CreateConVar( "dbd_deathslinger_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_deathslinger_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_deathslinger_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_deathslinger_speed", 308, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_deathslinger_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -1043,7 +1043,7 @@ CreateConVar( "dbd_demogorgon_portals", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
 CreateConVar( "dbd_demogorgon_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_demogorgon_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_demogorgon_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_demogorgon_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -1409,7 +1409,7 @@ CreateConVar( "dbd_doctor_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
 CreateConVar( "dbd_doctor_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_doctor_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_doctor_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_doctor_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -2083,7 +2083,7 @@ local dist = 200^2
 
 CreateConVar( "dbd_dredge_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_dredge_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_dredge_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_dredge_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -2680,7 +2680,7 @@ CreateConVar( "dbd_executioner_tormentduration", 30, {FCVAR_ARCHIVE, FCVAR_USERI
 
 CreateConVar( "dbd_executioner_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_executioner_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_executioner_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_executioner_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -3031,7 +3031,7 @@ CreateConVar( "dbd_ghostface_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_ghostface_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_ghostface_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_ghostface_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_ghostface_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 

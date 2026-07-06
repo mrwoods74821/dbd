@@ -81,7 +81,7 @@ DBD_SVR_CVAR_SPEEDRUN = CreateConVar("dbd_survivor_speed_run", defaultSpeed, {FC
 DBD_SVR_CVAR_SPEEDWALK = CreateConVar("dbd_survivor_speed_walk", defaultSpeed * 0.565, {FCVAR_ARCHIVE, FCVAR_USERINFO}, "Changes the survivor's walking speed in units per second.", 0)
 DBD_SVR_CVAR_SPEEDCROUCH = CreateConVar("dbd_survivor_speed_crouch", defaultSpeed * 0.2825, {FCVAR_ARCHIVE, FCVAR_USERINFO}, "Changes the survivor's crouching speed in units per second.", 0)
 DBD_SVR_CVAR_SPEEDCRAWL = CreateConVar("dbd_survivor_speed_crawl", defaultSpeed * 0.175, {FCVAR_ARCHIVE, FCVAR_USERINFO}, "Changes the survivor's crawling speed in units per second.", 0)
-DBD_SVR_CVAR_SPEEDACCELERATION = CreateConVar("dbd_survivor_speed_acceleration", 525, {FCVAR_ARCHIVE, FCVAR_USERINFO}, "Changes the survivor's speed acceleration (and deceleration too) in units per second. Can be modified to make the survivor's movement more stable.", 0)
+DBD_SVR_CVAR_SPEEDACCELERATION = CreateConVar("dbd_survivor_speed_acceleration", 700, {FCVAR_ARCHIVE, FCVAR_USERINFO}, "Changes the survivor's speed acceleration (and deceleration too) in units per second. Can be modified to make the survivor's movement more stable.", 0)
 
 DBD_SVR_CVAR_HITBOOSTTIME = CreateConVar("dbd_survivor_hit_boost_time", 1.8, {FCVAR_ARCHIVE, FCVAR_USERINFO}, "Changes the survivor's on injury speed boost duration. It also affects how long the survivor will be able to pass through other entities.", 0)
 DBD_SVR_CVAR_HITBOOSTMULT = CreateConVar("dbd_survivor_hit_boost_multiplier", 1.65, {FCVAR_ARCHIVE, FCVAR_USERINFO}, "Changes the survivor's on injury speed boost multiplier.")

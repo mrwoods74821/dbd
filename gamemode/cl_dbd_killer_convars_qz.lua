@@ -18,7 +18,7 @@ CreateConVar( "dbd_shape_climb", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_shape_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_shape_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_shape_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_shape_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -254,7 +254,7 @@ CreateConVar( "dbd_singularity_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_singularity_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_singularity_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_singularity_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_singularity_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -1002,7 +1002,7 @@ CreateConVar( "dbd_skullmerchant_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_skullmerchant_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_skullmerchant_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_skullmerchant_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_skullmerchant_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -1642,7 +1642,7 @@ CreateConVar( "dbd_spirit_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_spirit_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_spirit_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_spirit_speed", 308, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_spirit_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -2074,7 +2074,7 @@ CreateConVar( "dbd_trapper_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_trapper_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_trapper_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_trapper_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_trapper_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -2635,7 +2635,7 @@ CreateConVar( "dbd_trickster_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_trickster_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_trickster_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_trickster_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_trickster_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -3042,7 +3042,7 @@ CreateConVar( "dbd_twins_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_twins_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_twins_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_twins_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_twins_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -3639,7 +3639,7 @@ CreateConVar( "dbd_unknown_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_unknown_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_unknown_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_unknown_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_unknown_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -4138,7 +4138,7 @@ CreateConVar( "dbd_wraith_silentbell", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
 CreateConVar( "dbd_wraith_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_wraith_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO })  
+CreateConVar( "dbd_wraith_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO })  
 
 CreateConVar( "dbd_wraith_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -4542,7 +4542,7 @@ CreateConVar( "dbd_xenomorph_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_xenomorph_damage", 	50, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_xenomorph_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO })
+CreateConVar( "dbd_xenomorph_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_xenomorph_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 

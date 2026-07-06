@@ -38,7 +38,7 @@ CreateConVar( "dbd_clown_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_clown_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_clown_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_clown_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_clown_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -500,7 +500,7 @@ CreateConVar( "dbd_chucky_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_chucky_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_chucky_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_chucky_speed", 308, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_chucky_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -913,7 +913,7 @@ CreateConVar( "dbd_cannibal_climb", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_cannibal_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_cannibal_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_cannibal_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_cannibal_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -1267,7 +1267,7 @@ CreateConVar( "dbd_blight_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_blight_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
-CreateConVar( "dbd_blight_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_blight_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_blight_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -1580,7 +1580,7 @@ CreateConVar( "dbd_artist_team", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_artist_power", 1, {FCVAR_ARCHIVE, FCVAR_USERINFO })
 
-CreateConVar( "dbd_artist_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_artist_speed", 308, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_artist_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
@@ -2174,7 +2174,7 @@ CreateConVar( "dbd_animatronic_weapon", "models/dbd/wepmodels/animatronic_wep1.m
 
 CreateConVar( "dbd_animatronic_randomc", 0, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
-CreateConVar( "dbd_animatronic_speed", 300, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
+CreateConVar( "dbd_animatronic_speed", 322, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
 CreateConVar( "dbd_animatronic_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
