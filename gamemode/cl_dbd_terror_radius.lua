@@ -1,6 +1,8 @@
 -- cl_dbd_terror_radius.lua
 -- Client-side red stain visibility filter.
--- Receives stain entities from the server and hides them for the killer player.
+-- Receives stain entities from the server and makes them invisible for the killer player.
+-- Sets farz to 0 which kills the projected texture's range. The addon only updates
+-- lightcolor every tick, not farz, so this persists without fighting the addon.
 
 local hiddenStains = {}
 
@@ -9,7 +11,7 @@ net.Receive("DBD_HideStain", function()
     if not IsValid(stain) then return end
     if hiddenStains[stain] then return end
 
-    stain:Fire("TurnOff")
-    stain:Remove()
+    stain:SetKeyValue("farz", "0")
+    stain:SetKeyValue("lightfov", "0")
     hiddenStains[stain] = true
 end)
