@@ -1375,8 +1375,6 @@ hook.Add( "HUDPaint", "DBDskullmerchant_PossessorPowerStuff", function()
 			
 				if activatecd <= 0 then
 					surface.DrawText( "Activate" )
-				else
-					surface.DrawText( activatecd )
 				end
 
 		end
@@ -2024,10 +2022,6 @@ hook.Add( "HUDPaint", "DBDSpirit_PossessorPowerStuff", function()
 	------------------- Button Binding ----------------------------------------------
 	
 	if phasecd != 0 then
-	
-	surface.SetTextPos( scrw / 2 + boxW *0, scrh / 1.18 - boxH / 2 )
-	surface.DrawText( phasecd ) 
-	
 	end
 	
 	
@@ -2560,8 +2554,6 @@ hook.Add( "HUDPaint", "DBDTrapper_PossessorPowerStuff", function()
 	surface.SetTextPos( scrw / 2 + boxW *0.1, scrh / 1.18  - boxH / 2 ) 
 	if bot:GetNWInt('DBDTrapper_TrapCD',0) == 0 then
 	surface.DrawText( "Set Trap") 
-	else
-	surface.DrawText(bot:GetNWInt('DBDTrapper_TrapCD',0),true)
 	end
 	
 	end
@@ -3408,8 +3400,7 @@ hook.Add( "HUDPaint", "DBDTwins_PossessorPowerStuffs", function()
 	surface.DrawText( "Respawning",true)
 	
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw / 2 + boxW *0.012, scrh / 1.18 - boxH / 2 )	
-	surface.DrawText( bot:GetNWInt('DBDTwinsRespawnCD',0),true)
+	surface.SetTextPos( scrw / 2 + boxW *0.012, scrh / 1.18 - boxH / 2 )
 	
 	end
 
@@ -3469,10 +3460,6 @@ hook.Add( "HUDPaint", "DBDTwinsVic_PossessorPowerStuffs", function()
 	
  	-------------- Switch Cooldown -----------------
 	if  bot:GetNWInt('DBDTwinsSwitchCD',0) != 0 then
-	surface.SetFont( "GModWorldtip" ) 
-	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw / 2 + boxW *0.135, scrh / 1.19 - boxH / 2 )	
-	surface.DrawText(bot:GetNWInt('DBDTwinsSwitchCD',0),true)	
 	else
 	surface.SetFont( "GModWorldtip" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
@@ -3498,15 +3485,7 @@ hook.Add( "HUDPaint", "DBDTwinsVic_PossessorPowerStuffs", function()
 
 	
 	if bot:GetNWInt('DBDVicPounceCD') != "Ready" then
-	surface.SetFont( "Default" ) 
-	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw / 2 + boxW *-0.22, scrh / 1.185 - boxH / 2 )	
-	surface.DrawText( math.Round(bot:GetNWInt('DBDVicPounceCD',0),1),true)
-	else 
-	surface.SetFont( "Default" ) 
-	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw / 2 + boxW *-0.21, scrh / 1.2 - boxH / 2 )
-	surface.DrawText( bot:GetNWInt('DBDVicPounceCD',0),true)
+	else
 	
 	surface.SetFont( "Default" ) 
 	surface.SetTextColor( col.r, col.g, col.b )

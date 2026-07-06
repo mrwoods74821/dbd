@@ -1500,8 +1500,6 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	surface.SetTextPos( scrw / 2 + boxW *0.09, scrh / 1.11  - boxH / 1.05 ) 
 	surface.DrawText( "Chainsaw",true)
 	else
-	surface.SetTextPos( scrw / 2 + boxW *0.14, scrh / 1.19  - boxH / 2 ) 
-	surface.DrawText(bot:GetNWInt('DBDHillbilly_CSCD',0),true)
 	end
 	end
 	

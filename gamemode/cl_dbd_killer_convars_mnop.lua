@@ -670,8 +670,6 @@ hook.Add( "HUDPaint", "DBDNemesis_PossessorPowerStuff", function()
 	
 	if aimcd == 0 then
 	surface.DrawText(text) 
-	else
-	surface.DrawText(aimcd) 
 	end
 
 	------------------- Crate Icons ----------------------------------------------		
@@ -1576,10 +1574,6 @@ hook.Add( "HUDPaint", "DBDnurse_PossessorPowerStuffs", function()
 			surface.DrawText( text)
 		
 			else
-		
-			surface.SetTextColor( col.r, col.g, col.b )
-			surface.SetTextPos( scrw / 2 + boxW *-0.025, scrh / 1.18 - boxH / 2 ) 
-			surface.DrawText( powercd)
 		
 		end
 	

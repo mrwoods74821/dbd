@@ -454,12 +454,7 @@ hook.Add( "HUDPaint", "DBDKnight_PossessorPowerStuff", function()
 		surface.DrawText( "Summon Guard")
 	
 	else
-	
-		surface.SetFont( "HudSelectionText" ) 
-		surface.SetTextColor( col.r, col.g, col.b )
-		surface.SetTextPos( scrw / 2 + boxW *-0.12, scrh / 1.18 - boxH / 2 ) 
-		surface.DrawText( summoncd )
-	
+
 	end
 	
 		
@@ -2012,12 +2007,7 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 		surface.DrawText( "Therapy",true)
 		else
 		
-		surface.SetFont( "HudSelectionText" ) 
-		surface.SetTextColor( col.r, col.g, col.b )
-		surface.SetTextPos( scrw / 2 + boxW *therpos1, scrh / 1.18  - boxH / 2 ) 
-		surface.DrawText( tcd,true)
-
-	end
+		end
 	
 	
 	end
