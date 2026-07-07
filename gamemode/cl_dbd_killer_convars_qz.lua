@@ -450,7 +450,6 @@ hook.Add( "HUDPaint", "DBDsingularity_PossessorPowerStuff", function()
 	if CurTime() > dispcd then
 	surface.SetTexture(DBDIcon("overlays/dbdtrapper/dbdtrapper_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 	end
@@ -1315,7 +1314,6 @@ hook.Add( "HUDPaint", "DBDskullmerchant_PossessorPowerStuff", function()
 	
 	surface.SetTexture(DBDIcon("overlays/dbdskullmerchant/dbdskullmerchant_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -2009,7 +2007,6 @@ hook.Add( "HUDPaint", "DBDSpirit_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdspirit/dbdspirit_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 	
@@ -2479,7 +2476,6 @@ hook.Add( "HUDPaint", "DBDTrapper_PossessorPowerStuff", function()
 	
 	surface.SetTexture(DBDIcon("overlays/dbdtrapper/dbdtrapper_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -2943,7 +2939,6 @@ hook.Add( "HUDPaint", "DBDTrickster_PossessorPowerStuff", function()
 	local dispcd = bot:GetNWInt('DBDTrick_DispCD',0)
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdtrickster/trickster_icon1"))
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -3896,7 +3891,7 @@ hook.Add( "HUDPaint", "DBDunknown_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbdunknown/aim_icon")) 
 	end
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
+	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.135 + scrh * 0.04 - boxH / 2, boxW*0.21, boxH*0.8 )
 
 	------ Husk Icon --------
@@ -3912,8 +3907,8 @@ hook.Add( "HUDPaint", "DBDunknown_PossessorPowerStuff", function()
     surface.DrawRect(scrw / 2 + boxW *-0.995, scrh / 1.073  - boxH / 2, boxW*0.2, boxH*0.77)
 	surface.SetDrawColor(255,255,255,255)
 
-	surface.SetDrawColor(255,255,255,255)
 	surface.SetTexture(DBDIcon("overlays/dbdunknown/husk_icon")) 
+	surface.SetDrawColor(Color(255,255,255,70))
    	surface.DrawTexturedRect( scrw / 2 + boxW *-1, scrh / 1.075  - boxH / 2, boxW*0.21, boxH*0.8 )
 	
 	------ TP Icon --------
@@ -3929,8 +3924,8 @@ hook.Add( "HUDPaint", "DBDunknown_PossessorPowerStuff", function()
     surface.DrawRect(scrw / 2 + boxW *-0.75, scrh / 1.073  - boxH / 2, boxW*0.2, boxH*0.77)
 	surface.SetDrawColor(255,255,255,255)
 
-	surface.SetDrawColor(255,255,255,255)
 	surface.SetTexture(DBDIcon("overlays/dbdunknown/teleport_icon")) 
+	surface.SetDrawColor(Color(255,255,255,70))
    	surface.DrawTexturedRect( scrw / 2 + boxW *-0.76, scrh / 1.075  - boxH / 2, boxW*0.22, boxH*0.8 )
 
 	if CurTime() > dispcd then
@@ -4487,7 +4482,6 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdwraith/dbdwraith_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 

@@ -399,7 +399,6 @@ hook.Add( "HUDPaint", "DBDClown_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdclown/dbdclown_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -766,8 +765,7 @@ hook.Add( "HUDPaint", "DBDChucky_PossessorPowerStuff", function()
 			surface.SetTexture(DBDIcon("overlays/dbdgoodguy/goodguy_icon1")) 
 		end
 	
-		surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.SetDrawColor(Color(255,255,255,70))
+		surface.SetDrawColor(Color(255,255,255,70))
 		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	-------------------- Charge Bar ---------------------------------------------
@@ -1169,7 +1167,6 @@ hook.Add( "HUDPaint", "DBDCannibal_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdcannibal/dbdcannibal_icon")) 
 	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetFont( "HudSelectionText" ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
@@ -1536,7 +1533,6 @@ hook.Add( "HUDPaint", "DBDBlight_PossessorPowerStuff", function()
 	
 	surface.SetTexture(DBDIcon("overlays/blight/blight_powericon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )	
 	
@@ -1861,7 +1857,6 @@ hook.Add( "HUDPaint", "DBDArtist_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdartist/artist_powericon")) 
 	surface.SetFont( "HudSelectionText" ) 
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -2525,7 +2520,6 @@ hook.Add( "HUDPaint", "DBDAnimatronic_PossessorPowerStuff", function()
 	surface.SetFont( "HudSelectionText" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
 	surface.SetTextPos( scrw / 2 + boxW *0.1, scrh / 1.18 - boxH / 2 ) 
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 
 	surface.SetTexture(DBDIcon("overlays/dbdanimatronic/animatronic_icon1")) 
 	

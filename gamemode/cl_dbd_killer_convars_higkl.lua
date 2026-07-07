@@ -326,7 +326,6 @@ hook.Add( "HUDPaint", "DBDHag_PossessorPowerStuff", function()
 	------------------- Base ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdhag/dbdhag_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 	surface.SetFont( "HudSelectionText" )
@@ -371,7 +370,7 @@ hook.Add( "HUDPaint", "DBDHag_PossessorPowerStuff", function()
 	local pos = v:GetPos()
 	pos = pos:ToScreen()
 	surface.SetTexture(surface.GetTextureID("overlays/dbdhag/dbdhag_icon"))
-	surface.SetDrawColor(0,0,0,200)
+	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect(pos.x - 4,pos.y -4,12,12)
 	end
 	end		
@@ -995,7 +994,6 @@ hook.Add( "HUDPaint", "DBDLegion_PossessorPowerStuff", function()
 	------------------- Base ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdlegion/legion_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -1454,9 +1452,16 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdhillbilly/dbdhillbilly_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+
+	-- Temperature count
+	local temp = bot:GetNWInt('DBDHillbilly_Temp', 0)
+	surface.SetFont( "HudNumbers" )
+	surface.SetTextColor( col.r, col.g, col.b, 70 )
+	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 )
+	surface.DrawText( temp, true )
+	surface.SetFont( "HudSelectionText" )
  
 	
 	------------------- Button Binding ----------------------------------------------
@@ -1843,7 +1848,6 @@ hook.Add( "HUDPaint", "DBDHuntress_PossessorPowerStuff", function()
 
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdhuntress/dbdhuntress_icon"))
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 

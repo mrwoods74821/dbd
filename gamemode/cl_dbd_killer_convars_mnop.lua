@@ -276,7 +276,6 @@ hook.Add( "HUDPaint", "DBDmastermind_PossessorPowerStuff", function()
 	
 	surface.SetTexture(DBDIcon("overlays/dbd_mastermind/mm_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 	
@@ -1024,7 +1023,6 @@ hook.Add( "HUDPaint", "DBDNightmare_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdnightmare/dbdnightmare_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -1094,7 +1092,7 @@ hook.Add( "HUDPaint", "DBDNightmare_PossessorPowerStuff", function()
 		local pos = v:GetPos() + v:GetUp()*50
 		pos = pos:ToScreen()
 		surface.SetTexture(surface.GetTextureID("overlays/dbdnightmare/dbdnightmare_icon"))
-		surface.SetDrawColor(0,0,0,200)
+	surface.SetDrawColor(Color(255,255,255,70))
 		surface.DrawTexturedRect(pos.x - 16,pos.y -16,32,32)
 		surface.SetTextPos(pos.x,pos.y)
 	
@@ -2328,7 +2326,6 @@ hook.Add( "HUDPaint", "DBDOnryo_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdonryo/power_icon"))
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 	
@@ -2880,7 +2877,6 @@ hook.Add( "HUDPaint", "DBDPig_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdpig/dbdpig_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -3743,7 +3739,6 @@ hook.Add( "HUDPaint", "DBDPlague_PossessorPowerStuff", function()
 	local purgetime = bot:GetNWInt('DBDPlague_PurgeTime',0)
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdplague/dbdplague_icon"))
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -3801,7 +3796,7 @@ hook.Add( "HUDPaint", "DBDPlague_PossessorPowerStuff", function()
 		local pos = v:GetPos() + v:GetUp()*25
 		pos = pos:ToScreen()
 		surface.SetTexture(surface.GetTextureID("overlays/dbdplague/dbdplague_icon"))
-		surface.SetDrawColor(0,0,0,200)
+	surface.SetDrawColor(Color(255,255,255,70))
 		surface.DrawTexturedRect(pos.x - 4,pos.y -4,24,24)
 		elseif bot:GetPos():Distance(v:GetPos()) < 100 then
 		num = 0.26

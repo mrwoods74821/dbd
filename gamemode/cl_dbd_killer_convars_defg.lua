@@ -413,7 +413,6 @@ hook.Add( "HUDPaint", "DBDKnight_PossessorPowerStuff", function()
 	local ptokens = bot:GetNWInt('DBDKnight_PTokens',6)
 	charges = charges/maxcharges
 	surface.SetTexture(DBDIcon("overlays/dbdknight/"..curguard.."_icon"))
-	surface.SetDrawColor( col.r, col.g, col.b ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 	
@@ -907,7 +906,6 @@ hook.Add( "HUDPaint", "DBDDeathslinger_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbddeathslinger/harpoon_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -1304,7 +1302,6 @@ hook.Add( "HUDPaint", "DBDDemo_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbddemogorgon/demogorgon_icon"))
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -1917,7 +1914,6 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 		
 	surface.SetTexture(DBDIcon("overlays/doctor/dbddoctor_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -2370,7 +2366,6 @@ hook.Add( "HUDPaint", "DBDDredge_PossessorPowerStuff", function()
 	
 	surface.SetTexture(DBDIcon("overlays/dbddredge/dredge_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -2403,7 +2398,7 @@ hook.Add( "HUDPaint", "DBDDredge_PossessorPowerStuff", function()
 	
 	surface.SetTexture(DBDIcon("overlays/dbddredge/night_icon")) 
 	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
+	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.6, scrh / 1.1 + scrh * 0.04 - boxH / 2, boxW*0.15, boxH*0.6 )
 	
 		surface.SetFont( "HudNumbers" )
@@ -2952,7 +2947,6 @@ hook.Add( "HUDPaint", "DBDExecutioner_PossessorPowerStuff", function()
 	
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdexecutioner/executioner_icon"))
-	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
@@ -3011,7 +3005,7 @@ hook.Add( "HUDPaint", "DBDEffect_Tormented", function()
 	
 	if ply:GetNWBool('DBDTrail_Tormented',false) == true then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdexecutioner/tormented_icon"))
-	surface.SetDrawColor( Color(255,0,0,128) ) 
+	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw / 2 + boxW *1.80, scrh / 1.35 - boxH / 2, boxW*0.125, boxH*0.45 )
 	
 	surface.SetFont( "Default" )
@@ -3338,9 +3332,8 @@ hook.Add( "HUDPaint", "DBDGhostface_PossessorPowerStuff", function()
 		else
 		surface.SetTexture(surface.GetTextureID("overlays/dbdghostface/ghostface_icon1"))
 		end
-		surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.SetDrawColor(Color(255,255,255,70))
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+		surface.SetDrawColor(Color(255,255,255,70))
+		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	------------------- Power Bar ----------------------------------------------
 
