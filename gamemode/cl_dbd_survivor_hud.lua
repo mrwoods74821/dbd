@@ -506,13 +506,6 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 		name = possessorName
 	else
 		name = DBD_SurvivorNames[survClass] or survClass
-		if isValid and not hud["escaped"] then name = name .. " (BOT)" end
-	end
-	if !isValid then
-		if hud["escaped"] then name = name .. " (ESCAPED)"
-		else name = name .. " (DEAD)" end
-	elseif hud["escaped"] then
-		name = name .. " (ESCAPED)"
 	end
 	local hookStrikeOffTexture = surface.GetTextureID("hud/survivornbs/MI_hookStrikes_icon_off")
 	local hookStrikeOnTexture = surface.GetTextureID("hud/survivornbs/MI_hookStrikes_icon_on")
