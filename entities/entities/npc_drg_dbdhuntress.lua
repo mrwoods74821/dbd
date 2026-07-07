@@ -42,6 +42,8 @@ ENT.AimCharges = 0
 
 ENT.HatchetCD = 0
 ENT.HatchetCDAdd = 2
+ENT.HatchetCount = 7
+ENT.MaxHatchetCount = 7
 ENT.CancelCD = 0
 ENT.ThrowCD = 0
 ENT.DisplayCD = 0
@@ -413,6 +415,7 @@ function ENT:SetCustomStats()
 	self.LullabyeVolume = Creator:GetInfoNum( "dbd_huntress_lullabyevol", 1 )
 	
 	self.HatchetCD = CurTime() + self.HatchetCDAdd
+	self.HatchetCount = self.MaxHatchetCount
 	
 	self:SetCosmeticsCreator(Creator)
 	if Creator:GetInfoNum( "dbd_huntress_power", 1 ) == 0 then self.HasPower = false else self.HasPower = true  end
@@ -730,6 +733,7 @@ function ENT:DBD_PersonalNV()
 	self:SetNWBool('DBDHuntress_HasLullabye',self.LullabyeOn)
 	self:SetNWInt('DBDHuntr_DispCD',self.DisplayCD)
 	self:SetNWInt('DBDKiller_DispCD',self.DisplayCD)
+	self:SetNWInt('DBDHuntress_HatchetCount',self.HatchetCount)
 	----------- Hatchet Cooldown --------------
 	if CurTime() < self.HatchetCD then
 	local cd = math.Round(self.HatchetCD-CurTime(),0)
@@ -807,7 +811,7 @@ function ENT:PossessorHatchetCode()
 	self.LullabyeToggleCD = CurTime() + 1
 	end
 	
-	if self.IsKicking == false and self.Aiming == false and CurTime() > self.HatchetCD and !self:IsMeleeBusy() and ply:KeyDown(IN_ATTACK2) then
+	if self.IsKicking == false and self.Aiming == false and CurTime() > self.HatchetCD and !self:IsMeleeBusy() and ply:KeyDown(IN_ATTACK2) and self.HatchetCount > 0 then
 	self:AimHatchet()
 	end
 	
@@ -834,7 +838,7 @@ function ENT:IsInRangeHunt(Enemy)
 end
 ------------------------------------------------   
 function ENT:PrepareHatchetCode() 
-	if !self:IsPossessed() and !self:IsMeleeBusy() and self.HasPower == true and self.Aiming == false and self:HasEnemy() and CurTime() > self.HatchetCD  and CurTime() > self.AIHatchetCD then
+	if !self:IsPossessed() and !self:IsMeleeBusy() and self.HasPower == true and self.Aiming == false and self:HasEnemy() and CurTime() > self.HatchetCD  and CurTime() > self.AIHatchetCD and self.HatchetCount > 0 then
 	
 	local Enemy = self:GetEnemy()
 	
@@ -967,6 +971,7 @@ function ENT:AIThrowHatchet()
 end
 ------------------------------------------------   
 function ENT:ThrowHatchet() 
+    self.HatchetCount = math.max(0, self.HatchetCount - 1)
     self.LullabyeToggleCD = CurTime() + 2
     self.DisplayCD = CurTime() + 2
     self.OpenCD = CurTime() + 2

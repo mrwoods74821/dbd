@@ -1851,6 +1851,13 @@ hook.Add( "HUDPaint", "DBDHuntress_PossessorPowerStuff", function()
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
+	-- Hatchet count
+	local hatchets = bot:GetNWInt('DBDHuntress_HatchetCount', 0)
+	surface.SetFont( "HudNumbers" )
+	surface.SetTextColor( col.r, col.g, col.b, 70 )
+	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 )
+	surface.DrawText( hatchets, true )
+	surface.SetFont( "HudSelectionText" )
 
 	if CurTime() > dispcd then
 	
