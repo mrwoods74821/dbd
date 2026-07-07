@@ -19,10 +19,13 @@ AddCSLuaFile("cl_dbd_music.lua")
 AddCSLuaFile("sh_dbd_survivor_setup.lua")
 AddCSLuaFile("sh_dbd_lockers.lua")
 AddCSLuaFile("sh_dbd_niknaks.lua")
+AddCSLuaFile("sh_terror_radius.lua")
+AddCSLuaFile("cl_terror_radius_readme.lua")
 
 DBD_CONVARS = {}
 
 include("shared.lua")
+include("sh_terror_radius.lua")
 include("sv_round.lua")
 include("sv_players.lua")
 include("sv_generators.lua")

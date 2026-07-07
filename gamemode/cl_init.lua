@@ -16,6 +16,8 @@ include("cl_dbd_survivor_hud.lua")
 include("cl_dbd_survivor_menu.lua")
 include("cl_dbd_killicons.lua")
 include("cl_dbd_music.lua")
+include("sh_terror_radius.lua")
+include("cl_terror_radius_readme.lua")
 
 hook.Add("InitPostEntity", "DBD_DisableAddonHUD", function()
     RunConsoleCommand("dbd_nb_enablehealth", "0")
