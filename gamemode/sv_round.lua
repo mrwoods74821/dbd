@@ -73,11 +73,11 @@ function DBD_StartRound()
         return
     end
 
-    local survivorPly
+    local killerPly
     if volunteerStillValid() then
-        survivorPly = DBD_VOLUNTEER_KILLER
+        killerPly = DBD_VOLUNTEER_KILLER
     else
-        survivorPly = players[1]
+        killerPly = players[1]
     end
 
     DBD_NPCS = { killer = NULL, survivors = {} }
@@ -123,12 +123,14 @@ function DBD_StartRound()
 
     DBD_SetupRelationships()
 
+    if IsValid(killerNPC) and IsValid(killerPly) then
+        killerPly:SetTeam(TEAM_KILLER)
+        DBD_AssignPlayerToNPC(killerPly, killerNPC)
+    end
+
     local survivorPlayers = {}
     for _, p in ipairs(players) do
-        if p ~= survivorPly then table.insert(survivorPlayers, p) end
-    end
-    if survivorPly then
-        table.insert(survivorPlayers, 1, survivorPly)
+        if p ~= killerPly then table.insert(survivorPlayers, p) end
     end
 
     for i, npc in ipairs(DBD_NPCS.survivors) do

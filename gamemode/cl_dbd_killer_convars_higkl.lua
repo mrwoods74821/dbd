@@ -327,6 +327,7 @@ hook.Add( "HUDPaint", "DBDHag_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbdhag/dbdhag_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
+	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 	surface.SetFont( "HudSelectionText" )
 
@@ -995,6 +996,7 @@ hook.Add( "HUDPaint", "DBDLegion_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbdlegion/legion_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
+	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
@@ -1005,10 +1007,12 @@ hook.Add( "HUDPaint", "DBDLegion_PossessorPowerStuff", function()
 	if frenzy == true then
 	
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 0, 0, 255) )
 	
 	else
 	
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
+	surface.SetDrawColor( Color(255, 0, 0, 255) )
 	
 	end
 
@@ -1451,6 +1455,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	surface.SetTexture(DBDIcon("overlays/dbdhillbilly/dbdhillbilly_icon")) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
+	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
  
 	
@@ -1470,7 +1475,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25  - boxH / 2, boxW*1, boxH*0.2 )
 
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255,0,0,128) ) 
+	surface.SetDrawColor( Color(255, 0, 0, 255) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25  - boxH / 2, boxW-chargevalue, boxH*0.18 )
 	end
 	
@@ -1841,6 +1846,7 @@ hook.Add( "HUDPaint", "DBDHuntress_PossessorPowerStuff", function()
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdhuntress/dbdhuntress_icon"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
+	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
 

@@ -381,7 +381,10 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 	if CheckSurvivorState(hud) then
 		hud["effectOpacity"] = 255
 		-- Start the name red flash (bright red hold + fade), only for damage states
-		if survivorState == "injured" or survivorState == "dying" or survivorState == "trapped" then
+		-- Use hud["state"] (just updated by CheckSurvivorState to the NEW state);
+		-- the survivorState local was captured before the update and holds the OLD state
+		local newState = hud["state"]
+		if newState == "injured" or newState == "dying" or newState == "trapped" then
 			hud["nameRedStart"] = CurTime()
 		end
 	end
@@ -672,6 +675,8 @@ local function DrawActionPrompts(survivor)
 	-- Texture Variables
 	local defaultColor = color_white
 	local semiTransparentColor = Color(255, 255, 255, 128)
+	local multiHealerColor = Color(37, 150, 190, 255)
+	local multiHealerColorSemi = Color(37, 150, 190, 128)
 	local scale = 0.675
 	local width = 512 * scale
 	local height = 32 * scale
@@ -741,7 +746,7 @@ local function DrawActionPrompts(survivor)
 			if IsValid(survivorHealer) then
 				-- Show the heal progress of yourself
 				progBarTexture.color = semiTransparentColor
-				progBarFillTexture.color = semiTransparentColor
+				progBarFillTexture.color = (survivor:GetNW2Int("DBD_SurvivorHealerCount", 0) > 1) and multiHealerColorSemi or semiTransparentColor
 				progBarFillTexture.w = widthFill / 100 * survivorHealprogress
 			local healerBaseName = DBD_SurvivorNames[survivorHealer:GetClass()] or survivorHealer:GetClass()
 			local healerName = string.upper(survivorHealer:IsPossessed() and survivorHealer:GetPossessor():Nick() or healerBaseName)
@@ -771,6 +776,7 @@ local function DrawActionPrompts(survivor)
 			-- If we are healing our teammate
 			if survivorAction == "healing" then
 				-- Show the active heal progress of our teammate
+				progBarFillTexture.color = (teammate:GetNW2Int("DBD_SurvivorHealerCount", 0) > 1) and multiHealerColor or defaultColor
 				progBarFillTexture.w = widthFill / 100 * teammate:GetNW2Int("DBD_SurvivorHealProgress", 0)
 				draw.TexturedQuad(progBarTexture)
 				draw.TexturedQuad(progBarFillTexture)
@@ -778,7 +784,7 @@ local function DrawActionPrompts(survivor)
 				return
 			elseif survivorAction == "idle" then
 				progBarTexture.color = semiTransparentColor
-				progBarFillTexture.color = semiTransparentColor
+				progBarFillTexture.color = (teammate:GetNW2Int("DBD_SurvivorHealerCount", 0) > 1) and multiHealerColorSemi or semiTransparentColor
 				progBarFillTexture.w = widthFill / 100 * teammate:GetNW2Int("DBD_SurvivorHealProgress", 0)
 				draw.TexturedQuad(progBarTexture)
 				draw.TexturedQuad(progBarFillTexture)

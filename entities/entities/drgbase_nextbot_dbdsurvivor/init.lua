@@ -595,6 +595,7 @@ if SERVER then -- [[ SERVER SECTION ]] --
         self:SetNW2Int("DBD_SurvivorHealProgress", self.HealProgress)
         self:SetNW2Int("DBD_SurvivorRecoverCap", self.RecoverCap)
         self:SetNW2Entity("DBD_SurvivorHealer", self.Healers[1] or NULL)
+        self:SetNW2Int("DBD_SurvivorHealerCount", #self.Healers)
         self:SetNW2Entity("DBD_SurvivorObjective", self.ObjectiveEnt)
     end
 
