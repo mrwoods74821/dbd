@@ -143,10 +143,11 @@ if SERVER then -- [[ SERVER SECTION ]] --
             end
         end
 
-        -- Dying state auto-recovery
+        -- Dying state auto-recovery: only progress while the survivor is still.
         if CurTime() > self.RecoverCD then
             self.RecoverCD = CurTime() + self.RecoverRate
-            if self.HealProgress < self.RecoverCap then
+            local moving = self:GetVelocity():Length2D() >= 10
+            if not moving and self.HealProgress < self.RecoverCap then
                 self.HealProgress = self.HealProgress + 1
                 debugoverlay.Text(self:GetPos(), self.HealProgress, self.RecoverRate, true)
             end
