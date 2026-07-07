@@ -1497,7 +1497,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	end
 	end
 	
-	if sprinting == true || revving == true then
+	if revving == true then
 	surface.SetTexture(DBDIcon("overlays/dbdhillbilly/chainsaw")) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.54, scrh / 1.37  - boxH / 2, boxW*0.15, boxH*0.6 )	
 	end
