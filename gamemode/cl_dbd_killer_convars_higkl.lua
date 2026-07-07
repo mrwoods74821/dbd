@@ -1007,12 +1007,12 @@ hook.Add( "HUDPaint", "DBDLegion_PossessorPowerStuff", function()
 	if frenzy == true then
 	
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	
 	else
 	
-	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	
 	end
 
@@ -1474,8 +1474,8 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	surface.SetDrawColor( Color(255,0,0,128) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25  - boxH / 2, boxW*1, boxH*0.2 )
 
-	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25  - boxH / 2, boxW-chargevalue, boxH*0.18 )
 	end
 	

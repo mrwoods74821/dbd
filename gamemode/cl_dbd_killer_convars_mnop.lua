@@ -293,8 +293,8 @@ hook.Add( "HUDPaint", "DBDmastermind_PossessorPowerStuff", function()
 		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.58, scrh / 1.069 + scrh * 0.04 - boxH / 2.6, boxW*0.29, boxH*0.15 )	
 		
 		if CurTime() > dispcd and dashes != maxdashes  then
-		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.58 + boxW * 0.009, scrh / 1.069 + scrh * 0.04 - boxH / 2.6, boxW*math.Round(rvalue2,10),boxH*0.15 )
 		end
 
@@ -621,12 +621,12 @@ hook.Add( "HUDPaint", "DBDNemesis_PossessorPowerStuff", function()
 	
 	if tier == 3 then 
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	else
-	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	end
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2.6, boxW*1*charges, boxH*0.2 )		
 	
 	-------------- Keys ----------------------
@@ -763,8 +763,8 @@ hook.Add( "HUDPaint", "DBDNemesis_VaccineItem", function()
 	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.15 - boxH / 2.6, boxW*1, boxH*0.2 )
 
-	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.009, scrh / 1.15 - boxH / 2.6, boxW*1*value, boxH*0.2 )	
 	
 	end
@@ -1041,14 +1041,14 @@ hook.Add( "HUDPaint", "DBDNightmare_PossessorPowerStuff", function()
 		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.165 + scrh * 0.04 - boxH / 2.6, boxW*0.2, boxH*0.15 )	
 	
 		if tpcd != 0 then
-		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8 + boxW * 0.009, scrh / 1.165 + scrh * 0.04 - boxH / 2.6, 0.2*boxW-tpcd, boxH*0.15 )	
 		end
 		
 		if teleporting == true then
-		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 		surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.009, scrh / 1.25 - boxH / 2.6, boxW-blastvalue, boxH*0.2 )
 		end
 	surface.SetFont( "HudSelectionText" ) 	
@@ -2089,10 +2089,10 @@ hook.Add( "HUDPaint", "DBDOni_PossessorPowerStuff", function()
 
 	if demon == true then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	else
-	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	end
 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.009, scrh / 1.25 - boxH / 2.6, boxW*value, boxH*0.2 )
@@ -2379,8 +2379,8 @@ hook.Add( "HUDPaint", "DBDOnryo_PossessorPowerStuff", function()
 
 	if charging == true then
 	
-	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25 - boxH / 2, boxW-chargevalue, boxH*0.18 )	
 	end
 	
@@ -3389,8 +3389,8 @@ hook.Add( "HUDPaint", "DBDCen_LamentConfigItem", function()
 	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.15 - boxH / 2.6, boxW*1, boxH*0.2 )
 
-	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.009, scrh / 1.15 - boxH / 2.6, boxW*1*value, boxH*0.2 )	
 	
 	end
@@ -3765,11 +3765,11 @@ hook.Add( "HUDPaint", "DBDPlague_PossessorPowerStuff", function()
 	if bot:GetNWBool('DBDPlague_Vomiting',false) == true || bot:GetNWBool('DBDPlague_Aiming',false) == true then
 
 	if bot:GetNWBool('DBDPlague_Aiming',false) == true then
-	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	else
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
-	surface.SetDrawColor( Color(255, 0, 0, 255) )
+	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	end
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
