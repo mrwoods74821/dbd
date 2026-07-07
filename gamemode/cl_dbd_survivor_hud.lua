@@ -144,7 +144,16 @@ DBD_SmoothedProgress = SmoothedProgress
 
 local function CheckSurvivorState(hud)
 	local surv = hud.entity
-	if !IsValid(surv) then return false end
+	if !IsValid(surv) then
+		-- Entity was removed (mori / ragdoll / disconnect). Trigger the same
+		-- death transition as a normal bleed-out unless they already escaped.
+		if hud["escaped"] then return false end
+		if hud["state"] ~= "dead" then
+			hud["state"] = "dead"
+			return true
+		end
+		return false
+	end
 	local state = surv:GetNWString("DBD_SurvivorState", "healthy")
 	if !hud["state"] then hud["state"] = state end
 	if hud["state"] ~= state then hud["state"] = state return true end
@@ -213,15 +222,12 @@ local function GetNearestSurvivors(count)
 		if IsValid(surv) and surv == plySurvivor then continue end
 
 		if !IsValid(surv) then
-			-- Entity removed (bled out / mori / ragdolled). Lock to dead state
-			-- unless they had already escaped before being removed.
-			if hud["escaped"] ~= true then hud["state"] = "dead" end
+			-- Entity removed (bled out / mori / ragdolled). Final state is set
+			-- by CheckSurvivorState when the portrait is drawn so the death
+			-- transition effect/sound can trigger.
 		else
-			-- Refresh escape flag and reflect a "dead" HealthState on the entity.
+			-- Refresh escape flag.
 			hud["escaped"] = surv:GetNWBool("DBD_Escaped", false)
-			if surv:GetNWString("DBD_SurvivorState", "healthy") == "dead" then
-				hud["state"] = "dead"
-			end
 		end
 
 		table.insert(allSurvivors, hud)
@@ -336,6 +342,17 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 	local survivor = hud.entity
 	local isValid = IsValid(survivor)
 
+	-- Detect health-state changes (including entity removal from a mori) before
+	-- we read the state for the portrait/effects so the transition is immediate.
+	if CheckSurvivorState(hud) then
+		hud["effectOpacity"] = 255
+		-- Start the name red flash (bright red hold + fade), only for damage states
+		local newState = hud["state"]
+		if newState == "injured" or newState == "dying" or newState == "trapped" then
+			hud["nameRedStart"] = CurTime()
+		end
+	end
+
 	-- Drawing survivor's HUD icon background
 	local xPos = ScrW() * 0.025 + offsetX
 	local yPos = ScrH() * 0.65 - offsetY
@@ -418,18 +435,6 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 		w = size,
 		h = size
 	}
-
-	-- Check if the survvivor's health state has been changed, if so enable splash effect
-	if CheckSurvivorState(hud) then
-		hud["effectOpacity"] = 255
-		-- Start the name red flash (bright red hold + fade), only for damage states
-		-- Use hud["state"] (just updated by CheckSurvivorState to the NEW state);
-		-- the survivorState local was captured before the update and holds the OLD state
-		local newState = hud["state"]
-		if newState == "injured" or newState == "dying" or newState == "trapped" then
-			hud["nameRedStart"] = CurTime()
-		end
-	end
 
 	-- Killer specific effects
 	DrawSurvivorEffects(survivor, xPos, yPos, size)
