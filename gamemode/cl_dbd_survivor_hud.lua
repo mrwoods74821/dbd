@@ -100,6 +100,48 @@ local nearestSurvivors = {}
 surface.CreateFont("DBD_HUDGenCounter", { font = "Roboto Condensed", size = 64, weight = 800, antialias = true })
 local generatorIconMat = Material("dbd/interactables/Generators.png")
 
+-- Smoothly animated progress values per-bar. Each entry lerps its displayed
+-- value toward the latest target every frame, and resets to a session start
+-- value when the bar hasn't been drawn for a moment — so a new session
+-- visibly fills up from empty (or winds down from full for cooldowns)
+-- instead of snapping in part-full.
+local smoothedProgress = {}
+local PROGRESS_SMOOTH_RATE = 8    -- higher = snappier catch-up
+local PROGRESS_SESSION_GAP = 0.2  -- seconds a bar can be hidden before the
+                                  -- next draw is treated as a new session
+
+-- Returns a smoothed progress value for `key`, animating toward `target`.
+-- Must be called every frame the bar is drawn.
+-- Pass `startFull = true` for depletion/cooldown bars so a new session begins
+-- at the current target (full) and winds down, rather than filling up from 0.
+local function SmoothedProgress(key, target, startFull)
+	local now = CurTime()
+	local entry = smoothedProgress[key]
+	if not entry then
+		entry = {}
+		smoothedProgress[key] = entry
+	end
+	-- New session: bar wasn't drawn recently -> start from empty for fill bars,
+	-- or from the current target for depletion bars.
+	if not entry.lastSeen or (now - entry.lastSeen) > PROGRESS_SESSION_GAP then
+		entry.displayed = startFull and target or 0
+	-- Target dropped sharply (heal failed / cancelled / restarted) -> snap down
+	-- so we don't slowly wind down through a chunk of dead progress.
+	elseif target < (entry.displayed or 0) - 2 then
+		entry.displayed = target
+	end
+	entry.target = target
+	entry.lastSeen = now
+	-- Frame-rate independent exponential approach toward target.
+	local t = math.Clamp(FrameTime() * PROGRESS_SMOOTH_RATE, 0, 1)
+	entry.displayed = Lerp(t, entry.displayed, target)
+	return entry.displayed
+end
+
+-- Expose globally so the per-killer HUD files (cl_dbd_killer_convars_*.lua)
+-- can smooth their own continuous-fill power/charge bars the same way.
+DBD_SmoothedProgress = SmoothedProgress
+
 local function CheckSurvivorState(hud)
 	local surv = hud.entity
 	if !IsValid(surv) then return false end
@@ -732,7 +774,7 @@ local function DrawActionPrompts(survivor)
 			-- Show the recovery progress of yourself
 			progBarTexture.color = semiTransparentColor
 			progBarFillTexture.color = semiTransparentColor
-			progBarFillTexture.w = widthFill / 100 * survivorHealprogress
+			progBarFillTexture.w = widthFill / 100 * SmoothedProgress("recover:"..survivor:EntIndex(), survivorHealprogress)
 			draw.TexturedQuad(progBarTexture)
 			draw.TexturedQuad(progBarFillTexture)
 			if survivorHealprogress < survivorRecoverCap then
@@ -747,7 +789,7 @@ local function DrawActionPrompts(survivor)
 				-- Show the heal progress of yourself
 				progBarTexture.color = semiTransparentColor
 				progBarFillTexture.color = (survivor:GetNW2Int("DBD_SurvivorHealerCount", 0) > 1) and multiHealerColorSemi or semiTransparentColor
-				progBarFillTexture.w = widthFill / 100 * survivorHealprogress
+				progBarFillTexture.w = widthFill / 100 * SmoothedProgress("beinghealed:"..survivor:EntIndex(), survivorHealprogress)
 			local healerBaseName = DBD_SurvivorNames[survivorHealer:GetClass()] or survivorHealer:GetClass()
 			local healerName = string.upper(survivorHealer:IsPossessed() and survivorHealer:GetPossessor():Nick() or healerBaseName)
 				draw.TexturedQuad(progBarTexture)
@@ -777,7 +819,7 @@ local function DrawActionPrompts(survivor)
 			if survivorAction == "healing" then
 				-- Show the active heal progress of our teammate
 				progBarFillTexture.color = (teammate:GetNW2Int("DBD_SurvivorHealerCount", 0) > 1) and multiHealerColor or defaultColor
-				progBarFillTexture.w = widthFill / 100 * teammate:GetNW2Int("DBD_SurvivorHealProgress", 0)
+				progBarFillTexture.w = widthFill / 100 * SmoothedProgress("healing:"..teammate:EntIndex(), teammate:GetNW2Int("DBD_SurvivorHealProgress", 0))
 				draw.TexturedQuad(progBarTexture)
 				draw.TexturedQuad(progBarFillTexture)
 				DrawHealPrompt(yPosActionKey)
@@ -785,7 +827,7 @@ local function DrawActionPrompts(survivor)
 			elseif survivorAction == "idle" then
 				progBarTexture.color = semiTransparentColor
 				progBarFillTexture.color = (teammate:GetNW2Int("DBD_SurvivorHealerCount", 0) > 1) and multiHealerColorSemi or semiTransparentColor
-				progBarFillTexture.w = widthFill / 100 * teammate:GetNW2Int("DBD_SurvivorHealProgress", 0)
+				progBarFillTexture.w = widthFill / 100 * SmoothedProgress("healing:"..teammate:EntIndex(), teammate:GetNW2Int("DBD_SurvivorHealProgress", 0))
 				draw.TexturedQuad(progBarTexture)
 				draw.TexturedQuad(progBarFillTexture)
 				DrawHealPrompt(yPosActionKey)
@@ -817,6 +859,7 @@ timer.Simple(0.25, function()
 		if DBD_CL_STATE == ROUND_WAITING and next(survivorsHUDs) ~= nil then
 			survivorsHUDs = {}
 			nearestSurvivors = {}
+			smoothedProgress = {}
 		end
 		GetNearestSurvivors(cvarHUDShowCount:GetInt())
 	

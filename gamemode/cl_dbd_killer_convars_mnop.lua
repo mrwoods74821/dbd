@@ -295,7 +295,7 @@ hook.Add( "HUDPaint", "DBDmastermind_PossessorPowerStuff", function()
 		if CurTime() > dispcd and dashes != maxdashes  then
 		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.58 + boxW * 0.009, scrh / 1.069 + scrh * 0.04 - boxH / 2.6, boxW*math.Round(rvalue2,10),boxH*0.15 )
+		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.58 + boxW * 0.009, scrh / 1.069 + scrh * 0.04 - boxH / 2.6, boxW*math.Round(DBD_SmoothedProgress("mastermind_reload", rvalue2),10),boxH*0.15 )
 		end
 
 
@@ -627,7 +627,7 @@ hook.Add( "HUDPaint", "DBDNemesis_PossessorPowerStuff", function()
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	end
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2.6, boxW*1*charges, boxH*0.2 )		
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2.6, boxW*1*DBD_SmoothedProgress("nemesis_charges", charges), boxH*0.2 )		
 	
 	-------------- Keys ----------------------
 	if CurTime() > dispcd then
@@ -753,7 +753,7 @@ hook.Add( "HUDPaint", "DBDNemesis_VaccineItem", function()
 
 	local base = ply:GetNWInt('DBDNem_MaxVacCharges',0)
 	local charges = ply:GetNWInt('DBDNem_VacCharges',0)
-	local value = charges/base
+	local value = DBD_SmoothedProgress("nemesis_vaccine", charges/base)
 
 	------------------- Progress Bar ----------------------------------------------	
 	
@@ -1013,16 +1013,14 @@ hook.Add( "HUDPaint", "DBDNightmare_PossessorPowerStuff", function()
 	local snarecd = bot:GetNWInt('DBDNightmare_SnareCD',0)
 	local dispcd = bot:GetNWInt('DBDNightmare_DispCD',0)
 	------- teleport duration
-	local maxbvalue =  bot:GetNWInt('DBDNightmare_MaxTPDur',0)*3
-	local blastvalue = bot:GetNWInt('DBDNightmare_TeleportDur',0)*1000
-	blastvalue = blastvalue/maxbvalue
+	local tpDurMax = bot:GetNWInt('DBDNightmare_MaxTPDur',0)
+	local tpDur = bot:GetNWInt('DBDNightmare_TeleportDur',0)
+	local blastvalue = math.Clamp((tpDurMax > 0) and (tpDur / tpDurMax) or 0, 0, 1)
 	
 	---------- teleport cooldown
-	local tpc = bot:GetNWInt('DBDNightmare_TeleportCD',0)
-	local tpcd = tpc*3000
-	local maxcharges = bot:GetNWInt('DBDNightmare_MaxTPCD',0)*30
-
-	tpcd = tpcd/maxcharges
+	local tpCDMax = bot:GetNWInt('DBDNightmare_MaxTPCD',0)
+	local tpCD = bot:GetNWInt('DBDNightmare_TeleportCD',0)
+	local tpcd = math.Clamp((tpCDMax > 0) and (tpCD / tpCDMax) or 0, 0, 1)
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdnightmare/dbdnightmare_icon")) 
 	
@@ -1040,16 +1038,16 @@ hook.Add( "HUDPaint", "DBDNightmare_PossessorPowerStuff", function()
 		surface.SetDrawColor( Color(255,0,0,128) ) 
 		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.165 + scrh * 0.04 - boxH / 2.6, boxW*0.2, boxH*0.15 )	
 	
-		if tpcd != 0 then
+		if tpcd > 0 then
 		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8 + boxW * 0.009, scrh / 1.165 + scrh * 0.04 - boxH / 2.6, 0.2*boxW-tpcd, boxH*0.15 )	
+		surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8 + boxW * 0.009, scrh / 1.165 + scrh * 0.04 - boxH / 2.6, 0.2*boxW*DBD_SmoothedProgress("nightmare_tp_cd", tpcd, true), boxH*0.15 )	
 		end
 		
 		if teleporting == true then
 		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-		surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.009, scrh / 1.25 - boxH / 2.6, boxW-blastvalue, boxH*0.2 )
+		surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.009, scrh / 1.25 - boxH / 2.6, boxW*DBD_SmoothedProgress("nightmare_tp_dur", blastvalue, true), boxH*0.2 )
 		end
 	surface.SetFont( "HudSelectionText" ) 	
 		
@@ -2062,7 +2060,7 @@ hook.Add( "HUDPaint", "DBDOni_PossessorPowerStuff", function()
 	if bottbl[bot:GetClass()] then
 	local charges = bot:GetNWInt('DBDOni_Charges',0)
 	local maxcharges = bot:GetNWInt('DBDOni_MaxCharges',0)
-	local value = charges/maxcharges
+	local value = DBD_SmoothedProgress("oni_bloodfury", charges/maxcharges)
 	local demon = bot:GetNWBool('DBDOni_Demon',false)
 	local dmeleeready = bot:GetNWBool('DBDOni_DMeleeReady',false)
 	local duration = math.max(0,bot:GetNWInt('DBDOni_DemonDur',0))
@@ -2324,13 +2322,8 @@ hook.Add( "HUDPaint", "DBDOnryo_PossessorPowerStuff", function()
 	local chargetime = bot:GetNWInt('DBDOnryo_ChargeTime',0)
 	local dispcd = bot:GetNWInt('DBDOnryo_DispCD',0)
 	local tv = bot:GetNWEntity('DBDOnryo_TargettedTV',nil)
-	local maxcvalue =  chargetime*3
-	local chargevalue = chargetime*1000
-	chargevalue = chargevalue/maxcvalue
-
-	local maxvalue =  bot:GetNWInt('DBDOnryo_ChargeDur',0)*3
-	local chargevalue = chargetime*1000
-	chargevalue = chargevalue/maxvalue
+	local chargeMax = bot:GetNWInt('DBDOnryo_ChargeDur',0)
+	local chargevalue = math.Clamp((chargeMax > 0) and (chargetime / chargeMax) or 0, 0, 1)
 
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdonryo/power_icon"))
@@ -2381,7 +2374,7 @@ hook.Add( "HUDPaint", "DBDOnryo_PossessorPowerStuff", function()
 	
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25 - boxH / 2, boxW-chargevalue, boxH*0.18 )	
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25 - boxH / 2, boxW*DBD_SmoothedProgress("onryo_manifest_charge", chargevalue), boxH*0.18 )	
 	end
 	
 	------------------- Enemy Condemned Status ----------------------------------------------	
@@ -3379,7 +3372,7 @@ hook.Add( "HUDPaint", "DBDCen_LamentConfigItem", function()
 
 	local base = ply:GetNWInt('DBDCen_MaxSolveCharges',0)
 	local charges = ply:GetNWInt('DBDCen_SolveCharges',0)
-	local value = charges/base
+	local value = DBD_SmoothedProgress("cenobite_lament", charges/base)
 
 	------------------- Progress Bar ----------------------------------------------	
 	
@@ -3742,7 +3735,7 @@ hook.Add( "HUDPaint", "DBDPlague_PossessorPowerStuff", function()
 	if bottbl[bot:GetClass()] then
 	local charges = bot:GetNWInt('DBDPlague_VomitCharges',0)
 	local maxcharges = bot:GetNWInt('DBDPlague_MaxVomitCharges',0)
-	local value = charges/maxcharges
+	local value = DBD_SmoothedProgress("plague_vomit", charges/maxcharges)
 	local dispcd = bot:GetNWInt('DBDPlague_DispCD',0)
 	local aiming =  bot:GetNWBool('DBDPlague_Aiming',false)
 	local corrupt = bot:GetNWBool('DBDPlague_Corrupt',false)

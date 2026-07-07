@@ -715,16 +715,16 @@ function ENT:DBDNetwork_Values()
 	
 	--------------- Therapy Charge Time ----------
 	if self.ChargingTherapy == true then
-	local thertime = math.Round(self.TherapyChargeCD-CurTime(),1)
-	self:SetNWInt('DBDDoctor_TherapyChargeTime',self.TherapyChargeTime)
-	self:SetNWInt('DBDDoctor_TherapyChargeCD',thertime)
+	local therRemaining = math.max(0, self.TherapyChargeCD - CurTime())
+	local therFraction = (self.TherapyChargeTime > 0) and math.Clamp(1 - therRemaining / self.TherapyChargeTime, 0, 1) or 0
+	self:SetNWFloat('DBDDoctor_TherapyFraction',therFraction)
 	end
 
 	--------------- Blast Charge Time ----------
 	if self.ChargingBlast == true then
-	local blastcd = math.Round(self.BlastDamageCD -CurTime(),1)
-	self:SetNWInt('DBDDoctor_BlastChargeTime',self.BlastTime)
-	self:SetNWInt('DBDDoctor_BlastChargeCD',blastcd)
+	local blastRemaining = math.max(0, self.BlastDamageCD - CurTime())
+	local blastFraction = (self.BlastTime > 0) and math.Clamp(1 - blastRemaining / self.BlastTime, 0, 1) or 0
+	self:SetNWFloat('DBDDoctor_BlastFraction',blastFraction)
 	end
 	
 	

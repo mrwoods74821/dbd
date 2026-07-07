@@ -717,13 +717,16 @@ function ENT:DBD_PersonalNV()
 	self:SetNW2Bool('DBDNB_PerformingMori',self.PerformingMori) 
 
 	--------------- chainsaw bar value ------------------------
-	local chargetime =  math.Round(self.RevTime-CurTime(),2)
+	local revFraction = 0
+	if self.Revving then
+		local revRemaining = math.max(0, self.RevTime - CurTime())
+		revFraction = (self.RevTimeAdd > 0) and math.Clamp(1 - revRemaining / self.RevTimeAdd, 0, 1) or 0
+	end
 
 	self:SetNWBool('DBDHillbilly_Revving',self.Revving)
 	self:SetNWBool('DBDHillbilly_Sprinting',self.Sprinting)
 	self:SetNWBool('DBDHillbilly_OverHeated',self.OverHeated)
-	self:SetNWInt('DBDHillbilly_RevTime',self.RevTimeAdd)
-	self:SetNWInt('DBDHillbilly_RevCD',chargetime)
+	self:SetNWFloat('DBDHillbilly_RevFraction',revFraction)
 	self:SetNWInt('DBDHillbilly_PowerCD',self.PowerCD)
 	self:SetNWInt('DBDKiller_DispCD',self.DisplayCD)
 	--------------------- cs cooldown ------------------------------

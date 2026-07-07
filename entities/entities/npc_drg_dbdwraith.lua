@@ -671,12 +671,22 @@ function ENT:DBD_PersonalNV()
 	self:SetNWBool('DBDWraith_Cloaked',self.Cloaked)
 
 	--------------- cloak bar values ------------------------
-	local cloaktime =  math.Round(self.CloakTime-CurTime(),1)
-	local uncloaktime = math.Round(self.UnCloakTime-CurTime(),1)
+	local cloakFraction = 0
+	if self.IsCloaking then
+		local cloakRemaining = math.max(0, self.CloakTime - CurTime())
+		cloakFraction = (self.CloakTime > 0) and math.Clamp(1 - cloakRemaining / 1.3, 0, 1) or 0
+	end
+
+	local uncloakFraction = 0
+	if self.IsUnCloaking then
+		local uncloakRemaining = math.max(0, self.UnCloakTime - CurTime())
+		uncloakFraction = (self.UnCloakTime > 0) and math.Clamp(1 - uncloakRemaining / 2.5, 0, 1) or 0
+	end
+
 	self:SetNWBool('DBDWraith_Cloaking',self.IsCloaking)
-	self:SetNWInt('DBDWraith_CloakTime',cloaktime)
+	self:SetNWFloat('DBDWraith_CloakFraction',cloakFraction)
 	self:SetNWBool('DBDWraith_Uncloaking',self.IsUnCloaking)
-	self:SetNWInt('DBDWraith_UncloakTime',uncloaktime)
+	self:SetNWFloat('DBDWraith_UncloakFraction',uncloakFraction)
 	self:SetNWInt('DBDKiller_DispCD',self.DisplayCD)
 
 	--------------------- cloak cooldown ------------------------------

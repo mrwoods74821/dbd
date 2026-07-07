@@ -175,12 +175,12 @@ hook.Add( "HUDPaint", "DBDShape_PossessorPowerStuff", function()
 	local stalking = bot:GetNWBool('DBDShape_Stalking',false)
 	local charges = bot:GetNWBool('DBDShape_StalkCharges',false)
 	local maxcharges = bot:GetNWInt('DBDShape_MaxTier'..tier..'StalkCharges',0)
-	local value = charges/maxcharges
+	local value = DBD_SmoothedProgress("shape_stalk", charges/maxcharges)
 	local dispcd = bot:GetNWInt('DBDShape_DispCD',0)
 	local dur = bot:GetNWInt('DBDShape_Tier3Dur',0)
 	local maxdur = bot:GetNWInt('DBDShape_MaxDur',60)
 	local pathkeys = "overlays/dbdshared/keys/"
-	dur = dur/maxdur
+	dur = DBD_SmoothedProgress("shape_tier3", dur/maxdur)
 
 	surface.SetFont( "HudSelectionText" ) 
 	------------------- Power Icon ----------------------------------------------
@@ -545,7 +545,7 @@ hook.Add( "HUDPaint", "DBDsingularity_PossessorPowerStuff", function()
 		
 		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-		surface.DrawRect( scrw / 2 + boxW *-0.49, scrh / 1.1 - boxH / 2, boxW*setvalue, boxH*0.18 )	
+		surface.DrawRect( scrw / 2 + boxW *-0.49, scrh / 1.1 - boxH / 2, boxW*DBD_SmoothedProgress("singularity_pod", setvalue), boxH*0.18 )	
 		end
 
 	------------------- Pod Selection Arrow --------------------------------------------
@@ -904,7 +904,7 @@ hook.Add( "HUDPaint", "DBDSingu_EMPItem", function()
 
 	local base = ply:GetNWInt('DBDEMP_MaxCharges',0)
 	local charges = ply:GetNWInt('DBDEMP_Charges',0)
-	local value = charges/base
+	local value = DBD_SmoothedProgress("emp_charge", charges/base)
 
 	local charging = ply:GetNWBool('DBDEMP_Charging',false)
 
@@ -1550,7 +1550,7 @@ hook.Add( "HUDPaint", "DBDEffect_Tracker", function()
 	local tracked = ply:GetNWBool('DBD_BeingTracked',false) 
 	local exposebar = ply:GetNWInt('DBDNB_ExposeMeter',0)
 	local exposed = ply:GetNWBool('DBDGhostface_Exposed',false)
-	local meter = exposebar/100
+	local meter = DBD_SmoothedProgress("skullmerchant_tracker", exposebar/100)
 	if tracked == true then
 
 		surface.SetTexture(surface.GetTextureID("overlays/dbdskullmerchant/dbd_tracker"))
@@ -1997,14 +1997,14 @@ hook.Add( "HUDPaint", "DBDSpirit_PossessorPowerStuff", function()
 	local hideplayers = bot:GetNWBool('DBDSpirit_HidePlayers',false)
 	
 	---------- Charge Meter ------------
-	local maxvalue =  bot:GetNWInt('DBDSpirit_MaxChargeTime',0)*3
-	local thervalue = bot:GetNWInt('DBDSpirit_ChargeDur',0)*1500
-	thervalue = thervalue/maxvalue
+	local chargeMax = bot:GetNWInt('DBDSpirit_MaxChargeTime',0)
+	local chargeDur = bot:GetNWInt('DBDSpirit_ChargeDur',0)
+	local chargeFraction = math.Clamp((chargeMax > 0) and (1 - chargeDur / chargeMax) or 0, 0, 1)
 	
 	----------- Phase Meter --------------
-	local maxpvalue =  bot:GetNWInt('DBDSpirit_PhaseTime',0)*3
-	local setvalue = bot:GetNWInt('DBDSpirit_PhaseDuration',0)*1000
-	setvalue = setvalue/maxpvalue
+	local phaseMax = bot:GetNWInt('DBDSpirit_PhaseTime',0)
+	local phaseDur = bot:GetNWInt('DBDSpirit_PhaseDuration',0)
+	local phaseFraction = math.Clamp((phaseMax > 0) and (phaseDur / phaseMax) or 0, 0, 1)
 
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdspirit/dbdspirit_icon")) 
@@ -2018,15 +2018,17 @@ hook.Add( "HUDPaint", "DBDSpirit_PossessorPowerStuff", function()
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2, boxW*1, boxH*0.2 )
 	
 	if charging == true then
+	local thervalue = DBD_SmoothedProgress("spirit_charge", chargeFraction)
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25 - boxH / 2, boxW-thervalue, boxH*0.18 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25 - boxH / 2, boxW*thervalue, boxH*0.18 )
 	end
 	
 	if phasing == true then
+	local setvalue = DBD_SmoothedProgress("spirit_phase", phaseFraction, true)
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25 - boxH / 2, boxW-setvalue, boxH*0.18 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25 - boxH / 2, boxW*setvalue, boxH*0.18 )
 	end
 	
 	------------------- Button Binding ----------------------------------------------
@@ -2473,9 +2475,6 @@ hook.Add( "HUDPaint", "DBDTrapper_PossessorPowerStuff", function()
 	local placingtrap = bot:GetNWBool('DBDTrapper_PlacingTrap',false)
 	local validtargetrap = bot:GetNWBool('DBDTrapper_HasTargetTrap',false)
 	local dispcd = bot:GetNWInt('DBDKiller_DispCD',0)
-	local maxvalue =  8
-	local setvalue = bot:GetNWInt('DBDTrapper_SetTime',0)*1000
-	setvalue = setvalue/maxvalue
 	if bottbl[bot:GetClass()] then
 	
 	surface.SetTexture(DBDIcon("overlays/dbdtrapper/dbdtrapper_icon")) 
@@ -2490,13 +2489,14 @@ hook.Add( "HUDPaint", "DBDTrapper_PossessorPowerStuff", function()
 	-------------------- Cloak Bar ---------------------------------------------
 	
 	if placingtrap == true then
+	local setvalue = DBD_SmoothedProgress("trapper_set", bot:GetNWFloat('DBDTrapper_SetFraction',0))
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.15  - boxH / 2, boxW*1, boxH*0.2 )	
 	
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.15  - boxH / 2, boxW-setvalue, boxH*0.18 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.15  - boxH / 2, boxW*setvalue, boxH*0.18 )
 	end
 
 
@@ -2931,7 +2931,7 @@ hook.Add( "HUDPaint", "DBDTrickster_PossessorPowerStuff", function()
 	
 	local charges = bot:GetNWInt('DBDTrickster_Charges',0)
 	local maxcharges = bot:GetNWInt('DBDTrickster_MaxCharges',0)*1
-	local value = charges/maxcharges
+	local value = DBD_SmoothedProgress("trickster_laceration", charges/maxcharges)
 	
 	local throwing = bot:GetNWBool('DBDTrick_Throwing',false)
 	local fatigued = bot:GetNWBool('DBDTrickster_Fatigued',false)
@@ -3302,7 +3302,7 @@ hook.Add( "HUDPaint", "DBDTwins_VictorPlayerLatchbar", function()
 
 	if ply:GetNWBool('VictorLatchedDBD',false) == false then return end
 
-	local nwvalue = ply:GetNWInt('VictorLatchCharges',0)*0.01
+	local nwvalue = DBD_SmoothedProgress("twins_victor_latch", ply:GetNWInt('VictorLatchCharges',0)*0.01)
 
 	local scrw,scrh = ScrW(), ScrH()
 	local boxW,boxH = scrw * .25, scrh * .1
@@ -4110,7 +4110,7 @@ end)
 			if IsValid(target) then
 				local maxvalue =  target:GetNW2Int('DBDHusk_MaxCharges',0)+25
 				local setvalue = target:GetNW2Int('DBDHusk_CurCharges',0)
-				local finalvalue = setvalue/maxvalue
+				local finalvalue = DBD_SmoothedProgress("unknown_husk", setvalue/maxvalue)
 
 				local usecd = target:GetNW2Bool('DBDHusk_CDReady',false)
 				surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
@@ -4479,13 +4479,8 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 	local dispcd = bot:GetNWInt('DBDKiller_DispCD',0)
 
 	----------------- set values -------------
-	local maxuvalue =  7.5
-	local uncloakvalue = bot:GetNWInt('DBDWraith_UncloakTime',0)*1000
-	uncloakvalue = uncloakvalue/maxuvalue
-	
-	local maxcvalue =  3
-	local cloakvalue = bot:GetNWInt('DBDWraith_CloakTime',0)*1000
-	cloakvalue = cloakvalue/maxcvalue
+	local cloakFraction = bot:GetNWFloat('DBDWraith_CloakFraction',0)
+	local uncloakFraction = bot:GetNWFloat('DBDWraith_UncloakFraction',0)
 	
 	surface.SetFont( "HudSelectionText" ) 
 
@@ -4535,20 +4530,20 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 	end
 
 	if bot:GetNWBool('DBDWraith_Cloaking',false) == true then
-
+	local cloakvalue = DBD_SmoothedProgress("wraith_cloak", cloakFraction)
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25  - boxH / 2, boxW-cloakvalue, boxH*0.18 )	
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25  - boxH / 2, boxW*cloakvalue, boxH*0.18 )	
 	
 	surface.SetTexture(DBDIcon("overlays/dbdwraith/dbdwraith_cloakicon")) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.35  - boxH / 2, boxW*0.15, boxH*0.6 )
 	end
 	
 	if bot:GetNWBool('DBDWraith_UnCloaking',false) == true then
-	
+	local uncloakvalue = DBD_SmoothedProgress("wraith_uncloak", uncloakFraction)
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25  - boxH / 2, boxW-uncloakvalue, boxH*0.18 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25  - boxH / 2, boxW*uncloakvalue, boxH*0.18 )
 
 	surface.SetTexture(DBDIcon("overlays/dbdwraith/dbdwraith_cloakicon")) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.35  - boxH / 2, boxW*0.15, boxH*0.6 )	

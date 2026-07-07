@@ -481,7 +481,7 @@ hook.Add( "HUDPaint", "DBDClown_PossessorPowerStuff", function()
 	---------- Reload Bar ------------
 	local maxvalue =  bot:GetNWInt('DBDClown_ReloadTime',0)*1000
 	local rvalue = bot:GetNWInt('DBDClown_ReloadDur',0)*3
-	rvalue = rvalue/maxvalue
+	rvalue = DBD_SmoothedProgress("clown_reload", rvalue/maxvalue)
 	
 	surface.SetTexture(DBDIcon("overlays/dbdclown/bottle")) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.3 - boxH / 2, boxW*0.1, boxH*0.4 )
@@ -758,7 +758,7 @@ hook.Add( "HUDPaint", "DBDChucky_PossessorPowerStuff", function()
 
 		local maxvalue =  100
 		local setvalue = charges
-		setvalue = setvalue/maxvalue
+		setvalue = DBD_SmoothedProgress("chucky_charge", setvalue/maxvalue)
 		----- Power Icon -----
 		if tiptoe then
 			surface.SetTexture(DBDIcon("overlays/dbdgoodguy/goodguy_icon2")) 
@@ -1160,11 +1160,11 @@ hook.Add( "HUDPaint", "DBDCannibal_PossessorPowerStuff", function()
 	local dispcd = bot:GetNWInt('DBDCannibal_DispCD',0)
 	local cscharges = bot:GetNWInt('DBDCannibal_Charges',100)
 	local maxcscharges = bot:GetNWInt('DBDCannibal_MaxCharges',100)*5
-	cscharges = cscharges/maxcscharges
+	cscharges = DBD_SmoothedProgress("cannibal_charges", cscharges/maxcscharges)
 
 	local chargetime = bot:GetNWInt('DBDCannibal_ChargeCD',0)*1000
 	local maxcharges = bot:GetNWInt('DBDCannibal_MaxChargeCD',3)*3
-	chargetime = chargetime/maxcharges
+	chargetime = DBD_SmoothedProgress("cannibal_rev", chargetime/maxcharges)
 	
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdcannibal/dbdcannibal_icon")) 
@@ -1522,9 +1522,9 @@ hook.Add( "HUDPaint", "DBDBlight_PossessorPowerStuff", function()
 	local lethal = bot:GetNWBool('DBDBlight_LethalRushing',false)
 	local fatigued = bot:GetNWBool('DBDBlight_Fatigued',false)
 	local dispcd = bot:GetNWInt('DBDBlight_DispCD',0)
-	local regencd = bot:GetNWInt('DBDBlight_PowerCD',0)*1000
-	local maxcd = bot:GetNWInt('DBDBlight_MaxCD',0)*3
-	regencd = regencd/maxcd
+	local powerCD = bot:GetNWInt('DBDBlight_PowerCD',0)
+	local maxCD = bot:GetNWInt('DBDBlight_MaxCD',0)
+	local regencd = math.Clamp((maxCD > 0) and (powerCD / maxCD) or 0, 0, 1)
 	
 	
 	----------------------- Base ---------------------------------------
@@ -1555,7 +1555,7 @@ hook.Add( "HUDPaint", "DBDBlight_PossessorPowerStuff", function()
 
 
 	----------------------- Button Bindings ---------------------------------------
-	if regencd == 0 and CurTime() > dispcd then
+	if regencd <= 0 and CurTime() > dispcd then
 	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack2"))) 
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
@@ -1570,10 +1570,10 @@ hook.Add( "HUDPaint", "DBDBlight_PossessorPowerStuff", function()
 	
 	----------------------- Cooldown Bar ---------------------------------------
 	
-	if regencd != 0 then
+	if regencd > 0 then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25 - boxH / 2.6, boxW-regencd/1, boxH*0.18 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25 - boxH / 2.6, boxW*DBD_SmoothedProgress("blight_cooldown", regencd, true), boxH*0.18 )
 	end
 	
 	
@@ -1857,7 +1857,7 @@ hook.Add( "HUDPaint", "DBDArtist_PossessorPowerStuff", function()
 	local maxcharges = bot:GetNWInt('DBDArtist_MaxChargeCD',3)*3
 	local aimtype = bot:GetNWString('DBDArtist_AimType',"Free")
 	local dispcd = bot:GetNWInt('DBDArtist_DisplayCD',0) 
-	regencd = regencd/maxcharges
+	regencd = DBD_SmoothedProgress("artist_regen", regencd/maxcharges)
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdartist/artist_powericon")) 
 	surface.SetFont( "HudSelectionText" ) 
@@ -1988,7 +1988,7 @@ end )
 
 hook.Add( "HUDPaint", "DBDArtist_RepelBar", function()
 	local ply = LocalPlayer()
-	local nwvalue = ply:GetNWInt('DBDCrowLatchCharges',0)*0.01
+	local nwvalue = DBD_SmoothedProgress("artist_repel", ply:GetNWInt('DBDCrowLatchCharges',0)*0.01)
 
 	local scrw,scrh = ScrW(), ScrH()
 	local boxW,boxH = scrw * .25, scrh * .1
@@ -2871,7 +2871,7 @@ hook.Add("HUDPaint", "DBDPly_AxeRemoveHud", function()
 	else
 
 	-------------------- Cloak Bar ---------------------------------------------
-	local setvalue = axecharges/maxcharges
+	local setvalue = DBD_SmoothedProgress("animatronic_axeremove", axecharges/maxcharges)
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.15 - boxH / 2, boxW*1, boxH*0.2 )	

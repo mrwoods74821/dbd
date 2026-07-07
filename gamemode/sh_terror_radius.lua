@@ -1116,26 +1116,45 @@ hook.Add("OnEntityCreated", "DBD_TR_Start", function(ent)
                 end]]
 
                 ent:CallOnRemove("DBDTerrorRemove", function()
-                    if DBD_TR_Layer_Lullaby ~= NULL then
+                    if DBD_TR_Layer_Lullaby and DBD_TR_Layer_Lullaby ~= NULL then
                         DBD_TR_Layer_Lullaby:Stop()
                         DBD_TR_Layer_Lullaby = NULL
                     end
 
-                    if DBD_TR_UniqueChase ~= NULL then
+                    if DBD_TR_UniqueChase and DBD_TR_UniqueChase ~= NULL then
                         DBD_TR_UniqueChase:Stop()
                         DBD_TR_UniqueChase = NULL
                     end
 
-                    if DBD_TR_Killer_Chase ~= NULL then
+                    if DBD_TR_Killer_Chase and DBD_TR_Killer_Chase ~= NULL then
                         DBD_TR_Killer_Chase:Stop()
                         DBD_TR_Killer_Chase = NULL
                     end
 
-                    DBD_TR_Killer_Normal:Stop()
-                    DBD_TR_Layer_Chase:Stop()
-                    DBD_TR_Layer_Close:Stop()
-                    DBD_TR_Layer_Near:Stop()
-                    DBD_TR_Layer_Far:Stop()
+                    if DBD_TR_Killer_Normal and DBD_TR_Killer_Normal ~= NULL then
+                        DBD_TR_Killer_Normal:Stop()
+                        DBD_TR_Killer_Normal = NULL
+                    end
+
+                    if DBD_TR_Layer_Chase and DBD_TR_Layer_Chase ~= NULL then
+                        DBD_TR_Layer_Chase:Stop()
+                        DBD_TR_Layer_Chase = NULL
+                    end
+
+                    if DBD_TR_Layer_Close and DBD_TR_Layer_Close ~= NULL then
+                        DBD_TR_Layer_Close:Stop()
+                        DBD_TR_Layer_Close = NULL
+                    end
+
+                    if DBD_TR_Layer_Near and DBD_TR_Layer_Near ~= NULL then
+                        DBD_TR_Layer_Near:Stop()
+                        DBD_TR_Layer_Near = NULL
+                    end
+
+                    if DBD_TR_Layer_Far and DBD_TR_Layer_Far ~= NULL then
+                        DBD_TR_Layer_Far:Stop()
+                        DBD_TR_Layer_Far = NULL
+                    end
                 end)
 
                 DBD_TR_Heartbeat(Killer)

@@ -1017,7 +1017,7 @@ hook.Add( "HUDPaint", "DBDLegion_PossessorPowerStuff", function()
 	end
 
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2, boxW*charges, boxH*0.2 )	
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2, boxW*DBD_SmoothedProgress("legion_frenzy", charges), boxH*0.2 )	
 
 
 	------------------- Bind ----------------------------------------------
@@ -1465,9 +1465,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	------------------- Chainsaw Bar ----------------------------------------------	
 	if CurTime() > dispcd then
 
-	local maxcvalue =  bot:GetNWInt('DBDHillbilly_RevTime',0)*3
-	local chargevalue = bot:GetNWInt('DBDHillbilly_RevCD',0)*1000
-	chargevalue = chargevalue/maxcvalue
+	local chargevalue = bot:GetNWFloat('DBDHillbilly_RevFraction',0)
 
 	if revving == true then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
@@ -1476,7 +1474,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25  - boxH / 2, boxW-chargevalue, boxH*0.18 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25  - boxH / 2, boxW*DBD_SmoothedProgress("hillbilly_chainsaw", chargevalue), boxH*0.18 )
 	end
 	
 	--------------- CS cooldown ----------------------------

@@ -718,8 +718,12 @@ function ENT:DBDNetworkValues()
 
 	-------------- Trap Set Bar ---------
 
-	local traptime =  math.Round(self.TrapBarProg-CurTime(),1)
-	self:SetNWInt('DBDTrapper_SetTime',traptime)
+	local trapFraction = 0
+	if self.PlacingTrap then
+		local trapRemaining = math.max(0, self.TrapBarProg - CurTime())
+		trapFraction = (self.TrapBarProg > 0) and math.Clamp(1 - trapRemaining / 2.8, 0, 1) or 0
+	end
+	self:SetNWFloat('DBDTrapper_SetFraction',trapFraction)
 	
 	
 	-------------- Door Button Pop up ---------
