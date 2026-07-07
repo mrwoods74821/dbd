@@ -97,6 +97,8 @@ local cvarHUDBotTag = DBD_SVR_CVAR_HUD_DISPLAYBOTTAG
 local cvarHUDHealthBar = DBD_SVR_CVAR_HUD_DISPLAYHEALTHBAR
 local survivorsHUDs = {}
 local nearestSurvivors = {}
+surface.CreateFont("DBD_HUDGenCounter", { font = "Roboto Condensed", size = 64, weight = 800, antialias = true })
+local generatorIconMat = Material("dbd/interactables/Generators.png")
 
 local function CheckSurvivorState(hud)
 	local surv = hud.entity
@@ -294,7 +296,7 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 
 	-- Drawing survivor's HUD icon background
 	local xPos = ScrW() * 0.025 + offsetX
-	local yPos = ScrH() * 0.75 - offsetY
+	local yPos = ScrH() * 0.65 - offsetY
 	local size = ScrH() * 0.075
 
 	local survivorIconBG = {
@@ -378,6 +380,10 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 	-- Check if the survvivor's health state has been changed, if so enable splash effect
 	if CheckSurvivorState(hud) then
 		hud["effectOpacity"] = 255
+		-- Start the name red flash (bright red hold + fade), only for damage states
+		if survivorState == "injured" or survivorState == "dying" or survivorState == "trapped" then
+			hud["nameRedStart"] = CurTime()
+		end
 	end
 
 	-- Killer specific effects
@@ -465,7 +471,7 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 	if cvarHUDHookStrikes:GetBool() then
 		local hookStrike1 = {
 			texture = hookStrikeOffTexture,
-			color = color_white,
+			color = Color(255, 255, 255, 70),
 			x = xPos + size * 1.15,
 			y = yPos,
 			w = size / 2,
@@ -474,7 +480,7 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 
 		local hookStrike2 = {
 			texture = hookStrikeOffTexture,
-			color = color_white,
+			color = Color(255, 255, 255, 70),
 			x = xPos + size * 1.275,
 			y = yPos,
 			w = size / 2,
@@ -505,10 +511,26 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 	end
 	
 	-- Draw name
+	-- Bright red flash on damage state change: hold 1.5s, fade to white over 1s
+	local nameAlpha = 70
+	local nameColor = Color(255, 255, 255, nameAlpha)
+	local redStart = hud["nameRedStart"]
+	if redStart then
+		local elapsed = CurTime() - redStart
+		local holdDur, fadeDur = 1.5, 1.0
+		if elapsed < holdDur then
+			nameColor = Color(255, 0, 0, nameAlpha)
+		elseif elapsed < holdDur + fadeDur then
+			local t = (elapsed - holdDur) / fadeDur
+			nameColor = Color(255, math.Round(255 * t), math.Round(255 * t), nameAlpha)
+		else
+			hud["nameRedStart"] = nil
+		end
+	end
 	if ScrW() > 800 and ScrH() > 600 then
-		draw.DrawText(name, "TargetID", xPos + size * 1.25, yPos + size * 0.45)
+		draw.DrawText(name, "TargetID", xPos + size * 1.25, yPos + size * 0.45, nameColor)
 	else
-		draw.DrawText(name, "TargetIDSmall", xPos + size * 1.25, yPos + size * 0.45)
+		draw.DrawText(name, "TargetIDSmall", xPos + size * 1.25, yPos + size * 0.45, nameColor)
 	end
 
 	
@@ -532,7 +554,7 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 		local bleedTimerFill = {
 			texture = bleedTimerFillTexture,
 			color = color_white,
-			x = xPos + size * 1.315,
+			x = xPos + size * 1.335,
 			y = yPos + size * 0.7,
 			w = (bleedTimerFillWidth * size / 160) * 0.90,
 			h = bleedTimerFillHeight * size / 160
@@ -661,6 +683,7 @@ local function DrawActionPrompts(survivor)
 	local yPosActionKey = yPos + 30
 
 	local widthFill = width * 0.865
+	local fillXOffset = width * 0.012  -- nudge fill right so its left padding doesn't overlap the empty bar
 
 	local progBarTexture = {
 		texture = surface.GetTextureID("hud/survivornbs/MI_hud_promptProgressBar_empty"),
@@ -674,7 +697,7 @@ local function DrawActionPrompts(survivor)
 	local progBarFillTexture = {
 		texture = surface.GetTextureID("hud/survivornbs/MI_hud_promptProgressBar_fillDefault"),
 		color = defaultColor,
-		x = xPos,
+		x = xPos + fillXOffset,
 		y = yPos,
 		w = widthFill,
 		h = height,
@@ -683,7 +706,7 @@ local function DrawActionPrompts(survivor)
 	local progBarFillDebuffTexture = {
 		texture = surface.GetTextureID("hud/survivornbs/MI_hud_promptProgressBar_fillDebuff"),
 		color = defaultColor,
-		x = xPos,
+		x = xPos + fillXOffset,
 		y = yPos,
 		w = widthFill,
 		h = height,
@@ -692,7 +715,7 @@ local function DrawActionPrompts(survivor)
 	local progBarFillBuffTexture = {
 		texture = surface.GetTextureID("hud/survivornbs/MI_hud_promptProgressBar_fillItem"),
 		color = defaultColor,
-		x = xPos,
+		x = xPos + fillXOffset,
 		y = yPos,
 		w = widthFill,
 		h = height,
@@ -877,7 +900,7 @@ timer.Simple(0.25, function()
 		end
 
 	end)
-	
+
 	hook.Add("HUDPaint", "DBDNB_Survivor_HUDDrawPortraits", function()
 		local ply = LocalPlayer()
 		if !DrGBase or cvarHUDShowCount:GetInt() <= 0 then return end
@@ -911,6 +934,31 @@ timer.Simple(0.25, function()
 
 			DrawSurvivorIcon(hud, 0, offsetY)
 			offsetY = offsetY + ScrH() * 0.09
+		end
+
+		-- Thin white divider line under the survivor list
+		if isSurvivor or #nearestSurvivors > 0 then
+			local divX = ScrW() * 0.025
+			local divY = ScrH() * 0.65 + ScrH() * 0.075 + ScrH() * 0.11
+			local divW = ScrH() * 0.3
+
+			-- Generator counter icon + remaining count (above the divider)
+			local genIconSize = ScrH() * 0.075
+			local genGap = ScrH() * 0.01
+			local genIconY = divY - genGap - genIconSize
+			local gensRemaining = 5
+			local hudAlpha = 70
+
+			draw.SimpleText(gensRemaining, "DBD_HUDGenCounter",
+				divX + genIconSize * 0.7 - ScrH() * 0.008, genIconY + genIconSize / 2,
+				Color(255, 255, 255, hudAlpha), TEXT_ALIGN_RIGHT, TEXT_ALIGN_CENTER)
+
+			surface.SetDrawColor(255, 255, 255, hudAlpha)
+			surface.SetMaterial(generatorIconMat)
+			surface.DrawTexturedRect(divX + genIconSize * 0.7, genIconY, genIconSize, genIconSize)
+
+			surface.SetDrawColor(255, 255, 255, hudAlpha)
+			surface.DrawRect(divX, divY, divW, 1)
 		end
 	end)
 	
