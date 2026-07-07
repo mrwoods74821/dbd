@@ -1859,7 +1859,7 @@ hook.Add( "HUDPaint", "DBDHuntress_PossessorPowerStuff", function()
 	surface.DrawText( hatchets, true )
 	surface.SetFont( "HudSelectionText" )
 
-	if CurTime() > dispcd then
+	if CurTime() > dispcd and (hatchets > 0 or aiming == true) then
 	
 	local bind = "+attack2"
 	local text = "Aim Hatchet"
