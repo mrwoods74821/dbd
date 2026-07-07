@@ -31,7 +31,6 @@ function DBD_Think()
         if #players >= 1 then
             DBD_SetState(ROUND_PREP)
             DBD_STATE_DEADLINE = CurTime() + DBD_CONVARS.prep_time:GetInt()
-            DBD_BroadcastMsg("Round starting in " .. DBD_CONVARS.prep_time:GetInt() .. "s...")
         end
 
     elseif DBD_STATE == ROUND_PREP then
@@ -71,13 +70,6 @@ function DBD_StartRound()
     if #players == 0 then
         DBD_SetState(ROUND_WAITING)
         return
-    end
-
-    local killerPly
-    if volunteerStillValid() then
-        killerPly = DBD_VOLUNTEER_KILLER
-    else
-        killerPly = players[1]
     end
 
     DBD_NPCS = { killer = NULL, survivors = {} }
@@ -123,9 +115,13 @@ function DBD_StartRound()
 
     DBD_SetupRelationships()
 
+    local assignedPlayers = {}
+    local killerPly = volunteerStillValid() and DBD_VOLUNTEER_KILLER or players[1]
+
     if IsValid(killerNPC) and IsValid(killerPly) then
         killerPly:SetTeam(TEAM_KILLER)
         DBD_AssignPlayerToNPC(killerPly, killerNPC)
+        assignedPlayers[killerPly] = true
     end
 
     local survivorPlayers = {}
@@ -137,10 +133,11 @@ function DBD_StartRound()
         if survivorPlayers[i] then
             survivorPlayers[i]:SetTeam(TEAM_SURVIVOR)
             DBD_AssignPlayerToNPC(survivorPlayers[i], npc)
+            assignedPlayers[survivorPlayers[i]] = true
         end
     end
     for _, p in ipairs(players) do
-        if not DBD_PLAYER_NPCS[p] and not DBD_ESCAPED[p] then
+        if not assignedPlayers[p] and not DBD_ESCAPED[p] then
             p:SetTeam(TEAM_SPECTATOR)
             DBD_Spectate(p)
         end
@@ -151,7 +148,6 @@ function DBD_StartRound()
 
     DBD_SetState(ROUND_ACTIVE)
     DBD_STATE_DEADLINE = CurTime() + DBD_CONVARS.round_time:GetInt()
-    DBD_BroadcastMsg("Round active! Survivors: repair " .. DBD_CONVARS.generators_required:GetInt() .. " generators and escape. Killer: hunt them down.")
 
     DBD_VOLUNTEER_KILLER = nil
 end

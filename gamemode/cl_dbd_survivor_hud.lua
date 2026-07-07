@@ -616,7 +616,7 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 end
 
 -- [[ HUD Draw Sections ]]
-local function GetButtonTexture(binding)
+function DBD_GetButtonTexture(binding)
 
 	local bind = input.LookupBinding(binding)
 	local specialBtns = {
@@ -649,9 +649,9 @@ local function GetButtonTexture(binding)
 	return specialBtns[bind] or "MI_inputPromptPC_keyboardSquare"
 end
 
-local function DrawButton(binding, xPos, yPos, width, height)
+function DBD_DrawButton(binding, xPos, yPos, width, height, btnColor)
 
-	local texture = GetButtonTexture(binding)
+	local texture = DBD_GetButtonTexture(binding)
 	local x = xPos or 0
 	local y = yPos or 0
 	local w = width or 64
@@ -659,7 +659,7 @@ local function DrawButton(binding, xPos, yPos, width, height)
 
 	local btn = {
 		texture = surface.GetTextureID("hud/survivornbs/controls/"..texture),
-		color = color_white,
+		color = btnColor or color_white,
 		x = x,
 		y = y,
 		w = w,
@@ -688,16 +688,54 @@ local function DrawButton(binding, xPos, yPos, width, height)
 
 end
 
-local function DrawHealPrompt(yPosActionKey)
-	local actionText = language.GetPhrase("hud.prompt.action.heal")
-	surface.SetFont("TargetID")
-	local textW, textH = surface.GetTextSize(actionText)
+function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor)
+	textColor = textColor or color_white
+	font = font or "TargetID"
+	btnColor = btnColor or color_white
 	local btnSize = 64
 	local gap = 8
-	local groupW = btnSize + gap + textW
-	local groupX = ScrW() / 2 - groupW / 2
-	DrawButton("+attack", groupX, yPosActionKey)
-	draw.DrawText(actionText, "TargetID", groupX + btnSize + gap, yPosActionKey + btnSize / 2 - textH / 2, color_white, TEXT_ALIGN_LEFT)
+	surface.SetFont(font)
+	local textW, textH = surface.GetTextSize(text)
+	local totalW = btnSize + gap + textW
+	local groupX = x - totalW / 2
+	DBD_DrawButton(binding, groupX, y, btnSize, btnSize, btnColor)
+	draw.DrawText(text, font, groupX + btnSize + gap, y + btnSize / 2 - textH / 2, textColor, TEXT_ALIGN_LEFT)
+	return totalW
+end
+
+local function GetPromptText(key, fallback)
+	local text = language.GetPhrase(key)
+	if text == key then return fallback end
+	return text
+end
+
+local function DrawHealPrompt(yPosActionKey)
+	local actionText = GetPromptText("hud.prompt.action.heal", "HEAL")
+	DBD_DrawInputPrompt("+attack", actionText, ScrW() / 2, yPosActionKey)
+end
+
+local function DrawCancelPrompt(yPosActionKey)
+	local actionText = GetPromptText("hud.prompt.action.cancel", "CANCEL")
+	DBD_DrawInputPrompt("+attack", actionText, ScrW() / 2, yPosActionKey)
+end
+
+local function DrawGeneratorPrompt(survivor)
+	local nearest, ndist
+	for _, g in ipairs(ents.FindByClass("sent_dbd_generator")) do
+		local d = g:GetPos():DistToSqr(survivor:GetPos())
+		if not ndist or d < ndist then ndist = d nearest = g end
+	end
+	if not nearest or not ndist or ndist >= (110 * 110) then return end
+
+	local yPos = ScrH() / 1.25 + 30
+	if nearest.Completed then
+		draw.SimpleText("Generator complete", "DBD_HUDSmall", ScrW() / 2, ScrH() * 0.62,
+			Color(120, 230, 120), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
+		return
+	end
+
+	local actionText = GetPromptText("hud.prompt.action.repair", "REPAIR")
+	DBD_DrawInputPrompt("+attack", actionText, ScrW() / 2, yPos)
 end
 
 local function DrawActionPrompts(survivor)
@@ -715,8 +753,8 @@ local function DrawActionPrompts(survivor)
 	-- Texture Variables
 	local defaultColor = color_white
 	local semiTransparentColor = Color(255, 255, 255, 128)
-	local multiHealerColor = Color(37, 150, 190, 255)
-	local multiHealerColorSemi = Color(37, 150, 190, 128)
+	local multiHealerColor = Color(255, 220, 0, 255)
+	local multiHealerColorSemi = Color(255, 220, 0, 128)
 	local scale = 0.675
 	local width = 512 * scale
 	local height = 32 * scale
@@ -729,6 +767,30 @@ local function DrawActionPrompts(survivor)
 
 	local widthFill = width * 0.865
 	local fillXOffset = width * 0.012  -- nudge fill right so its left padding doesn't overlap the empty bar
+
+	local actionIconPaths = {
+		["healing"] = "dbd/overlay/Healing.png",
+		["beinghealed"] = "dbd/overlay/Healing.png",
+		["repairing"] = "dbd/overlay/Repairing.png",
+		["chest"] = "dbd/overlay/Skills.png",
+		["unhooking"] = "dbd/overlay/Skills.png",
+		["sabotaging"] = "dbd/overlay/Sabotaging.png",
+		["default"] = "dbd/overlay/Skills.png",
+	}
+	local cachedMaterials = {}
+	local function GetActionIconMaterial(action)
+		local path = actionIconPaths[action] or actionIconPaths["default"]
+		if not cachedMaterials[path] then
+			cachedMaterials[path] = Material(path, "smooth")
+		end
+		return cachedMaterials[path]
+	end
+	local function DrawActionIcon(action)
+		local iconSize = height * 2.4
+		surface.SetMaterial(GetActionIconMaterial(action))
+		surface.SetDrawColor(color_white)
+		surface.DrawTexturedRect(xPos - iconSize - 12, yPos + (height - iconSize) / 2, iconSize, iconSize)
+	end
 
 	local progBarTexture = {
 		texture = surface.GetTextureID("hud/survivornbs/MI_hud_promptProgressBar_empty"),
@@ -773,12 +835,12 @@ local function DrawActionPrompts(survivor)
 			progBarTexture.color = semiTransparentColor
 			progBarFillTexture.color = semiTransparentColor
 			progBarFillTexture.w = widthFill / 100 * SmoothedProgress("recover:"..survivor:EntIndex(), survivorHealprogress)
+			DrawActionIcon("default")
 			draw.TexturedQuad(progBarTexture)
 			draw.TexturedQuad(progBarFillTexture)
-			if survivorHealprogress < survivorRecoverCap then
-				draw.DrawText(language.GetPhrase("hud.prompt.action.recover"), "TargetIDSmall", xPos, yPosBarText)
-			else
-				draw.DrawText(language.GetPhrase("hud.prompt.action.survivor_help_required"), "TargetIDSmall", xPos, yPosBarText)
+			draw.DrawText(GetPromptText("hud.prompt.action.recover", "RECOVER"), "TargetIDSmall", xPos, yPosBarText)
+			if survivorHealprogress >= survivorRecoverCap then
+				draw.DrawText(GetPromptText("hud.prompt.action.survivor_help_required", "FIND HELP"), "TargetIDSmall", xPos + width - 24, yPos + height + 4, color_white, TEXT_ALIGN_RIGHT)
 			end
 			return
 		elseif survivorAction == "beinghealed" then
@@ -790,48 +852,66 @@ local function DrawActionPrompts(survivor)
 				progBarFillTexture.w = widthFill / 100 * SmoothedProgress("beinghealed:"..survivor:EntIndex(), survivorHealprogress)
 			local healerBaseName = DBD_SurvivorNames[survivorHealer:GetClass()] or survivorHealer:GetClass()
 			local healerName = string.upper(survivorHealer:IsPossessed() and survivorHealer:GetPossessor():Nick() or healerBaseName)
+				DrawActionIcon("beinghealed")
 				draw.TexturedQuad(progBarTexture)
 				draw.TexturedQuad(progBarFillTexture)
-				draw.DrawText(language.GetPhrase("hud.prompt.action.being_healed").." "..healerName, "TargetIDSmall", xPos, yPosBarText)
+				draw.DrawText(GetPromptText("hud.prompt.action.being_healed", "BEING HEALED BY").." "..healerName, "TargetIDSmall", xPos, yPosBarText)
 				return
 			end
 
 		end
 	end
 
-	-- Action is happening on our objective
-	if IsValid(survivorObjective) then
-		-- Our objective is survivor
-		if survivorObjective:GetNWBool("DBD_IsSurvivor") then
-			local teammate = survivorObjective
-			local teammateState = teammate:GetNWString("DBD_SurvivorState", "healthy")
-			local actions = {
-				["idle"] = true,
-				["healing"] = true,
-				["beinghealed"] = true,
-			}
-
-			-- If our teammate is injured
-			if actions[teammate:GetNWString("DBD_SurvivorAction", "idle")] and (teammateState == "injured" or teammateState == "dying") then
-			-- If we are healing our teammate
-			if survivorAction == "healing" then
-				-- Show the active heal progress of our teammate
-				progBarFillTexture.color = (teammate:GetNW2Int("DBD_SurvivorHealerCount", 0) > 1) and multiHealerColor or defaultColor
-				progBarFillTexture.w = widthFill / 100 * SmoothedProgress("healing:"..teammate:EntIndex(), teammate:GetNW2Int("DBD_SurvivorHealProgress", 0))
-				draw.TexturedQuad(progBarTexture)
-				draw.TexturedQuad(progBarFillTexture)
-				DrawHealPrompt(yPosActionKey)
-				return
-			elseif survivorAction == "idle" then
-				progBarTexture.color = semiTransparentColor
-				progBarFillTexture.color = (teammate:GetNW2Int("DBD_SurvivorHealerCount", 0) > 1) and multiHealerColorSemi or semiTransparentColor
-				progBarFillTexture.w = widthFill / 100 * SmoothedProgress("healing:"..teammate:EntIndex(), teammate:GetNW2Int("DBD_SurvivorHealProgress", 0))
-				draw.TexturedQuad(progBarTexture)
-				draw.TexturedQuad(progBarFillTexture)
-				DrawHealPrompt(yPosActionKey)
-			end
-			end
+	-- Healing teammate prompts
+	local healRange = DBD_RANGE_METER * 0.75
+	local healRangeSqr = healRange * healRange
+	local nearestTeammate = nil
+	local nearestDist = math.huge
+	for _, teammate in ipairs(ents.FindByClass("npc_drg_dbd_s*")) do
+		if teammate == survivor then continue end
+		if not teammate:GetNWBool("DBD_IsSurvivor", false) then continue end
+		local state = teammate:GetNWString("DBD_SurvivorState", "healthy")
+		if state ~= "injured" and state ~= "dying" then continue end
+		local d = survivor:GetPos():DistToSqr(teammate:GetPos())
+		if d < nearestDist and d <= healRangeSqr then
+			nearestDist = d
+			nearestTeammate = teammate
 		end
+	end
+
+	-- Active healing: show progress bar + cancel prompt
+	if survivorAction == "healing" and IsValid(survivorObjective) and survivorObjective:GetNWBool("DBD_IsSurvivor", false) then
+		local teammate = survivorObjective
+		progBarFillTexture.color = (teammate:GetNW2Int("DBD_SurvivorHealerCount", 0) > 1) and multiHealerColor or defaultColor
+		progBarFillTexture.w = widthFill / 100 * SmoothedProgress("healing:"..teammate:EntIndex(), teammate:GetNW2Int("DBD_SurvivorHealProgress", 0))
+		DrawActionIcon("healing")
+		draw.TexturedQuad(progBarTexture)
+		draw.TexturedQuad(progBarFillTexture)
+		DrawCancelPrompt(yPosActionKey)
+		return
+	end
+
+	-- Idle near injured teammate: show preview bar + heal prompt
+	if survivorAction == "idle" and IsValid(nearestTeammate) then
+		local teammate = nearestTeammate
+		progBarTexture.color = semiTransparentColor
+		progBarFillTexture.color = (teammate:GetNW2Int("DBD_SurvivorHealerCount", 0) > 1) and multiHealerColorSemi or semiTransparentColor
+		progBarFillTexture.w = widthFill / 100 * SmoothedProgress("healing:"..teammate:EntIndex(), teammate:GetNW2Int("DBD_SurvivorHealProgress", 0))
+		DrawActionIcon("healing")
+		draw.TexturedQuad(progBarTexture)
+		draw.TexturedQuad(progBarFillTexture)
+		DrawHealPrompt(yPosActionKey)
+	end
+
+	-- Cancellable survivor actions (healing returns early above)
+	local cancellableActions = {
+		["repairing"] = true,
+		["sabotaging"] = true,
+		["chest"] = true,
+		["unhooking"] = true,
+	}
+	if cancellableActions[survivorAction] then
+		DrawCancelPrompt(yPosActionKey)
 	end
 
 end
@@ -1013,10 +1093,11 @@ timer.Simple(0.25, function()
 		local ply = LocalPlayer()
 		if !DrGBase or not ply:DrG_IsPossessing() then return end
 	
-		local survivor = ply:DrG_Possessing()
-		if survivor:GetNWBool("DBD_IsNextbot", false) and survivor:GetNWBool("DBD_IsSurvivor", false) then
-			DrawActionPrompts(survivor)
-		end
+	local survivor = ply:DrG_Possessing()
+	if survivor:GetNWBool("DBD_IsNextbot", false) and survivor:GetNWBool("DBD_IsSurvivor", false) then
+		DrawActionPrompts(survivor)
+		DrawGeneratorPrompt(survivor)
+	end
 	end)
 
 end)

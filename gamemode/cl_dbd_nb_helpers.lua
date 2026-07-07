@@ -225,14 +225,11 @@ local tab = {
 	local pos = door:WorldSpaceCenter() + Vector(0,0,10)
 	pos = pos:ToScreen()
 
-		if input.LookupBinding( "+jump") == nil then
-		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/dbdshared_icon"))
+		if input.LookupBinding("+jump") == nil then
+			surface.SetTexture(surface.GetTextureID("overlays/dbdshared/dbdshared_icon"))
 		else 
-		surface.SetTexture(DBDIcon(pathkeys..BindD("+jump")))
+			DBD_DrawButton("+jump", pos.x - 75, pos.y - 4, 175, 75, Color(0, 0, 0, 200))
 		end
-	
-	surface.SetDrawColor(0,0,0,200)
-	surface.DrawTexturedRect(pos.x - 75,pos.y -4,175,75)
 	end
 	
 	end  
@@ -276,10 +273,7 @@ hook.Add( "HUDPaint", "DBDDrGKiller_MoriDisplay", function()
 	local pos = v:WorldSpaceCenter() + Vector(0,0,10)
 	pos = pos:ToScreen()
 
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack")))
-	
-	surface.SetDrawColor(0,0,0,200)
-	surface.DrawTexturedRect(pos.x - 4,pos.y -4,48,48)
+	DBD_DrawButton("+attack", pos.x - 4, pos.y - 4, 48, 48, Color(0, 0, 0, 200))
 	end
 	end
 

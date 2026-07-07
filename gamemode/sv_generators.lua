@@ -126,9 +126,6 @@ function DBD_SpawnGenerators()
         table.insert(DBD_GENERATORS, gen)
     end
 
-    local required = math.min(cvGenRequired:GetInt(), #DBD_GENERATORS)
-
-    DBD_BroadcastMsg(#DBD_GENERATORS .. " generators placed. " .. required .. " required to power the exit.")
 end
 
 local GEN_FOOTPRINT = 90

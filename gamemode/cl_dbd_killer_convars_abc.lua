@@ -426,25 +426,12 @@ hook.Add( "HUDPaint", "DBDClown_PossessorPowerStuff", function()
 	
 		if bot:GetNWBool('DBDClown_Aiming',false) == false then
 
-				surface.SetTexture(DBDIcon(pathkeys..BindD("+attack2"))) 
-	
-				surface.DrawTexturedRect( scrw / 2 + boxW *num2, scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )		
-		
-				surface.SetTextPos( scrw / 2 + boxW *num - 0.1, scrh / 1.11 - boxH / 0.9 ) 
-				surface.DrawText( "Throw",true)	
-			
-				surface.SetTextPos( scrw / 2 + boxW *num, scrh / 1.11 - boxH / 1.05 ) 
-				surface.DrawText( "Bottle",true)
+				DBD_DrawInputPrompt("+attack2", "Throw Bottle", scrw / 2, scrh / 1.2 - boxH / 2)
 		
 		else
 	
 
-				surface.SetTexture(DBDIcon(pathkeys..BindD("+attack"))) 
-	
-				surface.DrawTexturedRect( scrw / 2 + boxW *num2, scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )		
-		
-				surface.SetTextPos( scrw / 2 + boxW *num - 0.1, scrh / 1.1 - boxH / 0.9 ) 
-				surface.DrawText( "Cancel",true)	
+				DBD_DrawInputPrompt("+attack", "Cancel", scrw / 2, scrh / 1.2 - boxH / 2)	
 		
 	end
 	
@@ -466,14 +453,7 @@ hook.Add( "HUDPaint", "DBDClown_PossessorPowerStuff", function()
 	
 	
 		if bottles != maxbottles and CurTime() > powercd then
-		surface.SetTextColor( col.r, col.g, col.b )
-		surface.SetTextPos( scrw / 2 + boxW *r1, scrh / 1.17 - boxH / 2 ) 
-		surface.DrawText( "Reload",true)
-	
-		surface.SetTexture(DBDIcon(pathkeys..BindD("+reload"))) 
-	
-		surface.SetDrawColor( Color(255,0,0,128) ) 
-		surface.DrawTexturedRect( scrw / 2 + boxW *r2, scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )	
+		DBD_DrawInputPrompt("+reload", "Reload", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 		end
 
 	else
@@ -805,30 +785,13 @@ hook.Add( "HUDPaint", "DBDChucky_PossessorPowerStuff", function()
 
 
 
-		------ Button Prompts ---
+			------ Button Prompts ---
 
 		if  !dashing and !charging and CurTime() > cooldown and CurTime() > dispcd then
-	
-			surface.SetTexture(DBDIcon(pathkeys..BindD("+duck"))) 
-			
-
-			
 			if tiptoe then
-				surface.SetDrawColor( Color(255,0,0,128) ) 
-				surface.DrawTexturedRect( scrw / 2 + boxW *-0.4, scrh / 1.197 - boxH / 2, boxW*0.18, boxH*0.45 )
-				
-				surface.SetFont( "HudSelectionText" ) 
-				surface.SetTextColor( col.r, col.g, col.b )
-				surface.SetTextPos( scrw / 2 + boxW *-0.2, scrh / 1.175 - boxH / 2 ) 				
-				surface.DrawText( "Exit Hidey-Ho Mode") 
+DBD_DrawInputPrompt("+duck", "Exit Hidey-Ho Mode", scrw / 2, scrh / 1.197 - boxH / 2, color_white, "TargetID", color_white)
 			else
-				surface.SetDrawColor( Color(255,0,0,128) ) 
-				surface.DrawTexturedRect( scrw / 2 + boxW *-0.15, scrh / 1.197 - boxH / 2, boxW*0.18, boxH*0.45 )
-				
-				surface.SetFont( "HudSelectionText" ) 
-				surface.SetTextColor( col.r, col.g, col.b )
-				surface.SetTextPos( scrw / 2 + boxW *0.08, scrh / 1.175 - boxH / 2 ) 
-				surface.DrawText( "Enter Hidey-Ho Mode") 
+DBD_DrawInputPrompt("+duck", "Enter Hidey-Ho Mode", scrw / 2, scrh / 1.197 - boxH / 2, color_white, "TargetID", color_white)
 			end
 			
 			end
@@ -836,15 +799,7 @@ hook.Add( "HUDPaint", "DBDChucky_PossessorPowerStuff", function()
 
 			if tiptoe and !dashing and !charging and CurTime() > dispcd then
 	
-				surface.SetTexture(DBDIcon(pathkeys..BindD("+attack2"))) 
-				
-				surface.SetDrawColor( Color(255,0,0,128) ) 
-				surface.DrawTexturedRect( scrw / 2 + boxW *0.12, scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-				
-				surface.SetFont( "HudSelectionText" ) 
-				surface.SetTextColor( col.r, col.g, col.b )
-				surface.SetTextPos( scrw / 2 + boxW *0.28, scrh / 1.175 - boxH / 2 ) 
-				surface.DrawText( "Slice & Dice") 
+DBD_DrawInputPrompt("+attack2", "Slice & Dice", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 		end			
 
 	end
@@ -1199,25 +1154,12 @@ if CurTime() > dispcd then
 	
 		if bot:GetNWBool('DBDCannibal_Revving',false) == false then 
 	
-		surface.SetTexture(DBDIcon(pathkeys..BindD("+attack2"))) 
-	
-		surface.SetDrawColor( Color(255,0,0,128) ) 
-		surface.DrawTexturedRect( scrw / 2 + boxW *-0.12, scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	
-		surface.SetTextPos( scrw / 2 + boxW *0.05, scrh / 1.18 - boxH / 2 ) 
-		surface.DrawText( "Use Chainsaw",true)
+DBD_DrawInputPrompt("+attack2", "Use Chainsaw", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 		end
 		
 		else
 
-		surface.SetTexture(DBDIcon(pathkeys..BindD("+attack"))) 
-	
-		surface.SetDrawColor( Color(255,0,0,128) ) 
-		surface.DrawTexturedRect( scrw / 2 + boxW *-0.12, scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	
-		surface.SetTextPos( scrw / 2 + boxW *0.05, scrh / 1.18 - boxH / 2 ) 
-		surface.DrawText( "Cancel Chainsaw",true)
-	
+DBD_DrawInputPrompt("+attack", "Cancel Chainsaw", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 		end
 	
 
@@ -1552,16 +1494,7 @@ hook.Add( "HUDPaint", "DBDBlight_PossessorPowerStuff", function()
 
 	----------------------- Button Bindings ---------------------------------------
 	if regencd <= 0 and CurTime() > dispcd then
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack2"))) 
-	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.1, scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	
-	surface.SetFont( "HudSelectionText" ) 
-	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw / 2 + boxW *0.08, scrh / 1.18 - boxH / 2 )
-	surface.DrawText( "Rush")
-
+DBD_DrawInputPrompt("+attack2", "Rush", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 	end
 	
 	----------------------- Cooldown Bar ---------------------------------------
@@ -1883,15 +1816,7 @@ hook.Add( "HUDPaint", "DBDArtist_PossessorPowerStuff", function()
 		num2 = 0.1
 			
 	if aiming == false then		
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+reload"))) 
-	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *r2, scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	
-	surface.SetFont( "HudSelectionText" ) 
-	surface.SetTextColor( col.r, col.g, col.b )
-	surface.SetTextPos( scrw / 2 + boxW *r1, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Shoot Crows") 
+DBD_DrawInputPrompt("+reload", "Shoot Crows", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 	end
 	
 		end
@@ -1902,33 +1827,14 @@ hook.Add( "HUDPaint", "DBDArtist_PossessorPowerStuff", function()
 	
 	
 		if crows != 0 then
-		surface.SetTexture(DBDIcon(pathkeys..BindD("+attack2"))) 
-	
-		surface.SetDrawColor( Color(255,0,0,128) ) 
-		surface.DrawTexturedRect( scrw / 2 + boxW *num2, scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	
-	
-		surface.SetFont( "HudSelectionText" ) 
-		surface.SetTextColor( col.r, col.g, col.b )
-		surface.SetTextPos( scrw / 2 + boxW *num, scrh / 1.18 - boxH / 2 ) 
-		surface.DrawText( "Aim Crows") 
+DBD_DrawInputPrompt("+attack2", "Aim Crows", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 		end
 	
 	else
 
 		num = 0.08
 		num2 = -0.1
-		surface.SetTexture(DBDIcon(pathkeys..BindD("+attack"))) 
-	
-		surface.SetDrawColor( Color(255,0,0,128) ) 
-		surface.DrawTexturedRect( scrw / 2 + boxW *num2, scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	
-	
-		surface.SetFont( "HudSelectionText" ) 
-		surface.SetTextColor( col.r, col.g, col.b )
-		surface.SetTextPos( scrw / 2 + boxW *num, scrh / 1.18 - boxH / 2 ) 
-		surface.DrawText( "Summon Crow") 
-	
+DBD_DrawInputPrompt("+attack", "Summon Crow", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 	end
 	
 	
@@ -1963,17 +1869,7 @@ hook.Add( "HUDPaint", "DBDArtist_PossessorPowerStuff", function()
 	
 	----------- Aim Type ---------------
 	if aiming == true then
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+duck"))) 
-	
-	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.55, scrh / 1.11 + scrh * 0.04 - boxH / 2, boxW*0.15, boxH*0.6 )
-	
-	surface.SetFont( "HudSelectionText" ) 
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.55, scrh / 1.14 + scrh * 0.04 - boxH / 2 ) 
-	surface.DrawText( "Aim Type : "..aimtype) 
-	
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.39, scrh / 1.08 + scrh * 0.04 - boxH / 2 ) 
-	surface.DrawText( "Change ") 
+DBD_DrawInputPrompt("+duck", "Aim Type :  Change ", scrw * 0.475 + boxW *-1.55, scrh / 1.11 + scrh * 0.04 - boxH / 2, color_white, "TargetID", color_white)
 	end
 	
 	
@@ -2561,42 +2457,27 @@ hook.Add( "HUDPaint", "DBDAnimatronic_PossessorPowerStuff", function()
 	local offset = 0.1
 	if IsValid(door) and !usingcam then
 	offset = 0.2
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+jump"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.32) , scrh / 1.22 - boxH / 2, boxW*0.2, boxH*0.75 )
-	surface.SetTextPos( scrw / 2 + boxW *-0.1, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Enter")
+DBD_DrawInputPrompt("+jump", "Enter", scrw / 2, scrh / 1.22 - boxH / 2)
 	end
 
 
 
 	if IsValid(axetarget) then
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.16 + offset) , scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	surface.SetTextPos( scrw / 2 + boxW *offset, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Grab Axe")
+DBD_DrawInputPrompt("+attack", "Grab Axe", scrw / 2, scrh / 1.2 - boxH / 2)
 	else
 
 	if hasaxe and !usingcam then
 	---------- Aim/cancel Axe -------------
 	if aiming == false then
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack2"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.16 + offset) , scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	surface.SetTextPos( scrw / 2 + boxW *offset, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Aim Axe")
+DBD_DrawInputPrompt("+attack2", "Aim Axe", scrw / 2, scrh / 1.2 - boxH / 2)
 	else
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.16 + offset) , scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	surface.SetTextPos( scrw / 2 + boxW *offset, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Cancel Aim")		
+DBD_DrawInputPrompt("+attack", "Cancel Aim", scrw / 2, scrh / 1.2 - boxH / 2)
 	end
 
 	else
 	---------- Retreive Axe -------------
 	if CurTime() > axerespawncd then
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack2"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.16 + offset) , scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	surface.SetTextPos( scrw / 2 + boxW *offset, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Retreive axe")
+DBD_DrawInputPrompt("+attack2", "Retreive axe", scrw / 2, scrh / 1.2 - boxH / 2)
 	else
 	------- Axe Regain Count -------
 	surface.SetFont( "HudNumbers" ) 
@@ -2857,11 +2738,7 @@ hook.Add("HUDPaint", "DBDPly_AxeRemoveHud", function()
 
 	local exitoffset = 0
 	if !removing then
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.16 + exitoffset) , scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	surface.SetTextPos( scrw / 2 + boxW *exitoffset, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Remove Axe (Hold)")
-
+DBD_DrawInputPrompt("+attack", "Remove Axe (Hold)", scrw / 2, scrh / 1.2 - boxH / 2)
 	else
 
 	-------------------- Cloak Bar ---------------------------------------------
@@ -2915,11 +2792,7 @@ hook.Add( "RenderScene", "DBDAnimatronic_HideWorldAnimatronicDoor", function(  )
 	surface.SetDrawColor( Color(255,0,0,128) )
 	surface.SetTextColor( col.r, col.g, col.b )
 	surface.SetFont( "HudSelectionText" )
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.16 + switchoffset) , scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	surface.SetTextPos( scrw / 2 + boxW *switchoffset, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Switch Camera")	
-
+DBD_DrawInputPrompt("+attack", "Switch Camera", scrw / 2, scrh / 1.2 - boxH / 2)
 		for k,v in pairs(ents.FindByClass("dbd_securitydoor")) do
 			if v != initdoor then
 			local tptarget = v:GetNW2Entity('DBDDoor_TPTarget',nil)
@@ -2954,18 +2827,9 @@ hook.Add( "RenderScene", "DBDAnimatronic_HideWorldAnimatronicDoor", function(  )
 	if IsValid(seldoor) then 
 	exitoffset = 0.25
 
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.36) , scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	surface.SetTextPos( scrw / 2 + boxW *-0.2, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Access Door")	
-	
-	
+DBD_DrawInputPrompt("+attack", "Access Door", scrw / 2, scrh / 1.2 - boxH / 2)
 	end
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+jump"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.22 + exitoffset) , scrh / 1.22 - boxH / 2, boxW*0.2, boxH*0.75 )
-	surface.SetTextPos( scrw / 2 + boxW *exitoffset, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Exit Security Door")
-	
+DBD_DrawInputPrompt("+jump", "Exit Security Door", scrw / 2, scrh / 1.22 - boxH / 2)
 	end
 
 	cam.End2D()
@@ -3004,29 +2868,19 @@ hook.Add("HUDPaint", "DBDAuras_DBDAnimatronicPlayer_Doors", function()
 	-------- Exit Camera --------
 	local exitoffset = 0
 	if IsValid(selent) then exitoffset = 0.15 end
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+duck"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.16 + exitoffset) , scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	surface.SetTextPos( scrw / 2 + boxW *exitoffset, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Exit Camera")
-
+DBD_DrawInputPrompt("+duck", "Exit Camera", scrw / 2, scrh / 1.2 - boxH / 2)
 	-------- Access Door --------
 		local curcam = ply:GetNW2Entity('DBDPlayer_CurCamTP')
 		local ogcam = ply:GetNW2Entity('DBDPlayer_OGCam',nil)
 	if IsValid(curcam) and curcam != ogcam then
 	local useoffset = 0.36
 	if IsValid(selent) then useoffset = 0.5 end
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+reload"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.16 + useoffset) , scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	surface.SetTextPos( scrw / 2 + boxW *useoffset, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Access Door")
+DBD_DrawInputPrompt("+reload", "Access Door", scrw / 2, scrh / 1.2 - boxH / 2)
 	end
 	-------- Switch Camera --------
 	local switchoffset = -0.255
 	if IsValid(selent) then
-	surface.SetTexture(DBDIcon(pathkeys..BindD("+attack"))) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *(-0.16 + switchoffset) , scrh / 1.2 - boxH / 2, boxW*0.15, boxH*0.5 )
-	surface.SetTextPos( scrw / 2 + boxW *switchoffset, scrh / 1.18 - boxH / 2 ) 
-	surface.DrawText( "Switch Camera")
+DBD_DrawInputPrompt("+attack", "Switch Camera", scrw / 2, scrh / 1.2 - boxH / 2)
 	end
 		end	
 

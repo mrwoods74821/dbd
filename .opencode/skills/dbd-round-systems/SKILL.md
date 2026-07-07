@@ -27,9 +27,8 @@ through `DBD_SetState(s, winner)` which broadcasts `DBD_RoundState` net msg.
 ## Round start flow (`DBD_StartRound`)
 
 1. Gather active players. The **volunteer** (`dbd_volunteer_killer` concommand,
-   stored in `DBD_VOLUNTEER_KILLER`) — or `players[1]` if none — is inserted at
-   the **front of the survivor player list** (recent change; was previously the
-   killer). The killer is now AI-only by default.
+   stored in `DBD_VOLUNTEER_KILLER`) is assigned to the **killer NPC**. If no
+   volunteer is valid, `players[1]` is assigned to the killer instead.
 2. Reset all `DBD_NPCS`/`DBD_PLAYER_NPCS`/etc. tables.
 3. Pick killer spawn: `DBD_PickSpawn(spawns)` from all spawn points.
 4. Spawn killer NPC (`table.Random(GM.DBD_Killers)`), `DBD_LockPossession`,

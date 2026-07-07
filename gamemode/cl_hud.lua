@@ -43,17 +43,4 @@ function GM:HUDPaint()
         end
     end
 
-    if DBD_CL_ROLE == 1 and DBD_CL_STATE == ROUND_ACTIVE and IsValid(possessing) then
-        local nearest, ndist
-        for _, g in ipairs(ents.FindByClass("sent_dbd_generator")) do
-            local d = g:GetPos():DistToSqr(possessing:GetPos())
-            if not ndist or d < ndist then ndist = d nearest = g end
-        end
-        if nearest and ndist and ndist < (110 * 110) then
-            local prompt = nearest.Completed and "Generator complete" or "Hold RELOAD (R) to repair"
-            draw.SimpleText(prompt, "DBD_HUDSmall", ScrW() / 2, ScrH() * 0.62,
-                nearest.Completed and Color(120, 230, 120) or Color(255, 230, 150),
-                TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER)
-        end
-    end
 end

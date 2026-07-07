@@ -127,10 +127,8 @@ Tiers 1+2 alone would make the basic DBD loop functional for both solo and multi
 
 ## Known bugs / gotchas (not in TODO.md)
 
-- **`dbd_volunteer_killer` is misnamed**: after the recent role flip, the
-  volunteer now plays a *survivor* (killer is AI). The concommand name and its
-  broadcast message ("volunteered as killer next round") are stale. If asked to
-  "fix the volunteer command", this is the context.
+- `dbd_volunteer_killer` assigns the volunteer to the killer NPC. The killer
+  is player-controlled (volunteer, or `players[1]` as fallback), otherwise AI-only.
 - **`dbd.txt` says `"base" "base"`** but `shared.lua` calls `DeriveGamemode("sandbox")`
   — the manifest is stale; effective base is sandbox.
 - **Two different authors**: `dbd.txt` → elijah, `shared.lua` → dayflare.

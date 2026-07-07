@@ -79,7 +79,7 @@ DBD_CONVARS     = { round_time, prep_time, end_time, generators_required, genera
 DBD_GENERATORS  = { ENT,... }       DBD_ESCAPE_ZONES = { Vector,... }
 DBD_EDITOR_POINTS / DBD_EDITOR_OPEN  -- gen spawn editor state
 DBD_GEN_POSITIONS / DBD_MAP_GEN_POSITIONS  -- per-map gen spawn cache
-DBD_VOLUNTEER_KILLER  -- ply who ran dbd_volunteer_killer (now plays survivor)
+DBD_VOLUNTEER_KILLER  -- ply who ran dbd_volunteer_killer (plays killer)
 ```
 
 ## Critical constants
