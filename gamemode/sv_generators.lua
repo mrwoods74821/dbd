@@ -450,6 +450,44 @@ function DBD_RemoveEscapeZones()
     net.Broadcast()
 end
 
+function DBD_EscapeSurvivor(surv, msg)
+    if not IsValid(surv) or surv.DBD_Escaped then return end
+    surv.DBD_Escaped = true
+    surv:SetNWBool("DBD_Escaped", true)
+    DBD_ESCAPED_COUNT = (DBD_ESCAPED_COUNT or 0) + 1
+    if msg then
+        DBD_BroadcastMsg(msg)
+    end
+
+    -- Capture the player before dispossession clears any mapping.
+    local ply = DBD_NPC_PLAYER[surv]
+    if not IsValid(ply) and surv.IsDrGNextbot then
+        ply = surv:GetPossessor()
+    end
+
+    if surv.IsDrGNextbot and surv:IsPossessed() then
+        surv.DBD_ForceDispossess = true
+        surv:Dispossess()
+        surv.DBD_ForceDispossess = nil
+    end
+    surv:SetNoDraw(true)
+    surv:SetNotSolid(true)
+    surv:SetCollisionGroup(COLLISION_GROUP_DEBRIS)
+    surv:SetMoveType(MOVETYPE_NONE)
+    if surv.SetAIDisabled then surv:SetAIDisabled(true) end
+
+    -- Clear possession mapping so input filters stop running for this player.
+    if IsValid(ply) then
+        DBD_PLAYER_NPCS[ply] = nil
+    end
+    DBD_NPC_PLAYER[surv] = nil
+
+    if IsValid(ply) then
+        -- Spectate from the escape location instead of the round-start stash point.
+        DBD_Spectate(ply, surv:GetPos() + Vector(0, 0, 64))
+    end
+end
+
 function DBD_MonitorEscape()
     if DBD_STATE ~= ROUND_ACTIVE then return end
     if not DBD_AllGensComplete() then return end
@@ -459,24 +497,9 @@ function DBD_MonitorEscape()
         if IsValid(surv) and surv:Health() > 0 and not surv.DBD_Escaped then
             for _, zone in ipairs(DBD_ESCAPE_ZONES) do
                 if surv:GetPos():DistToSqr(zone) <= rangeSqr then
-                    surv.DBD_Escaped = true
-                    surv:SetNWBool("DBD_Escaped", true)
-                    DBD_ESCAPED_COUNT = (DBD_ESCAPED_COUNT or 0) + 1
                     local ply = DBD_NPC_PLAYER[surv]
-                    if IsValid(ply) then
-                        DBD_BroadcastMsg(ply:Nick() .. " escaped!")
-                    else
-                        DBD_BroadcastMsg("A survivor escaped.")
-                    end
-                    if IsValid(surv) then
-                        if surv.IsDrGNextbot and surv:IsPossessed() then surv:Dispossess() end
-                        surv:SetNoDraw(true)
-                        surv:SetNotSolid(true)
-                        surv:SetCollisionGroup(COLLISION_GROUP_DEBRIS)
-                        surv:SetMoveType(MOVETYPE_NONE)
-                        surv:SetAIDisabled(true)
-                    end
-                    if IsValid(ply) then DBD_Spectate(ply) end
+                    local msg = IsValid(ply) and (ply:Nick() .. " escaped!") or "A survivor escaped."
+                    DBD_EscapeSurvivor(surv, msg)
                     break
                 end
             end

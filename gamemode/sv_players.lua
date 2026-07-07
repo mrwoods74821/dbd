@@ -109,13 +109,15 @@ function DBD_GetOppositeSpawns(spawns, killerPos, centroid)
     return opp
 end
 
-function DBD_Spectate(ply)
+function DBD_Spectate(ply, pos)
     if not IsValid(ply) then return end
     if not ply:Alive() then ply:Spawn() end
     ply:SetTeam(TEAM_SPECTATOR)
     ply:StripWeapons()
     ply:UnSpectate()
-    ply:SetMoveType(MOVETYPE_NOCLIP)
+    if pos then ply:SetPos(pos) end
+    ply:Spectate(OBS_MODE_ROAMING)
+    ply:SetMoveType(MOVETYPE_OBSERVER)
     ply:GodEnable()
     ply:SetNoDraw(true)
     net.Start("DBD_Role")
@@ -130,7 +132,8 @@ end
 function DBD_LockPossession(npc)
     if not IsValid(npc) then return end
     npc.CanDispossess = function(self, ply)
-        return DBD_STATE ~= ROUND_ACTIVE
+        -- Allow game-managed exits (escape, death cleanup) to force dispossess.
+        return DBD_STATE ~= ROUND_ACTIVE or self.DBD_ForceDispossess
     end
 
     npc.PossessionControls = function(self, forward, backward, right, left, moveDir)
@@ -195,13 +198,18 @@ function DBD_MonitorPlayers()
         if lost then
             dead[ply] = true
             local wasSurvivor = (DBD_NPC_ROLE[npc] == "survivor")
-            if npcGone and IsValid(npc) and wasSurvivor then
+            if npcGone and IsValid(npc) and wasSurvivor and not npc.DBD_Escaped then
                 DBD_BroadcastMsg("A survivor was eliminated.")
             end
         end
     end
     for ply in pairs(dead) do
         local npc = DBD_PLAYER_NPCS[ply]
+        if IsValid(npc) and npc.IsDrGNextbot and npc:IsPossessed() then
+            npc.DBD_ForceDispossess = true
+            npc:Dispossess()
+            npc.DBD_ForceDispossess = nil
+        end
         DBD_PLAYER_NPCS[ply] = nil
         if npc then DBD_NPC_PLAYER[npc] = nil end
         DBD_Spectate(ply)
@@ -325,7 +333,9 @@ end
 function GM:PlayerDisconnected(ply)
     local npc = DBD_PLAYER_NPCS[ply]
     if IsValid(npc) and npc.IsDrGNextbot and npc:IsPossessed() then
+        npc.DBD_ForceDispossess = true
         npc:Dispossess()
+        npc.DBD_ForceDispossess = nil
     end
     DBD_PLAYER_NPCS[ply] = nil
     if npc then DBD_NPC_PLAYER[npc] = nil end

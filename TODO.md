@@ -53,13 +53,12 @@ Two problems in `dbd_pallet/init.lua`:
 - [ ] Pallet spawn logic (per-map hardcoded positions + editor)
 - [ ] AI pallet-drop decision (drop when killer close behind)
 
-### 5. Hatch (referenced but not implemented)
-Model exists: `content/models/dbd/interactable_objects/hatch/hatch_ref.mdl`.
-Referenced in survivor's `DBDObjects` table (`shared.lua:55`) and music system.
-No `dbd_hatch` entity, no spawn logic, no escape code.
-- [ ] `dbd_hatch` entity
-- [ ] Spawn when only 1 survivor remains
-- [ ] Open with key OR stands open; allow instant escape
+### 5. Hatch (implemented)
+- [x] `dbd_hatch` entity (`entities/entities/dbd_hatch/`)
+- [x] Spawn when only 1 survivor remains, with flat-ground / clearance validation
+- [x] Opens automatically, emits ambience/tinker sounds, and allows instant escape
+- [x] Possessed killer can close the hatch (`killerclose` animation + shut sounds)
+- [x] Last AI survivor paths to the hatch as an objective
 
 ---
 

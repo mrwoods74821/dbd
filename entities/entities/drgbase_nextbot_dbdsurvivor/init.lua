@@ -950,6 +950,17 @@ if SERVER then -- [[ SERVER SECTION ]] --
 
     function ENT:UpdateMovementAnimations()
 
+        -- Hatch escape: force the fall animation so DrGBase doesn't override it.
+        if self.DBD_EscapingHatch then
+            local fallSeq = self.DBD_HatchFallSequence or "Fall"
+            self.GesturePrefix = nil
+            self.IdleAnimation = fallSeq
+            self.WalkAnimation = fallSeq
+            self.RunAnimation = fallSeq
+            self.JumpAnimation = fallSeq
+            return
+        end
+
         -- Gestures
         if self:IsOnGround() and not self:IsInAction() and self.HealthState ~= "dying" and (self:GetNWBool("DBDArtist_Swarmed", false) or self:IsOnFire()) then
             if not self:IsPlayingGestureSequence(self:LookupSequence("K26FightCrowLoopGesture")) then self:PlayGesture("K26FightCrowLoopGesture") end

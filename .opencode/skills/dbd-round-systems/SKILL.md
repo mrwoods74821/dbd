@@ -121,6 +121,17 @@ increments `DBD_ESCAPED_COUNT`, dispossesses, hides NPC, spectates player.
 
 Real DBD uses lever switches with a channel time — replacing this is a roadmap item.
 
+## Hatch (`sv_hatch.lua` + `entities/dbd_hatch/`)
+
+`DBD_SpawnHatch()` spawns the hatch entity. Spawn position priority:
+1. Hardcoded map positions (`DBD_MAP_HATCH_POSITIONS[map]` in `sv_hatch.lua`).
+2. Automatic outdoor finder (`DBD_FindHatchSpawn`) using navmesh / player spawns
+   and sky/flatness/clearance validation.
+
+`DBD_MonitorHatch()` opens the hatch when one survivor remains, watches for
+survivors entering the escape radius, and lets possessed killers close it.
+`DBD_HatchEscapeSequence()` animates the survivor dropping through the hatch.
+
 ## Input filter (`sv_players.lua` StartCommand hook)
 
 - Possessed killers can't jump (`IN_JUMP` removed) — keeps them grounded.
@@ -129,11 +140,11 @@ Real DBD uses lever switches with a channel time — replacing this is a roadmap
 
 ## Editor (`sv_editor.lua` + `cl_editor.lua`)
 
-Admin-only concommand `dbd_gen_editor` toggles an in-world spawn-point editor.
-Points persist per-map as JSON. While any editor is open, round start is paused
-(`DBD_IsEditorActive` check in `DBD_Think`). Editor points merge with hardcoded
-positions into the gen pool. Net strings: `DBD_EditorToggle/Points/Hardcoded/
-Add/Remove/Clear/SetAng`.
+Admin-only concommands `dbd_editor` / `dbd_gen_editor` toggle an in-world
+spawn-point editor. Points persist per-map as JSON (`data/dbd/<map>_editorpoints.json`).
+While any editor is open, round start is paused (`DBD_IsEditorActive` check in
+`DBD_Think`). Editor points merge with hardcoded positions into the gen pool.
+Net strings: `DBD_EditorToggle/Points/Hardcoded/Add/Remove/Clear/SetAng`.
 
 ## BSP static-prop system (`sv_bsp_static.lua`)
 

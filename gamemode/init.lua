@@ -29,6 +29,7 @@ include("sh_terror_radius.lua")
 include("sv_round.lua")
 include("sv_players.lua")
 include("sv_generators.lua")
+include("sv_hatch.lua")
 include("sv_bsp_static.lua")
 include("sv_editor.lua")
 
@@ -49,7 +50,7 @@ util.AddNetworkString("DBD_EditorClear")
 util.AddNetworkString("DBD_EditorSetAng")
 
 local cvRoundTime = CreateConVar("dbd_round_time", "1200", {FCVAR_ARCHIVE, FCVAR_NOTIFY}, "Round time limit in seconds")
-local cvPrepTime = CreateConVar("dbd_prep_time", "8", {FCVAR_ARCHIVE, FCVAR_NOTIFY}, "Pre-round prep time")
+local cvPrepTime = CreateConVar("dbd_prep_time", "60", {FCVAR_ARCHIVE, FCVAR_NOTIFY}, "Pre-round prep time")
 local cvEndTime = CreateConVar("dbd_end_time", "12", {FCVAR_ARCHIVE, FCVAR_NOTIFY}, "Post-round time before cleanup")
 
 DBD_CONVARS.round_time = cvRoundTime
@@ -66,10 +67,12 @@ DBD_NPC_PLAYER = {}
 DBD_NPC_ROLE = {}
 DBD_ESCAPED = {}
 
-concommand.Add("dbd_volunteer_killer", function(ply)
+DBD_VOLUNTEER_SURVIVOR = nil
+
+concommand.Add("dbd_volunteer_survivor", function(ply)
     if not IsValid(ply) then return end
-    DBD_VOLUNTEER_KILLER = ply
-    DBD_BroadcastMsg(ply:Nick() .. " volunteered as killer next round")
+    DBD_VOLUNTEER_SURVIVOR = ply
+    DBD_BroadcastMsg(ply:Nick() .. " volunteered as survivor next round")
 end)
 
 function GM:Initialize()

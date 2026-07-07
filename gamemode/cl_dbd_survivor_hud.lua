@@ -98,7 +98,9 @@ local cvarHUDHealthBar = DBD_SVR_CVAR_HUD_DISPLAYHEALTHBAR
 local survivorsHUDs = {}
 local nearestSurvivors = {}
 surface.CreateFont("DBD_HUDGenCounter", { font = "Roboto Condensed", size = 64, weight = 800, antialias = true })
+surface.CreateFont("DBD_HUDHatchOr", { font = "Roboto Condensed", size = 32, weight = 600, antialias = true })
 local generatorIconMat = Material("dbd/interactables/Generators.png")
+local hatchIconMat = Material("dbd/interactables/Hatches.png")
 
 -- Smoothly animated progress values per-bar. Each entry lerps its displayed
 -- value toward the latest target every frame, and resets to a session start
@@ -738,6 +740,20 @@ local function DrawGeneratorPrompt(survivor)
 	DBD_DrawInputPrompt("+attack", actionText, ScrW() / 2, yPos)
 end
 
+local function DrawHatchPrompt(survivor)
+	local state = survivor:GetNWString("DBD_SurvivorState", "healthy")
+	if state == "dead" or survivor:GetNWBool("DBD_Escaped", false) or survivor:GetNWBool("DBD_EscapingHatch", false) then
+		return false
+	end
+
+	if not survivor:GetNWBool("DBD_HatchInRange", false) then return false end
+
+	local actionText = GetPromptText("hud.prompt.action.escape_hatch", "ESCAPE THROUGH HATCH")
+	-- Draw below the recovery progress bar / help text.
+	DBD_DrawInputPrompt("+attack", actionText, ScrW() / 2, ScrH() / 1.25 + 55)
+	return true
+end
+
 local function DrawActionPrompts(survivor)
 
 	-- Network Variables
@@ -1084,6 +1100,29 @@ timer.Simple(0.25, function()
 			surface.SetMaterial(generatorIconMat)
 			surface.DrawTexturedRect(divX + genIconSize * 0.7, genIconY, genIconSize, genIconSize)
 
+			-- If the hatch is open, show "OR <hatch icon>" next to the generator counter.
+			local hatchAvailable = false
+			for _, h in ipairs(ents.FindByClass("dbd_hatch")) do
+				if IsValid(h) and h:GetOpen() and not h:GetClosed() then
+					hatchAvailable = true
+					break
+				end
+			end
+
+			if hatchAvailable then
+				local orFont = "DBD_HUDHatchOr"
+				local rightX = divX + genIconSize * 0.7 + genIconSize + genGap
+				draw.SimpleText("OR", orFont,
+					rightX, genIconY + genIconSize / 2,
+					Color(255, 255, 255, hudAlpha), TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
+
+				surface.SetFont(orFont)
+				local orW = surface.GetTextSize("OR")
+				surface.SetDrawColor(255, 255, 255, hudAlpha)
+				surface.SetMaterial(hatchIconMat)
+				surface.DrawTexturedRect(rightX + orW + genGap, genIconY, genIconSize, genIconSize)
+			end
+
 			surface.SetDrawColor(255, 255, 255, hudAlpha)
 			surface.DrawRect(divX, divY, divW, 1)
 		end
@@ -1093,11 +1132,13 @@ timer.Simple(0.25, function()
 		local ply = LocalPlayer()
 		if !DrGBase or not ply:DrG_IsPossessing() then return end
 	
-	local survivor = ply:DrG_Possessing()
-	if survivor:GetNWBool("DBD_IsNextbot", false) and survivor:GetNWBool("DBD_IsSurvivor", false) then
-		DrawActionPrompts(survivor)
-		DrawGeneratorPrompt(survivor)
-	end
+		local survivor = ply:DrG_Possessing()
+		if survivor:GetNWBool("DBD_IsNextbot", false) and survivor:GetNWBool("DBD_IsSurvivor", false) then
+			DrawActionPrompts(survivor)
+			if not DrawHatchPrompt(survivor) then
+				DrawGeneratorPrompt(survivor)
+			end
+		end
 	end)
 
 end)

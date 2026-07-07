@@ -108,7 +108,7 @@ net.Receive("DBD_EditorSetAng", function(len, ply)
     end
 end)
 
-concommand.Add("dbd_gen_editor", function(ply, cmd, args)
+local function toggleEditor(ply)
     if not IsValid(ply) or not ply:IsAdmin() then return end
     DBD_LoadEditorPoints()
     DBD_SendEditorPoints(ply)
@@ -125,7 +125,10 @@ concommand.Add("dbd_gen_editor", function(ply, cmd, args)
     DBD_EDITOR_OPEN[ply] = not DBD_EDITOR_OPEN[ply]
     net.Start("DBD_EditorToggle")
     net.Send(ply)
-end)
+end
+
+concommand.Add("dbd_gen_editor", toggleEditor)
+concommand.Add("dbd_editor", toggleEditor)
 
 function DBD_IsEditorActive()
     for _, ply in ipairs(player.GetAll()) do
