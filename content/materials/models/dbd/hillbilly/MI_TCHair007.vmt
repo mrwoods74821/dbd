@@ -1,6 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/hillbilly/mi_tchair007"
-	"$nocull" 1
-	"$alphatest" 1
-}

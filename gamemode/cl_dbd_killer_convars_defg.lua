@@ -425,7 +425,7 @@ hook.Add( "HUDPaint", "DBDKnight_PossessorPowerStuff", function()
 	
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2.6, boxW*charges, boxH*0.2 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.012, scrh / 1.25 - boxH / 2.6, boxW*charges, boxH*0.2 )
 	
 	surface.SetFont( "HudNumbers" ) 
 	surface.SetTextColor( col.r, col.g, col.b )
@@ -965,7 +965,7 @@ hook.Add( "HUDPaint", "DBDDeathslinger_PossessorPowerStuff", function()
 		local rvalue = rcharges/maxrcharges
 		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
 		surface.SetDrawColor( Color(255,0,0,128) ) 
-		surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2.6, boxW-rvalue, boxH*0.2 )
+		surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.012, scrh / 1.25 - boxH / 2.6, boxW-rvalue, boxH*0.2 )
 
 		end
 	end
@@ -990,7 +990,7 @@ hook.Add( "HUDPaint", "DBDDeathslinger_PossessorPowerStuff", function()
 		local cvalue = ccharges/maxccharges
 		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
 		surface.SetDrawColor( Color(255,0,0,128) ) 
-		surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2.6, boxW*cvalue, boxH*0.2 )	
+		surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.012, scrh / 1.25 - boxH / 2.6, boxW*cvalue, boxH*0.2 )	
 
 	end
 
@@ -1930,7 +1930,7 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 	thervalue = thervalue/maxvalue
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25  - boxH / 2.6, boxW-thervalue, boxH*0.2 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.012, scrh / 1.25  - boxH / 2.6, boxW-thervalue, boxH*0.2 )
 	end
 	--------------------------- Blast Bar ---------------------------
 	if bot:GetNWBool('DBDDoctor_ChargingBlast',false) == true then
@@ -1939,7 +1939,7 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 	blastvalue = blastvalue/maxbvalue
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_bar"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25  - boxH / 2.6, boxW-blastvalue, boxH*0.2 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.012, scrh / 1.25  - boxH / 2.6, boxW-blastvalue, boxH*0.2 )
 	end
 	---------------------------------------------------------------------------------
 
@@ -2392,7 +2392,7 @@ hook.Add( "HUDPaint", "DBDDredge_PossessorPowerStuff", function()
 	
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.58, scrh / 1.07 + scrh * 0.04 - boxH / 2.6, boxW*rvalue, boxH*0.15 )
+	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.58 + boxW * 0.012, scrh / 1.07 + scrh * 0.04 - boxH / 2.6, boxW*rvalue, boxH*0.15 )
 	
 	end
 	
@@ -2968,7 +2968,7 @@ hook.Add( "HUDPaint", "DBDExecutioner_PossessorPowerStuff", function()
 	end
 
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2.6, boxW*value, boxH*0.2 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.012, scrh / 1.25 - boxH / 2.6, boxW*value, boxH*0.2 )
 
 
 	-------------- Binds -------------------------------------------------------
@@ -3349,7 +3349,7 @@ hook.Add( "HUDPaint", "DBDGhostface_PossessorPowerStuff", function()
 	end
 	
 	surface.SetDrawColor( Color(255,0,0,128) ) 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2.6, boxW*chargevalue, boxH*0.2 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.012, scrh / 1.25 - boxH / 2.6, boxW*chargevalue, boxH*0.2 )
 
 	------------------- Shroud Cooldown/Button ----------------------------------------------
 	if CurTime() > dispcd and stalking == false then

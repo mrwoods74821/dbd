@@ -1,7 +1,0 @@
-"UnlitGeneric"
-{
-	"$basetexture" "hud/survivornbs/hud_promptProgressBar_fillDebuff"
-	"$translucent" "1"
-	"$vertexcolor" 1
-	"$vertexalpha" 1
-}

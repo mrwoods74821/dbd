@@ -1,6 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/huntress/weps/mi_bewfur009"
-	"$nocull" 1
-	"$translucent" 1
-}

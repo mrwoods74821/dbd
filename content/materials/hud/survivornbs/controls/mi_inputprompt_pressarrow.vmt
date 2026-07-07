@@ -1,7 +1,0 @@
-"UnlitGeneric"
-{
-	"$basetexture" "hud/survivornbs/controls/inputPrompt_pressArrow"
-	"$translucent" "1"
-	"$vertexcolor" 1
-	"$vertexalpha" 1
-}

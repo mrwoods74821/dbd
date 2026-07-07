@@ -1,8 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/wraith/wraith_eyes"
-	"$detail" "models/dbd/wraith/wraith_eyes"
-    	 $detailscale 1        //scales the detail texture to same size as diffuse.
-       	 $detailblendfactor 1  //lower values make the texture less visible. 0.0 - 1.0
-      	 $detailblendmode 6    //6 also works.
-}
