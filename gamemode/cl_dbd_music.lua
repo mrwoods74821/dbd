@@ -77,11 +77,9 @@ local function getKiller()
     return NULL
 end
 
--- Returns true when any killer's terror radius audio would be playing:
---   1. The dbd_terrorradius addon sets TR_InChase on the player
---   2. The dbd_terrorradius addon sets TR_Chasing on the killer
---   3. Distance fallback: survivor within the killer's terror radius
---      (respecting DBD_NoChase for stealthed killers)
+-- Returns true when this survivor's terror radius audio would be playing.
+-- Only the local player matters: TR_InChase is set on the player/possessor
+-- by the terror-radius addon, and we fall back to distance if that isn't set.
 local function isInTerrorRadius(surv)
     local ply = LocalPlayer()
     if ply:GetNWBool("TR_InChase", false) then return true end
@@ -89,7 +87,6 @@ local function isInTerrorRadius(surv)
     local killer = getKiller()
     if not IsValid(killer) then return false end
 
-    if killer:GetNWBool("TR_Chasing", false) then return true end
     if killer:GetNWBool("DBD_NoChase", false) then return false end
 
     local class = killer:GetClass()
