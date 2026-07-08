@@ -63,28 +63,186 @@ function ENT:PhysicsCollide(data)
 	self:Remove()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
--- Surface prop -> sound group
-local SurfaceImpactSounds = {
-    [30] = "projrock",
-    [47] = "projrock",
-    [35] = "projrock",
-    [28] = "projglass",
-    [12] = "projdirt",
-    [19] = "projwood",
-    [3]  = "projmetal"
+-- Surface prop -> material category.  Names are preferred because surface-prop
+-- indices can change between maps/addons.
+local SURFACE_MATERIALS = {
+    dirt = {"dirt", "grass", "sand", "mud", "snow", "foliage", "leaves",
+            "gravel", "pebbles"},
+    wood = {"wood", "tree", "plank", "board", "timber"},
+    metal = {"metal", "metalgrate", "metalbox", "chainlink", "barrel",
+             "solidmetal", "canister", "vent"},
+    rock = {"rock", "stone", "concrete", "boulder", "brick", "tile",
+            "ceramic", "cinderblock", "plaster", "drywall"},
+    glass = {"glass", "plastic", "rubber", "cardboard", "paper", "carpet",
+             "upholstery", "plexiglass"}
 }
 
-local DEFAULT_IMPACT_SOUND = "projrock"
+local IMPACT_SOUNDS = {
+    dirt = {
+        "dbd/impact/imp_sur_dirt_bounce_01.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_02.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_03.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_04.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_05.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_06.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_07.ogg",
+        "dbd/impact/imp_sur_mud_bounce_01.ogg",
+        "dbd/impact/imp_sur_mud_bounce_02.ogg",
+        "dbd/impact/imp_sur_mud_bounce_03.ogg",
+        "dbd/impact/imp_sur_mud_bounce_04.ogg",
+        "dbd/impact/imp_sur_mud_bounce_05.ogg",
+        "dbd/impact/imp_sur_mud_bounce_07.ogg",
+        "dbd/impact/imp_sur_sand_01.ogg",
+        "dbd/impact/imp_sur_sand_02.ogg",
+        "dbd/impact/imp_sur_sand_03.ogg",
+        "dbd/impact/imp_sur_sand_04.ogg",
+        "dbd/impact/imp_sur_sand_05.ogg",
+        "dbd/impact/imp_sur_sand_06.ogg",
+        "dbd/impact/imp_sur_sand_07.ogg",
+        "dbd/impact/sfx_weapon_impact_gravel_hit_01.ogg",
+        "dbd/impact/sfx_weapon_impact_gravel_hit_02.ogg",
+        "dbd/impact/sfx_weapon_impact_gravel_hit_03.ogg",
+        "dbd/impact/sfx_weapon_impact_snow_01.ogg",
+        "dbd/impact/sfx_weapon_impact_snow_02.ogg",
+        "dbd/impact/sfx_weapon_impact_snow_03.ogg"
+    },
+    rock = {
+        "dbd/impact/imp_sur_brick_bounce_01.ogg",
+        "dbd/impact/imp_sur_brick_bounce_02.ogg",
+        "dbd/impact/imp_sur_brick_bounce_03.ogg",
+        "dbd/impact/imp_sur_brick_bounce_04.ogg",
+        "dbd/impact/imp_sur_brick_bounce_05.ogg",
+        "dbd/impact/imp_sur_concrete_bounce_01.ogg",
+        "dbd/impact/imp_sur_concrete_bounce_02.ogg",
+        "dbd/impact/imp_sur_concrete_bounce_03.ogg",
+        "dbd/impact/imp_sur_concrete_bounce_04.ogg",
+        "dbd/impact/imp_sur_rock_bounce_01.ogg",
+        "dbd/impact/imp_sur_rock_bounce_02.ogg",
+        "dbd/impact/imp_sur_rock_bounce_03.ogg",
+        "dbd/impact/imp_sur_rock_bounce_04.ogg",
+        "dbd/impact/imp_sur_rock_bounce_05.ogg",
+        "dbd/impact/imp_sur_rock_bounce_08.ogg",
+        "dbd/impact/imp_sur_rock_bounce_09.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_rock_01.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_rock_02.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_rock_03.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_rock_04.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_rock_05.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_01.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_02.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_03.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_05.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_06.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_07.ogg"
+    },
+    metal = {
+        "dbd/impact/imp_sur_chainlinkfence_bounce_01.ogg",
+        "dbd/impact/imp_sur_chainlinkfence_bounce_02.ogg",
+        "dbd/impact/imp_sur_chainlinkfence_bounce_03.ogg",
+        "dbd/impact/imp_sur_chainlinkfence_bounce_04.ogg",
+        "dbd/impact/imp_sur_chainlinkfence_bounce_05.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_07.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_08.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_09.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_10.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_11.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_12.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_hard_hit_01.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_hard_hit_02.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_hard_hit_03.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_soft_hit_01.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_soft_hit_02.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_soft_hit_03.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_soft_hit_04.ogg"
+    },
+    wood = {
+        "dbd/impact/imp_sur_tree_bounce_01.ogg",
+        "dbd/impact/imp_sur_tree_bounce_02.ogg",
+        "dbd/impact/imp_sur_tree_bounce_03.ogg",
+        "dbd/impact/imp_sur_tree_bounce_04.ogg",
+        "dbd/impact/imp_sur_tree_bounce_05.ogg",
+        "dbd/impact/imp_sur_tree_bounce_06.ogg",
+        "dbd/impact/imp_sur_tree_bounce_07.ogg",
+        "dbd/impact/imp_sur_tree_bounce_09.ogg",
+        "dbd/impact/imp_sur_tree_bounce_10.ogg",
+        "dbd/impact/imp_sur_wood_bounce_01.ogg",
+        "dbd/impact/imp_sur_wood_bounce_02.ogg",
+        "dbd/impact/imp_sur_wood_bounce_03.ogg",
+        "dbd/impact/imp_sur_wood_bounce_04.ogg",
+        "dbd/impact/imp_sur_wood_bounce_05.ogg",
+        "dbd/impact/imp_sur_wood_bounce_06.ogg",
+        "dbd/impact/imp_sur_wood_bounce_07.ogg",
+        "dbd/impact/imp_sur_wood_bounce_09.ogg"
+    },
+    glass = {
+        "dbd/impact/imp_sur_glass_bounce_01.ogg",
+        "dbd/impact/imp_sur_glass_bounce_04.ogg",
+        "dbd/impact/imp_sur_glass_bounce_05.ogg",
+        "dbd/impact/imp_sur_glass_bounce_06.ogg",
+        "dbd/impact/sfx_impact_plexiglass_01.ogg",
+        "dbd/impact/sfx_impact_plexiglass_02.ogg",
+        "dbd/impact/sfx_impact_plexiglass_03.ogg",
+        "dbd/impact/sfx_impact_plexiglass_04.ogg",
+        "dbd/impact/sfx_impact_plexiglass_05.ogg",
+        "dbd/impact/sfx_impact_plexiglass_06.ogg",
+        "dbd/impact/sfx_impact_ceramic_01.ogg",
+        "dbd/impact/sfx_impact_ceramic_02.ogg",
+        "dbd/impact/sfx_impact_ceramic_03.ogg",
+        "dbd/impact/sfx_impact_ceramic_04.ogg",
+        "dbd/impact/sfx_impact_ceramic_05.ogg",
+        "dbd/impact/sfx_impact_ceramic_06.ogg",
+        "dbd/impact/sfx_impact_cardboard_07.ogg",
+        "dbd/impact/sfx_impact_cardboard_08.ogg",
+        "dbd/impact/sfx_impact_cardboard_09.ogg"
+    }
+}
+
+-- Hard-coded fallback for the original surface-prop indices used by the map
+-- pools that shipped with this gamemode.
+local SURFACE_ID_FALLBACK = {
+    [12] = "dirt",
+    [19] = "wood",
+    [3]  = "metal",
+    [28] = "glass",
+    [30] = "rock",
+    [35] = "rock",
+    [47] = "rock"
+}
+
+local function GetSurfaceMaterial(surfaceProp)
+    surfaceProp = surfaceProp or 0
+    if surfaceProp == 0 then return "rock" end
+
+    if util.GetSurfacePropName then
+        local name = util.GetSurfacePropName(surfaceProp)
+        if name then
+            name = string.lower(name)
+            for mat, patterns in pairs(SURFACE_MATERIALS) do
+                for _, pat in ipairs(patterns) do
+                    if string.find(name, pat, 1, true) then
+                        return mat
+                    end
+                end
+            end
+        end
+    end
+
+    return SURFACE_ID_FALLBACK[surfaceProp] or "rock"
+end
 
 function ENT:CollideSound(data)
-    local surfaceProp = data and data.TheirSurfaceProps
-    local soundGroup = SurfaceImpactSounds[surfaceProp] or DEFAULT_IMPACT_SOUND
+    local material = GetSurfaceMaterial(data and data.TheirSurfaceProps)
 
     self:EmitSound(
-        ("dbd/huntress/%s%d.mp3"):format(soundGroup, math.random(1, 3)),
+        ("dbd/huntress/proj%s%d.mp3"):format(material, math.random(1, 3)),
         80,
         100
     )
+
+    local extra = IMPACT_SOUNDS[material]
+    if extra and #extra > 0 and math.random() <= 0.6 then
+        self:EmitSound(extra[math.random(1, #extra)], 60, math.random(95, 105))
+    end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:DoDamageCode(ent)

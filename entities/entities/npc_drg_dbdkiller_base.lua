@@ -308,6 +308,7 @@ function ENT:CustomThink_AIEnabled()
 	self:PossessorMeleeCode()
 	self:PrepareMeleeAttack()
 	self:DoMeleeDamage()
+	self:DoMeleeEnvironmentHit()
 	self:CancelMeleePossessor()
 	self:OpenDoors()
 	self:SearchForLockedDoor()
@@ -715,15 +716,190 @@ function ENT:MeleeFaceEnemy()
 	end end
 	end)
 end
-------------------------------------------------   
+------------------------------------------------
+-- Surface material helpers for melee/hatchet impact sounds.
+local MELEE_SURFACE_MATERIALS = {
+    dirt = {"dirt", "grass", "sand", "mud", "snow", "foliage", "leaves",
+            "gravel", "pebbles"},
+    wood = {"wood", "tree", "plank", "board", "timber"},
+    metal = {"metal", "metalgrate", "metalbox", "chainlink", "barrel",
+             "solidmetal", "canister", "vent"},
+    rock = {"rock", "stone", "concrete", "boulder", "brick", "tile",
+            "ceramic", "cinderblock", "plaster", "drywall"},
+    glass = {"glass", "plastic", "rubber", "cardboard", "paper", "carpet",
+             "upholstery", "plexiglass"}
+}
+
+local MELEE_IMPACT_SOUNDS = {
+    dirt = {
+        "dbd/impact/imp_sur_dirt_bounce_01.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_02.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_03.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_04.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_05.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_06.ogg",
+        "dbd/impact/imp_sur_dirt_bounce_07.ogg",
+        "dbd/impact/imp_sur_mud_bounce_01.ogg",
+        "dbd/impact/imp_sur_mud_bounce_02.ogg",
+        "dbd/impact/imp_sur_mud_bounce_03.ogg",
+        "dbd/impact/imp_sur_mud_bounce_04.ogg",
+        "dbd/impact/imp_sur_mud_bounce_05.ogg",
+        "dbd/impact/imp_sur_mud_bounce_07.ogg",
+        "dbd/impact/imp_sur_sand_01.ogg",
+        "dbd/impact/imp_sur_sand_02.ogg",
+        "dbd/impact/imp_sur_sand_03.ogg",
+        "dbd/impact/imp_sur_sand_04.ogg",
+        "dbd/impact/imp_sur_sand_05.ogg",
+        "dbd/impact/imp_sur_sand_06.ogg",
+        "dbd/impact/imp_sur_sand_07.ogg",
+        "dbd/impact/sfx_weapon_impact_gravel_hit_01.ogg",
+        "dbd/impact/sfx_weapon_impact_gravel_hit_02.ogg",
+        "dbd/impact/sfx_weapon_impact_gravel_hit_03.ogg",
+        "dbd/impact/sfx_weapon_impact_snow_01.ogg",
+        "dbd/impact/sfx_weapon_impact_snow_02.ogg",
+        "dbd/impact/sfx_weapon_impact_snow_03.ogg"
+    },
+    rock = {
+        "dbd/impact/imp_sur_brick_bounce_01.ogg",
+        "dbd/impact/imp_sur_brick_bounce_02.ogg",
+        "dbd/impact/imp_sur_brick_bounce_03.ogg",
+        "dbd/impact/imp_sur_brick_bounce_04.ogg",
+        "dbd/impact/imp_sur_brick_bounce_05.ogg",
+        "dbd/impact/imp_sur_concrete_bounce_01.ogg",
+        "dbd/impact/imp_sur_concrete_bounce_02.ogg",
+        "dbd/impact/imp_sur_concrete_bounce_03.ogg",
+        "dbd/impact/imp_sur_concrete_bounce_04.ogg",
+        "dbd/impact/imp_sur_rock_bounce_01.ogg",
+        "dbd/impact/imp_sur_rock_bounce_02.ogg",
+        "dbd/impact/imp_sur_rock_bounce_03.ogg",
+        "dbd/impact/imp_sur_rock_bounce_04.ogg",
+        "dbd/impact/imp_sur_rock_bounce_05.ogg",
+        "dbd/impact/imp_sur_rock_bounce_08.ogg",
+        "dbd/impact/imp_sur_rock_bounce_09.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_rock_01.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_rock_02.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_rock_03.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_rock_04.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_rock_05.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_01.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_02.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_03.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_05.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_06.ogg",
+        "dbd/impact/sfx_weapon_impact_debris_drywall_07.ogg"
+    },
+    metal = {
+        "dbd/impact/imp_sur_chainlinkfence_bounce_01.ogg",
+        "dbd/impact/imp_sur_chainlinkfence_bounce_02.ogg",
+        "dbd/impact/imp_sur_chainlinkfence_bounce_03.ogg",
+        "dbd/impact/imp_sur_chainlinkfence_bounce_04.ogg",
+        "dbd/impact/imp_sur_chainlinkfence_bounce_05.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_07.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_08.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_09.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_10.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_11.ogg",
+        "dbd/impact/sfx_impact_barrel_metal_12.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_hard_hit_01.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_hard_hit_02.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_hard_hit_03.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_soft_hit_01.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_soft_hit_02.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_soft_hit_03.ogg",
+        "dbd/impact/sfx_weapon_impact_metal_soft_hit_04.ogg"
+    },
+    wood = {
+        "dbd/impact/imp_sur_tree_bounce_01.ogg",
+        "dbd/impact/imp_sur_tree_bounce_02.ogg",
+        "dbd/impact/imp_sur_tree_bounce_03.ogg",
+        "dbd/impact/imp_sur_tree_bounce_04.ogg",
+        "dbd/impact/imp_sur_tree_bounce_05.ogg",
+        "dbd/impact/imp_sur_tree_bounce_06.ogg",
+        "dbd/impact/imp_sur_tree_bounce_07.ogg",
+        "dbd/impact/imp_sur_tree_bounce_09.ogg",
+        "dbd/impact/imp_sur_tree_bounce_10.ogg",
+        "dbd/impact/imp_sur_wood_bounce_01.ogg",
+        "dbd/impact/imp_sur_wood_bounce_02.ogg",
+        "dbd/impact/imp_sur_wood_bounce_03.ogg",
+        "dbd/impact/imp_sur_wood_bounce_04.ogg",
+        "dbd/impact/imp_sur_wood_bounce_05.ogg",
+        "dbd/impact/imp_sur_wood_bounce_06.ogg",
+        "dbd/impact/imp_sur_wood_bounce_07.ogg",
+        "dbd/impact/imp_sur_wood_bounce_09.ogg"
+    },
+    glass = {
+        "dbd/impact/imp_sur_glass_bounce_01.ogg",
+        "dbd/impact/imp_sur_glass_bounce_04.ogg",
+        "dbd/impact/imp_sur_glass_bounce_05.ogg",
+        "dbd/impact/imp_sur_glass_bounce_06.ogg",
+        "dbd/impact/sfx_impact_plexiglass_01.ogg",
+        "dbd/impact/sfx_impact_plexiglass_02.ogg",
+        "dbd/impact/sfx_impact_plexiglass_03.ogg",
+        "dbd/impact/sfx_impact_plexiglass_04.ogg",
+        "dbd/impact/sfx_impact_plexiglass_05.ogg",
+        "dbd/impact/sfx_impact_plexiglass_06.ogg",
+        "dbd/impact/sfx_impact_ceramic_01.ogg",
+        "dbd/impact/sfx_impact_ceramic_02.ogg",
+        "dbd/impact/sfx_impact_ceramic_03.ogg",
+        "dbd/impact/sfx_impact_ceramic_04.ogg",
+        "dbd/impact/sfx_impact_ceramic_05.ogg",
+        "dbd/impact/sfx_impact_ceramic_06.ogg",
+        "dbd/impact/sfx_impact_cardboard_07.ogg",
+        "dbd/impact/sfx_impact_cardboard_08.ogg",
+        "dbd/impact/sfx_impact_cardboard_09.ogg"
+    }
+}
+
+local MELEE_SURFACE_ID_FALLBACK = {
+    [12] = "dirt",
+    [19] = "wood",
+    [3]  = "metal",
+    [28] = "glass",
+    [30] = "rock",
+    [35] = "rock",
+    [47] = "rock"
+}
+
+local function MeleeSurfacePropToMaterial(surfaceProp)
+    surfaceProp = surfaceProp or 0
+    if surfaceProp == 0 then return "rock" end
+
+    if util.GetSurfacePropName then
+        local name = util.GetSurfacePropName(surfaceProp)
+        if name then
+            name = string.lower(name)
+            for mat, patterns in pairs(MELEE_SURFACE_MATERIALS) do
+                for _, pat in ipairs(patterns) do
+                    if string.find(name, pat, 1, true) then
+                        return mat
+                    end
+                end
+            end
+        end
+    end
+
+    return MELEE_SURFACE_ID_FALLBACK[surfaceProp] or "rock"
+end
+
+function ENT:PlayMeleeMaterialSound(material)
+    material = material or "rock"
+    local snd = ("dbd/shared/proj%s%d.mp3"):format(material, math.random(1, 3))
+    self:EmitSound(snd, 80, math.random(95, 105))
+
+    local extra = MELEE_IMPACT_SOUNDS[material]
+    if extra and #extra > 0 and math.random() <= 0.6 then
+        self:EmitSound(extra[math.random(1, #extra)], 60, math.random(95, 105))
+    end
+end
+------------------------------------------------
 function ENT:DoPropDamage()
 	for k,v in pairs(ents.FindInSphere(self:GetPos() + self:GetAimVector()*20,self.MeleeAttackRange*1.5)) do
 	local proptbl = {
-	func_glass = true,
-	prop_physics = true,
-	prop_dynamic = true,
-	func_breakable = true,
-	func_breakable_surf = true
+		func_glass = true,
+		prop_physics = true,
+		prop_dynamic = true,
+		func_breakable = true,
+		func_breakable_surf = true
 	}
 	
 	if proptbl[v:GetClass()] and v:Health() > 0 then
@@ -739,7 +915,76 @@ function ENT:DoPropDamage()
 	end
 end
 ------------------------------------------------
-function ENT:NoWipeLimit(v) 
+function ENT:DoMeleeEnvironmentHit()
+    if not self.IsMeleeAttacking then return false end
+    if CurTime() <= self.MeleeDamageCD then return false end
+    if self.IsWiping then return false end
+
+    local startPos = self:GetPos() + self:GetUp() * 25
+    local endPos = startPos + self:GetAimVector() * (self.MeleeAttackRange * 1.5)
+
+    local trace = util.TraceHull({
+        start = startPos,
+        endpos = endPos,
+        filter = self,
+        mins = Vector(-8, -8, -8),
+        maxs = Vector(8, 8, 8),
+        mask = MASK_SOLID
+    })
+
+    if not trace.Hit then return false end
+
+    local ent = trace.Entity
+    local isWorld = not IsValid(ent)
+    local class = IsValid(ent) and ent:GetClass() or ""
+    local model = IsValid(ent) and ent:GetModel() or ""
+
+    local propClasses = {
+        prop_physics = true,
+        prop_physics_multiplayer = true,
+        prop_dynamic = true,
+        func_breakable = true,
+        func_breakable_surf = true,
+        func_glass = true
+    }
+
+    local isProp = propClasses[class] or false
+    local isLocker = class == "prop_vehicle_prisoner_pod"
+        and model == "models/dbd/dbdnb_entities/dbd_locker.mdl"
+
+    if not (isWorld or isProp or isLocker) then return false end
+
+    local material = "rock"
+    if isLocker then
+        material = "wood"
+    else
+        material = MeleeSurfacePropToMaterial(trace.SurfaceProps)
+    end
+
+    self:PlayMeleeMaterialSound(material)
+
+    if isProp and IsValid(ent) and ent:Health() > 0 then
+        local dmg = DamageInfo()
+        dmg:SetDamage(self.MeleeDamage)
+        dmg:SetAttacker(self)
+        dmg:SetDamageType(DMG_SLASH)
+        dmg:SetInflictor(self)
+        ent:TakeDamageInfo(dmg)
+    end
+
+    -- End the attack cleanly without playing the hit/miss wipe animation.
+    -- The existing swing gesture is left to finish.
+    self.IsMeleeAttacking = false
+    self.RunSpeed = self.CurrentRunSpeed or self.DefaultRunSpeed
+    self.WalkSpeed = self.CurrentWalkSpeed or self.DefaultWalkSpeed
+    self.MeleeCD = CurTime() + 1.0
+    self.MeleeDamageCD = CurTime() + 1.0
+    self.EndMeleeCD = CurTime()
+
+    return true
+end
+------------------------------------------------
+function ENT:NoWipeLimit(v)
 	if self.WipeLimit and  v:Health() > self.MeleeDamage then return true
 	else return false
 	end

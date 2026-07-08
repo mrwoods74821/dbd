@@ -283,6 +283,7 @@ function ENT:CustomThink_AIEnabled()
 
 	self:PrepareMeleeAttack()
 	self:DoMeleeDamage()
+	self:DoMeleeEnvironmentHit()
 	self:OpenDoors()
 	self:MissMeleeAttack()
 	self:FootstepSurfaceCode()
