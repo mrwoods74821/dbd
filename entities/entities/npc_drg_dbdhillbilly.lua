@@ -976,7 +976,7 @@ function ENT:CancelChainsawPossessor()
 	if self.Revving == true and !ply:KeyDown(IN_ATTACK2) then
 	
 	self:ChainsawEndCode()
-	self:PlayChainsawRevSound()
+	self:PlayChainsawRevSound(false)
 	self.ChainsawCD = CurTime() + 0.5
 	self.ChainsawSoundCD = CurTime() + 0.5
 	self.PowerCD = CurTime() + 0.5
@@ -1013,7 +1013,7 @@ function ENT:ChainsawIncreaseTemperature()
 	if self.Temperature == 100 and self.OverHeated == false then 
 	self.OverHeated = true 
 	self.TemperatureRevAdd = 0
-	self:ChainsawEndCode()
+	self:ChainsawEndCode(true)
 	self:EmitSound("dbd/hillbilly/overheat"..math.random(1,3)..".mp3",90,100)
 	end
 	
@@ -1174,6 +1174,10 @@ end
 
 function ENT:CollideCode()
 	self:DoPropDamage()
+	local wasSprinting = self.Sprinting
+	if wasSprinting then
+		self:ChainsawEndCode()
+	end
 	self.Sprinting = false
 	self:SetVelocity(Vector(0,0,0))
 	self.RunSpeed = 0
@@ -1182,7 +1186,6 @@ function ENT:CollideCode()
 	self.Acceleration = 0
 	self:HandleStuck()
 	self.MoveLimitCD = CurTime() + 1
-	self:ChainsawEndCode()
 	self:Custom_PlaySequence("ChainsawSwing",0.42)
 	self:DBDFPV_ForcePlayerLook(1.6,true,true)
 	self:EmitSound("dbd/hillbilly/collide"..math.random(1,5)..".mp3",90,100)
@@ -1231,9 +1234,9 @@ function ENT:PlayChainsawEndSound()
 	self:EmitSound("dbd/hillbilly/chainsawend"..math.random(1,4)..".mp3",90,100,1,CHAN_AUTO,0,0,filter)
 end
 ------------------------------------------------
-function ENT:ChainsawEndCode() 
+function ENT:ChainsawEndCode(suppressEndSound)
 	local wasSprinting = self.Sprinting
-	if wasSprinting then
+	if wasSprinting and not suppressEndSound then
 		self:PlayChainsawEndSound()
 	end
 
@@ -1298,13 +1301,20 @@ function ENT:IsInRangeBilly(Enemy)
 end
 
 ------------------------------------------------   
-function ENT:PlayChainsawRevSound()
+function ENT:PlayChainsawRevSound(trackSound)
+	local path = "dbd/hillbilly/rev"..math.random(1,4)..".mp3"
+	local filter = RecipientFilter()
+	filter:AddAllPlayers()
+
+	if trackSound == false then
+		self:EmitSound(path,80,math.random(95,105),1,CHAN_AUTO,0,0,filter)
+		return
+	end
+
 	if self.ChainsawRevSound and self.ChainsawRevSound:IsPlaying() then
 		self.ChainsawRevSound:Stop()
 	end
-	local filter = RecipientFilter()
-	filter:AddAllPlayers()
-	self.ChainsawRevSound = CreateSound(self,"dbd/hillbilly/rev"..math.random(1,4)..".mp3",filter)
+	self.ChainsawRevSound = CreateSound(self,path,filter)
 	if self.ChainsawRevSound then
 		self.ChainsawRevSound:SetSoundLevel(80)
 		self.ChainsawRevSound:PlayEx(1,math.random(95,105))
@@ -1337,10 +1347,22 @@ function ENT:RevChainsaw()
 	self.WalkSpeed = self.DefaultRunSpeed*self.RevSpeedMulti
 	self.ChainsawEnt:ResetSequence(2)
 	self.ChainsawEnt:SetSequence(2)
-	self:PlayChainsawRevSound()
+	self:PlayChainsawRevSound(true)
 	self.ChainsawSoundCD = CurTime() + 0.5
 end
-------------------------------------------------   
+------------------------------------------------
+function ENT:PlayChainsawScreamSound()
+	local filter = RecipientFilter()
+	filter:AddAllPlayers()
+	if self.ScreamSoundSet == 1 then
+		self.ScreamSoundSet = 2
+		self:EmitSound("dbd/hillbilly/scream"..math.random(1,2)..".mp3",100,100,0.8,CHAN_AUTO,0,0,filter)
+	else
+		self.ScreamSoundSet = 1
+		self:EmitSound("dbd/hillbilly/scream"..math.random(3,4)..".mp3",100,100,0.8,CHAN_AUTO,0,0,filter)
+	end
+end
+------------------------------------------------
 function ENT:DoChainsawSprint()
 	if self.Revving == true and CurTime() > self.RevTime then
 
@@ -1363,19 +1385,7 @@ function ENT:DoChainsawSprint()
 	self.RunAnimRate = self.SprintAnimRate
     self.WalkAnimRate = self.SprintAnimRate
 
-	if self.ScreamSoundSet == 1 then
-	self.ScreamSoundSet = 2
-	self.ScreamSound = CreateSound(self,"dbd/hillbilly/scream"..math.random(1,2)..".mp3")
-	self.ScreamSound:SetSoundLevel(100)
-	self.ScreamSound:PlayEx(0.8,100)	
-	end
-	
-	if self.ScreamSoundSet == 2 then
-	self.ScreamSoundSet = 1
-	self.ScreamSound = CreateSound(self,"dbd/hillbilly/scream"..math.random(3,4)..".mp3")
-	self.ScreamSound:SetSoundLevel(100)
-	self.ScreamSound:PlayEx(0.8,100)	
-	end
+	self:PlayChainsawScreamSound()
 
 	end
 	end
