@@ -43,6 +43,15 @@ function ENT:PlayHatchSound(path, level)
 	if patch then
 		patch:SetSoundLevel(level or 85)
 		patch:PlayEx(1, 100)
+		-- Keep the patch referenced so Lua GC doesn't kill the sound mid-play.
+		self.ActiveHatchSounds = self.ActiveHatchSounds or {}
+		local idx = #self.ActiveHatchSounds + 1
+		self.ActiveHatchSounds[idx] = patch
+		timer.Simple(5, function()
+			if IsValid(self) and self.ActiveHatchSounds then
+				self.ActiveHatchSounds[idx] = nil
+			end
+		end)
 	end
 	return patch
 end

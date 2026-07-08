@@ -36,12 +36,11 @@ ENT.SoundsTinker = {
 }
 
 ENT.SoundsShut = {
-	"dbd/sfx/hatch/0005.mp3",
-	"dbd/sfx/hatch/0007.mp3",
-	"dbd/sfx/hatch/0008.mp3",
-	"dbd/sfx/hatch/0011.mp3",
-	"dbd/sfx/hatch/0012.mp3",
-	"dbd/sfx/hatch/0015.mp3",
+	"dbd/interactable_objects/hatch/sfx_hatch_close_impact_01.ogg",
+	"dbd/interactable_objects/hatch/sfx_hatch_close_impact_02.ogg",
+	"dbd/interactable_objects/hatch/sfx_hatch_close_impact_03.ogg",
+	"dbd/interactable_objects/hatch/sfx_hatch_close_impact_04.ogg",
+	"dbd/interactable_objects/hatch/sfx_hatch_close_impact_05.ogg",
 }
 
 function ENT:SetupDataTables()

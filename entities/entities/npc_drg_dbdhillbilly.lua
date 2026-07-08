@@ -86,6 +86,9 @@ ENT.TemperatureResetCD = 0
 
 ENT.ChainsawSoundSet = 1
 ENT.ChainsawSound = nil
+ENT.ChainsawLayerSound = nil
+ENT.ChainsawLayerSounds = nil
+ENT.ChainsawLayerIndex = 0
 
 ENT.CSCooldownAmount = 5
 
@@ -351,6 +354,8 @@ function ENT:CustomInitialize_Personal()
 	end end)
 	self.ChainsawEnt:ResetSequence(1)
 	self.ChainsawEnt:SetSequence(1)
+
+	self.ChainsawSound = nil
 
 
 end
@@ -947,7 +952,6 @@ function ENT:CancelChainsawOnMiss(enemy)
                     self:Custom_PlayForcedSequence("ChainsawSwing",0.37)
 					self:DBDFPV_ForcePlayerLook(1.6,true,true)
                     self:DoPropDamage()
-                    self:EmitSound("dbd/hillbilly/chainsawend"..math.random(1,4)..".mp3",90,100)
                 end
                 if IsValid(self) then
                     self.CancelChainsawMissActive = false
@@ -984,7 +988,6 @@ function ENT:CancelChainsawPossessor()
 	self:ChainsawEndCode()
 
 	self:DoPropDamage()
-	self:EmitSound("dbd/hillbilly/chainsawend"..math.random(1,4)..".mp3",90,100)
 	self.ChainsawCD = CurTime() + 3
 	self.ChainsawSoundCD = CurTime() + 3
 	end
@@ -1083,22 +1086,51 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:ChainsawSoundCode()
 	if not self:ChainsawOn() then
+		if self.ChainsawSound and self.ChainsawSound:IsPlaying() then
+			self.ChainsawSound:Stop()
+		end
+		if self.ChainsawLayerSound and self.ChainsawLayerSound:IsPlaying() then
+			self.ChainsawLayerSound:Stop()
+		end
+		if self.ChainsawLayerSounds then
+			for _, sound in pairs(self.ChainsawLayerSounds) do
+				if sound and sound:IsPlaying() then sound:Stop() end
+			end
+		end
+		self.ChainsawSound = nil
+		self.ChainsawLayerSound = nil
+		self.ChainsawLayerSounds = nil
+		return
+	end
+
+	if not self.ChainsawSound then
+		local filter = RecipientFilter()
+		filter:AddAllPlayers()
+		self.ChainsawSound = CreateSound(self,"dbd/hillbilly/chainsawloop.wav",filter)
 		if self.ChainsawSound then
-			self.ChainsawSound:ChangeVolume(0, 0.2)
+			self.ChainsawSound:SetSoundLevel(100)
+			self.ChainsawSound:PlayEx(0.65, 100)
 		end
 		return
 	end
 
+	if not self.ChainsawSound:IsPlaying() then
+		self.ChainsawSound:PlayEx(0.65, 100)
+	end
+
+	self.ChainsawSound:ChangeVolume(0.65, 0.05)
+
 	if CurTime() > self.ChainsawSoundCD then
-		self.ChainsawSoundCD = CurTime() + 3
-		-- Start the next chainsaw sound immediately and let the previous one
-		-- finish naturally so there is no silent gap between loops.
-		self.ChainsawSound = CreateSound(self, "dbd/hillbilly/chainsaw" .. math.random(1, 2) .. ".mp3")
-		self.ChainsawSound:SetSoundLevel(100)
-		self.ChainsawSound:PlayEx(0.5, 100)
-	else
-		if self.ChainsawSound then
-			self.ChainsawSound:ChangeVolume(0.5, 0)
+		local filter = RecipientFilter()
+		filter:AddAllPlayers()
+		self.ChainsawSoundCD = CurTime() + 3.5
+		self.ChainsawLayerSounds = self.ChainsawLayerSounds or {}
+		self.ChainsawLayerIndex = (self.ChainsawLayerIndex or 0) % 4 + 1
+		self.ChainsawLayerSound = CreateSound(self,"dbd/hillbilly/chainsaw"..self.ChainsawLayerIndex..".mp3",filter)
+		if self.ChainsawLayerSound then
+			self.ChainsawLayerSound:SetSoundLevel(90)
+			self.ChainsawLayerSound:PlayEx(1,math.random(95,105))
+			self.ChainsawLayerSounds[#self.ChainsawLayerSounds + 1] = self.ChainsawLayerSound
 		end
 	end
 end
@@ -1176,8 +1208,7 @@ function ENT:DoChainsawDamage()
 	
 	
 	self:ChainsawEndCode()
-	self:EmitSound("dbd/hillbilly/chainsawend"..math.random(1,4)..".mp3",90,100)
-	self:EmitSound("npc/manhack/grind_flesh"..math.random(1,3)..".wav",80,100)
+	self:DoImpactSound()
 	self:CollideCode()
 	self:DoPropDamage()
 	end
@@ -1188,7 +1219,18 @@ function ENT:DoChainsawDamage()
 	
 end
 ------------------------------------------------
+function ENT:PlayChainsawEndSound()
+	local filter = RecipientFilter()
+	filter:AddAllPlayers()
+	self:EmitSound("dbd/hillbilly/chainsawend"..math.random(1,4)..".mp3",90,100,1,CHAN_AUTO,0,0,filter)
+end
+------------------------------------------------
 function ENT:ChainsawEndCode() 
+	local wasUsingChainsaw = self:ChainsawOn()
+	if wasUsingChainsaw then
+		self:PlayChainsawEndSound()
+	end
+
 	self.OpenCD = CurTime() + 2
 	self.PowerCD = CurTime() + 2
 	self.MoveLimitCD = CurTime() + 1
@@ -1210,7 +1252,20 @@ function ENT:ChainsawEndCode()
 	self.MoveLimitCD = CurTime() + 0.5
 	self.ChainsawEnt:ResetSequence(1)
 	self.ChainsawEnt:SetSequence(1)
-	self:Custom_StopSound(self.ChainsawSound)
+	if self.ChainsawSound and self.ChainsawSound:IsPlaying() then
+		self.ChainsawSound:Stop()
+	end
+	if self.ChainsawLayerSound and self.ChainsawLayerSound:IsPlaying() then
+		self.ChainsawLayerSound:Stop()
+	end
+	if self.ChainsawLayerSounds then
+		for _, sound in pairs(self.ChainsawLayerSounds) do
+			if sound and sound:IsPlaying() then sound:Stop() end
+		end
+	end
+	self.ChainsawSound = nil
+	self.ChainsawLayerSound = nil
+	self.ChainsawLayerSounds = nil
 	timer.Simple(1,function() if IsValid(self) then self.Acceleration = 2500 end end)
 	self.RunAnimRate = 1
 	self.WalkAnimRate = 1
@@ -1566,6 +1621,12 @@ function ENT:OnRemove()
 	
 	self:StopCustomSounds()
 	self:Custom_StopSound(self.ChainsawSound)
+	self:Custom_StopSound(self.ChainsawLayerSound)
+	if self.ChainsawLayerSounds then
+		for _, sound in pairs(self.ChainsawLayerSounds) do
+			self:Custom_StopSound(sound)
+		end
+	end
 	self:Custom_StopSound(self.CsSound)
 end
 ------------------------------------------------  
