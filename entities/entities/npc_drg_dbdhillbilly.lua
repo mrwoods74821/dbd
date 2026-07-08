@@ -31,7 +31,6 @@ ENT.MaxYawRate = 900
 ENT.DefaultYawRate = 900
 ENT.InitialSprintYawRate = 300
 ENT.SprintYawRate = 100
-ENT.ChainsawLookLimit = 65
 ENT.InitialTurnTime = 0.7
 
 -- Animations --
@@ -82,6 +81,7 @@ ENT.OverHeated = false
 ENT.InitTempAdd = 0
 ENT.IncreaseTempAmount = 2
 ENT.TempDecreaseCD = 0
+ENT.TempLastUpdate = 0
 ENT.TemperatureRevAdd = 0
 ENT.ChainsawSoundCD = 0
 ENT.TemperatureResetCD = 0
@@ -213,7 +213,7 @@ function ENT:DBDFPV_ForcePlayerLook(dur,useview,usepos,cusang)
 		local base = self.FPVBase
 		local attn = base:LookupAttachment("CamDetails")
 		local att = base:GetAttachment(attn)
-		local ang = Angle(0,att.Ang.y,0)
+		local ang = att.Ang
 
 		if usepos then
 		self.FPVCusView = ents.Create("prop_dynamic")
@@ -228,12 +228,10 @@ function ENT:DBDFPV_ForcePlayerLook(dur,useview,usepos,cusang)
 		self:SetNWEntity('DBDNB_CusViewEnt',cusv)
 		end
 
-
 		if useview then
 		ply:SetNWAngle('DBDNB_TargetView',ang)
 		else
-		local add = cusang or Angle(0,0,0)
-		ply:SetNWAngle('DBDNB_TargetView',Angle(0,ang.y + add.y,0))
+		ply:SetNWAngle('DBDNB_TargetView',ang + cusang)
 		end
 
 		timer.Simple(dur - 0.025,function()
@@ -865,29 +863,11 @@ function ENT:PossessorChainsawCode()
     if self:IsPossessed() then
         local ply = self:GetPossessor()
 
-		if self.Revving then
-			local eyeAng = ply:EyeAngles()
-			local baseYaw = self.ChainsawUseYaw or self:GetAngles().y
-			local lookLimit = self.ChainsawLookLimit or 65
-			local yawDiff = math.AngleDifference(eyeAng.yaw, baseYaw)
-			if math.abs(yawDiff) > lookLimit or eyeAng.r ~= 0 then
-				local clampedYaw = baseYaw + math.Clamp(yawDiff, -lookLimit, lookLimit)
-				ply:SetEyeAngles(Angle(math.Clamp(eyeAng.p, -45, 45), clampedYaw, 0))
-			end
-		end
-
         if self.Sprinting then
             self.PossessionMovement = POSSESSION_MOVE_1DIR
             local ang = self:GetAngles()
-            local eyeAng = ply:EyeAngles()
-            local plyYaw = eyeAng.yaw
+            local plyYaw = ply:EyeAngles().yaw
             local yawDiff = math.AngleDifference(plyYaw, ang.y)
-			local lookLimit = self.ChainsawLookLimit or 65
-			if math.abs(yawDiff) > lookLimit then
-				plyYaw = ang.y + math.Clamp(yawDiff, -lookLimit, lookLimit)
-				ply:SetEyeAngles(Angle(math.Clamp(eyeAng.p, -45, 45), plyYaw, 0))
-				yawDiff = math.AngleDifference(plyYaw, ang.y)
-			end
 
 			self:ReactInCoroutine(function()
 			self:MoveForward(15)
@@ -1030,35 +1010,37 @@ function ENT:CancelChainsawPossessor()
 	end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-function ENT:ChainsawIncreaseTemperature() 
-	if self.Sprinting == true then
-	local dt = FrameTime()
-	self.Temperature = math.min(100,self.Temperature + (self.IncreaseTempAmount + self.TemperatureRevAdd*0.33)*2*dt)
-	self.TemperatureRevAdd = math.min(25,self.TemperatureRevAdd + 2*dt)
+function ENT:UpdateChainsawTemperature()
+	local now = CurTime()
+	local dt = math.Clamp(now - (self.TempLastUpdate or now), 0, 0.25)
+	self.TempLastUpdate = now
 
-	
-	if self.Temperature == 100 and self.OverHeated == false then 
-	self.OverHeated = true 
-	self.TemperatureRevAdd = 0
-	self:ChainsawEndCode(true)
-	self:EmitSound("dbd/hillbilly/overheat"..math.random(1,3)..".mp3",90,100)
-	end
-	
+	if self.Sprinting == true then
+		self.Temperature = math.min(100,self.Temperature + (self.IncreaseTempAmount + self.TemperatureRevAdd*0.33)*2*dt)
+		self.TemperatureRevAdd = math.min(25,self.TemperatureRevAdd + 2*dt)
+
+		if self.Temperature == 100 and self.OverHeated == false then
+			self.OverHeated = true
+			self.TemperatureRevAdd = 0
+			self:ChainsawEndCode(true)
+			self:EmitSound("dbd/hillbilly/overheat"..math.random(1,3)..".mp3",90,100)
+		end
+	elseif now > self.TempDecreaseCD and !self:ChainsawOn() then
+		local decreaseRate = math.max(0,self.CSCooldownAmount - self.TemperatureRevAdd*0.15 + 1)
+		self.Temperature = math.max(0,self.Temperature - decreaseRate*2*dt)
+
+		if self.Temperature == 0 and self.OverHeated == true then
+			self.OverHeated = false
+			self:EmitSound("dbd/hillbilly/reload"..math.random(1,3)..".mp3",90,100)
+		end
 	end
 end
+
+function ENT:ChainsawIncreaseTemperature()
+	self:UpdateChainsawTemperature()
+end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-function ENT:ChainsawDecreaseTemperature() --- haha copy and paste go brr
-	if CurTime() > self.TempDecreaseCD and !self:ChainsawOn() then
-	local decreaseRate = math.max(0,self.CSCooldownAmount - self.TemperatureRevAdd*0.15 + 1)
-	self.Temperature = math.max(0,self.Temperature - decreaseRate*2*FrameTime())
-	
-	
-	if self.Temperature == 0 and self.OverHeated == true then 
-	self.OverHeated = false 
-	self:EmitSound("dbd/hillbilly/reload"..math.random(1,3)..".mp3",90,100)
-	end
-	
-	end
+function ENT:ChainsawDecreaseTemperature()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:ChainsawHeatTexture() 
@@ -1292,7 +1274,6 @@ function ENT:ChainsawEndCode(suppressEndSound)
 	self.CanMelee = true
 	self.Sprinting = false
 	self.Revving = false
-	self.ChainsawUseYaw = nil
 	self.PossessionMovement = POSSESSION_MOVE_8DIR
 	self.RunAnimation = ACT_RUN
 	self.WalkAnimation = ACT_RUN
@@ -1372,7 +1353,6 @@ end
 ------------------------------------------------
 function ENT:RevChainsaw() 
 	self.ChainsawRevCharges = 100
-	self.ChainsawUseYaw = self:GetAngles().y
 	local remaining = self.RevTimeAdd * (1 - math.Clamp(self.RevFraction or 0, 0, 1))
 	self.RevTime = CurTime() + remaining
 	self.PowerCD = CurTime() + remaining + 0.5
