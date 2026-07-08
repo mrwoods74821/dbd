@@ -696,7 +696,21 @@ function DBD_DrawButton(binding, xPos, yPos, width, height, btnColor)
 
 end
 
+local DBD_InputPromptQueue = {}
+local DBD_InputPromptFrame = -1
+
+local function DBD_DrawInputPromptNow(prompt, x, y)
+	DBD_DrawButton(prompt.binding, x, y, prompt.btnSize, prompt.btnSize, prompt.btnColor)
+	draw.DrawText(prompt.text, prompt.font, x + prompt.btnSize + prompt.gap, y + prompt.btnSize / 2 - prompt.textH / 2, prompt.textColor, TEXT_ALIGN_LEFT)
+end
+
 function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor)
+	local frame = FrameNumber()
+	if DBD_InputPromptFrame ~= frame then
+		DBD_InputPromptFrame = frame
+		DBD_InputPromptQueue = {}
+	end
+
 	text = string.upper(text)
 	textColor = textColor or color_white
 	font = font or "TargetID"
@@ -706,11 +720,73 @@ function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor)
 	surface.SetFont(font)
 	local textW, textH = surface.GetTextSize(text)
 	local totalW = btnSize + gap + textW
-	local groupX = x - totalW / 2
-	DBD_DrawButton(binding, groupX, y, btnSize, btnSize, btnColor)
-	draw.DrawText(text, font, groupX + btnSize + gap, y + btnSize / 2 - textH / 2, textColor, TEXT_ALIGN_LEFT)
+
+	DBD_InputPromptQueue[#DBD_InputPromptQueue + 1] = {
+		binding = binding,
+		text = text,
+		x = x,
+		y = y,
+		textColor = textColor,
+		font = font,
+		btnColor = btnColor,
+		btnSize = btnSize,
+		gap = gap,
+		textH = textH,
+		w = totalW,
+	}
+
 	return totalW
 end
+
+hook.Add("PostDrawHUD", "DBD_DrawInputPromptRows", function()
+	if DBD_InputPromptFrame ~= FrameNumber() or #DBD_InputPromptQueue == 0 then return end
+
+	local rows = {}
+	local rowThreshold = math.max(60, ScrH() * 0.06)
+	for _, prompt in ipairs(DBD_InputPromptQueue) do
+		local row
+		for _, candidate in ipairs(rows) do
+			if math.abs(candidate.y - prompt.y) <= rowThreshold then
+				row = candidate
+				break
+			end
+		end
+
+		if not row then
+			row = { y = prompt.y, x = prompt.x, prompts = {} }
+			rows[#rows + 1] = row
+		end
+
+		row.prompts[#row.prompts + 1] = prompt
+		row.y = (row.y * (#row.prompts - 1) + prompt.y) / #row.prompts
+		row.x = (row.x * (#row.prompts - 1) + prompt.x) / #row.prompts
+	end
+
+	table.sort(rows, function(a, b) return a.y < b.y end)
+	for _, row in ipairs(rows) do
+		table.sort(row.prompts, function(a, b)
+			if a.x == b.x then return a.text < b.text end
+			return a.x < b.x
+		end)
+
+		local spacing = 28
+		local rowW = -spacing
+		for _, prompt in ipairs(row.prompts) do
+			rowW = rowW + prompt.w + spacing
+		end
+
+		local drawX = 24
+		if rowW <= ScrW() - 48 then
+			drawX = math.Clamp(row.x - rowW / 2, 24, ScrW() - rowW - 24)
+		end
+		for _, prompt in ipairs(row.prompts) do
+			DBD_DrawInputPromptNow(prompt, drawX, row.y)
+			drawX = drawX + prompt.w + spacing
+		end
+	end
+
+	DBD_InputPromptQueue = {}
+end)
 
 local function GetPromptText(key, fallback)
 	local text = language.GetPhrase(key)
