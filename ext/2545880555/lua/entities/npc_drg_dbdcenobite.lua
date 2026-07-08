@@ -2139,8 +2139,8 @@ function ENT:DoMeleeDamageAnim(cds)
 	end
 	
 	self.EffectCD = CurTime() + 0.5
-	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
-	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
+	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
 	
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
 	self.WalkAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)

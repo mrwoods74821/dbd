@@ -1028,8 +1028,8 @@ function ENT:DoAmbushDamage()
 	self.OpenCD = CurTime() + 3
 	self.DisplayCD = CurTime() + 3
 	self:ResetBloodLust()
-	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
-	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
+	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
 	self:AddGesture(ACT_GESTURE_MELEE_ATTACK2,false)
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
 	self.WalkAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
@@ -1496,8 +1496,8 @@ function ENT:DoMeleeDamageCode(v)
 	self.DisplayCD = CurTime() + cds
 	
 	self:ResetBloodLust()
-	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
-	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
+	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
 	self:EndMeleeAttack()
 	self:Custom_PlaySequence("Hit",1)
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)

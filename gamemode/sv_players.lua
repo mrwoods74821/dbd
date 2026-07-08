@@ -158,6 +158,17 @@ function DBD_LockPossession(npc)
     end
 end
 
+hook.Add("Think", "DBD_PossessedNPCFacing", function()
+    for _, ply in ipairs(player.GetAll()) do
+        if ply.DrG_IsPossessing and ply:DrG_IsPossessing() then
+            local npc = ply:DrG_Possessing()
+            if IsValid(npc) and npc:GetNWBool("DBD_IsNextbot", false) and npc.PossessionFaceForward then
+                npc:PossessionFaceForward()
+            end
+        end
+    end
+end)
+
 function DBD_AssignPlayerToNPC(ply, npc)
     if not IsValid(ply) or not IsValid(npc) then return false end
     ply:UnSpectate()

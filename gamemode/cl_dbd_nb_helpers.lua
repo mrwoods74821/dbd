@@ -420,7 +420,12 @@ end)
 hook.Add("Think", "DBDNB_ForcePlayerCamLookFPV", function() --For specific instances where the player needs to follow an animations angle
     local ply = LocalPlayer()
     local target = ply:GetNWAngle("DBDNB_TargetView")
-    
+
+    if ply.DrG_IsPossessing and ply:DrG_IsPossessing() then
+        if target and target ~= Angle(0,0,0) then ply:SetNWAngle("DBDNB_TargetView", Angle(0,0,0)) end
+        return
+    end
+
     if target and target ~= Angle(0,0,0) then
         local current = ply:EyeAngles()
         -- LerpAngle(fraction, startAngle, endAngle)

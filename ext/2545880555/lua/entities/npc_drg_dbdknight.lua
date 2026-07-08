@@ -1749,8 +1749,8 @@ function ENT:DoMeleeDamageCode(v)
 	self:EmitSound("dbd/knight/armor/move_0"..math.random(1,8)..".mp3",90,math.random(90,110))
 	self:EmitSound("dbd/knight/weapon/swing_0"..math.random(1,6)..".mp3",90,100)
 	self:DBD_SwingSound()
-	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
-	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
+	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
 	self:EndMeleeAttack()
 	self:Custom_PlaySequence("Hit",1)
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)

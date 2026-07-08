@@ -2158,8 +2158,8 @@ function ENT:DoMeleeDamageCode(v)
 	
 	self:ResetBloodLust()
 	self:EmitSound("dbd/doctor/swing"..math.random(1,3)..".mp3",80,100)
-	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
-	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
+	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
 	self:EndMeleeAttack()
 	self:Custom_PlaySequence("Hit",1)
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)

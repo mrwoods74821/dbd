@@ -2290,8 +2290,8 @@ function ENT:DoLeapDamage()
 	self.DChaseCD = CurTime() + math.random(6,12)
 	self.DHuntCD = CurTime() + math.random(6,12)
 	
-	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
-	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
+	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
 	self:AddGesture(ACT_GESTURE_MELEE_ATTACK1,false)
 	self:SetMoveAnim(ACT_WALK)
 	self.RunAnimRate = math.min(0.75,self.MeleeHitSpeedDecrease*0.5)
@@ -2792,8 +2792,8 @@ function ENT:DoMeleeDamageCode(v)
 	
 	self:ResetBloodLust()
 	self:EmitSound("dbd/thegoodguy/weapon/swing"..math.random(1,5)..".mp3",70,100)
-	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
-	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
+	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
 	self:EndMeleeAttack()
 	self:Custom_PlaySequence("Hit",1)
 	self.RunAnimRate = math.min(0.75,self.MeleeHitSpeedDecrease*0.5)
