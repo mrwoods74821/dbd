@@ -114,7 +114,6 @@ local PROGRESS_SMOOTH_RATE = 8    -- higher = snappier catch-up
 local PROGRESS_SESSION_GAP = 0.2  -- seconds a bar can be hidden before the
                                   -- next draw is treated as a new session
 local CHARGE_FALLBACK_RATE = 1
-local CHARGE_DRAIN_MULTIPLIER = 0.02
 
 -- Returns a smoothed progress value for `key`, animating toward `target`.
 -- Must be called every frame the bar is drawn.
@@ -148,15 +147,14 @@ end
 -- can smooth their own continuous-fill power/charge bars the same way.
 DBD_SmoothedProgress = SmoothedProgress
 
--- Ability charge bars keep their partial client-side value after release,
--- drain back to zero at the same rate they were filling, and resume from that
--- drained value if the same charge starts again before it empties. If the
--- ability committed, hide instead of visibly draining the completed bar.
+-- Ability charge bars follow their actual networked charge while active, and
+-- drain at the same measured rate after a cancelled charge. If the ability
+-- committed, hide instead of visibly draining the completed bar.
 local function ChargeProgress(key, active, targetFraction, committed, fallbackRate)
 	local now = CurTime()
 	local entry = chargeProgress[key]
 	if not entry then
-		entry = { displayed = 0, active = false, base = 0, fillRate = CHARGE_FALLBACK_RATE }
+		entry = { displayed = 0, active = false, fillRate = CHARGE_FALLBACK_RATE }
 		chargeProgress[key] = entry
 	end
 
@@ -169,22 +167,13 @@ local function ChargeProgress(key, active, targetFraction, committed, fallbackRa
 	fallbackRate = fallbackRate or CHARGE_FALLBACK_RATE
 
 	if active then
-		if not entry.active or (entry.lastSeen and now - entry.lastSeen > PROGRESS_SESSION_GAP) then
-			entry.base = math.Clamp(entry.displayed or 0, 0, 1)
-			entry.lastTarget = nil
-			entry.lastActiveSeen = nil
-		end
-
-		local target = math.max(entry.base, targetFraction)
-		if entry.lastTarget and entry.lastActiveSeen and now > entry.lastActiveSeen then
-			local rate = (target - entry.lastTarget) / (now - entry.lastActiveSeen)
+		if entry.lastFraction and entry.lastActiveSeen and now > entry.lastActiveSeen then
+			local rate = (targetFraction - entry.lastFraction) / (now - entry.lastActiveSeen)
 			if rate > 0 then entry.fillRate = rate end
 		end
-		entry.lastTarget = target
+		entry.lastFraction = targetFraction
 		entry.lastActiveSeen = now
-
-		local t = math.Clamp(FrameTime() * PROGRESS_SMOOTH_RATE, 0, 1)
-		entry.displayed = Lerp(t, entry.displayed or 0, target)
+		entry.displayed = targetFraction
 		entry.wasFull = targetFraction >= 0.995
 		entry.active = true
 	else
@@ -192,11 +181,10 @@ local function ChargeProgress(key, active, targetFraction, committed, fallbackRa
 			entry.displayed = 0
 			entry.wasFull = false
 		end
-		entry.base = 0
 		entry.active = false
-		entry.lastTarget = nil
+		entry.lastFraction = nil
 		entry.lastActiveSeen = nil
-		entry.displayed = math.Approach(entry.displayed or 0, 0, (entry.fillRate or fallbackRate) * CHARGE_DRAIN_MULTIPLIER * FrameTime())
+		entry.displayed = math.Approach(entry.displayed or 0, 0, (entry.fillRate or fallbackRate) * FrameTime())
 		if entry.displayed <= 0.001 then entry.displayed = 0 end
 	end
 
