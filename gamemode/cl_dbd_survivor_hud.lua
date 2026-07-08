@@ -113,7 +113,7 @@ local chargeProgress = {}
 local PROGRESS_SMOOTH_RATE = 8    -- higher = snappier catch-up
 local PROGRESS_SESSION_GAP = 0.2  -- seconds a bar can be hidden before the
                                   -- next draw is treated as a new session
-local CHARGE_DRAIN_RATE = 0.55
+local CHARGE_FALLBACK_RATE = 1
 
 -- Returns a smoothed progress value for `key`, animating toward `target`.
 -- Must be called every frame the bar is drawn.
@@ -148,32 +148,43 @@ end
 DBD_SmoothedProgress = SmoothedProgress
 
 -- Ability charge bars keep their partial client-side value after release,
--- drain back to zero while hidden by the server state, and resume from that
+-- drain back to zero at the same rate they were filling, and resume from that
 -- drained value if the same charge starts again before it empties.
-local function ChargeProgress(key, active, targetFraction, drainRate)
+local function ChargeProgress(key, active, targetFraction, fallbackRate)
 	local now = CurTime()
 	local entry = chargeProgress[key]
 	if not entry then
-		entry = { displayed = 0, active = false, base = 0 }
+		entry = { displayed = 0, active = false, base = 0, fillRate = CHARGE_FALLBACK_RATE }
 		chargeProgress[key] = entry
 	end
 
 	targetFraction = math.Clamp(targetFraction or 0, 0, 1)
-	drainRate = drainRate or CHARGE_DRAIN_RATE
+	fallbackRate = fallbackRate or CHARGE_FALLBACK_RATE
 
 	if active then
 		if not entry.active or (entry.lastSeen and now - entry.lastSeen > PROGRESS_SESSION_GAP) then
 			entry.base = math.Clamp(entry.displayed or 0, 0, 1)
+			entry.lastTarget = nil
+			entry.lastActiveSeen = nil
 		end
 
 		local target = entry.base + (1 - entry.base) * targetFraction
+		if entry.lastTarget and entry.lastActiveSeen and now > entry.lastActiveSeen then
+			local rate = (target - entry.lastTarget) / (now - entry.lastActiveSeen)
+			if rate > 0 then entry.fillRate = rate end
+		end
+		entry.lastTarget = target
+		entry.lastActiveSeen = now
+
 		local t = math.Clamp(FrameTime() * PROGRESS_SMOOTH_RATE, 0, 1)
 		entry.displayed = Lerp(t, entry.displayed or 0, target)
 		entry.active = true
 	else
 		entry.base = 0
 		entry.active = false
-		entry.displayed = math.Approach(entry.displayed or 0, 0, drainRate * FrameTime())
+		entry.lastTarget = nil
+		entry.lastActiveSeen = nil
+		entry.displayed = math.Approach(entry.displayed or 0, 0, (entry.fillRate or fallbackRate) * FrameTime())
 		if entry.displayed <= 0.001 then entry.displayed = 0 end
 	end
 
