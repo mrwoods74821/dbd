@@ -976,6 +976,7 @@ function ENT:CancelChainsawPossessor()
 	if self.Revving == true and !ply:KeyDown(IN_ATTACK2) then
 	
 	self:ChainsawEndCode()
+	self:PlayChainsawRevSound()
 	self.ChainsawCD = CurTime() + 0.5
 	self.ChainsawSoundCD = CurTime() + 0.5
 	self.PowerCD = CurTime() + 0.5
@@ -1297,6 +1298,19 @@ function ENT:IsInRangeBilly(Enemy)
 end
 
 ------------------------------------------------   
+function ENT:PlayChainsawRevSound()
+	if self.ChainsawRevSound and self.ChainsawRevSound:IsPlaying() then
+		self.ChainsawRevSound:Stop()
+	end
+	local filter = RecipientFilter()
+	filter:AddAllPlayers()
+	self.ChainsawRevSound = CreateSound(self,"dbd/hillbilly/rev"..math.random(1,4)..".mp3",filter)
+	if self.ChainsawRevSound then
+		self.ChainsawRevSound:SetSoundLevel(80)
+		self.ChainsawRevSound:PlayEx(1,math.random(95,105))
+	end
+end
+------------------------------------------------
 function ENT:RevChainsaw() 
 	self.ChainsawRevCharges = 100
 	self.RevTime = CurTime() + self.RevTimeAdd
@@ -1323,16 +1337,7 @@ function ENT:RevChainsaw()
 	self.WalkSpeed = self.DefaultRunSpeed*self.RevSpeedMulti
 	self.ChainsawEnt:ResetSequence(2)
 	self.ChainsawEnt:SetSequence(2)
-	if self.ChainsawRevSound and self.ChainsawRevSound:IsPlaying() then
-		self.ChainsawRevSound:Stop()
-	end
-	local filter = RecipientFilter()
-	filter:AddAllPlayers()
-	self.ChainsawRevSound = CreateSound(self,"dbd/hillbilly/rev"..math.random(1,4)..".mp3",filter)
-	if self.ChainsawRevSound then
-		self.ChainsawRevSound:SetSoundLevel(80)
-		self.ChainsawRevSound:PlayEx(1,math.random(95,105))
-	end
+	self:PlayChainsawRevSound()
 	self.ChainsawSoundCD = CurTime() + 0.5
 end
 ------------------------------------------------   
