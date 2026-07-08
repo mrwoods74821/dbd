@@ -1400,6 +1400,26 @@ local function BindD(bind) --------- also to make code look cleaner
 	return input.LookupBinding(bind)
 end
 
+local hillbillyClasses = {npc_drg_dbdhillbilly = true, npc_drg_dbdhillbillyteam = true}
+local hillbillyChainsawLookLimit = 65
+
+hook.Add("CreateMove", "DBDHillbilly_ChainsawLookLimit", function(cmd)
+	local ply = LocalPlayer()
+	if not IsValid(ply) or not ply.DrG_IsPossessing or not ply:DrG_IsPossessing() then return end
+
+	local bot = ply:DrG_Possessing()
+	if not IsValid(bot) or not hillbillyClasses[bot:GetClass()] or not bot:GetNWBool('DBDHillbilly_Sprinting',false) then return end
+
+	local ang = cmd:GetViewAngles()
+	local baseYaw = bot:GetAngles().y
+	local yawDiff = math.AngleDifference(ang.y, baseYaw)
+	if math.abs(yawDiff) <= hillbillyChainsawLookLimit and ang.r == 0 then return end
+
+	ang.y = baseYaw + math.Clamp(yawDiff, -hillbillyChainsawLookLimit, hillbillyChainsawLookLimit)
+	ang.r = 0
+	cmd:SetViewAngles(ang)
+end)
+
 hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	local ply = LocalPlayer()
 	local scrw,scrh = ScrW(), ScrH()
@@ -1412,8 +1432,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	local sprinting = bot:GetNWBool('DBDHillbilly_Sprinting',false)
 	local revving = bot:GetNWBool('DBDHillbilly_Revving',false)
 	local overheated = bot:GetNWBool('DBDHillbilly_OverHeated',false)
-	local bottbl = {npc_drg_dbdhillbilly = true, npc_drg_dbdhillbillyteam = true}
-	if bottbl[bot:GetClass()] then
+	if hillbillyClasses[bot:GetClass()] then
 	local dispcd = bot:GetNWInt('DBDKiller_DispCD',0)
 	
 	surface.SetFont( "HudSelectionText" ) 
