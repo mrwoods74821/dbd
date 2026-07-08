@@ -77,8 +77,11 @@ local SURFACE_MATERIALS = {
              "upholstery", "plexiglass"}
 }
 
-local IMPACT_SOUNDS = {
+local MATERIAL_SOUNDS = {
     dirt = {
+        "dbd/huntress/projdirt1.mp3",
+        "dbd/huntress/projdirt2.mp3",
+        "dbd/huntress/projdirt3.mp3",
         "dbd/impact/imp_sur_dirt_bounce_01.ogg",
         "dbd/impact/imp_sur_dirt_bounce_02.ogg",
         "dbd/impact/imp_sur_dirt_bounce_03.ogg",
@@ -107,6 +110,9 @@ local IMPACT_SOUNDS = {
         "dbd/impact/sfx_weapon_impact_snow_03.ogg"
     },
     rock = {
+        "dbd/huntress/projrock1.mp3",
+        "dbd/huntress/projrock2.mp3",
+        "dbd/huntress/projrock3.mp3",
         "dbd/impact/imp_sur_brick_bounce_01.ogg",
         "dbd/impact/imp_sur_brick_bounce_02.ogg",
         "dbd/impact/imp_sur_brick_bounce_03.ogg",
@@ -136,6 +142,9 @@ local IMPACT_SOUNDS = {
         "dbd/impact/sfx_weapon_impact_debris_drywall_07.ogg"
     },
     metal = {
+        "dbd/huntress/projmetal1.mp3",
+        "dbd/huntress/projmetal2.mp3",
+        "dbd/huntress/projmetal3.mp3",
         "dbd/impact/imp_sur_chainlinkfence_bounce_01.ogg",
         "dbd/impact/imp_sur_chainlinkfence_bounce_02.ogg",
         "dbd/impact/imp_sur_chainlinkfence_bounce_03.ogg",
@@ -156,6 +165,9 @@ local IMPACT_SOUNDS = {
         "dbd/impact/sfx_weapon_impact_metal_soft_hit_04.ogg"
     },
     wood = {
+        "dbd/huntress/projwood1.mp3",
+        "dbd/huntress/projwood2.mp3",
+        "dbd/huntress/projwood3.mp3",
         "dbd/impact/imp_sur_tree_bounce_01.ogg",
         "dbd/impact/imp_sur_tree_bounce_02.ogg",
         "dbd/impact/imp_sur_tree_bounce_03.ogg",
@@ -175,6 +187,9 @@ local IMPACT_SOUNDS = {
         "dbd/impact/imp_sur_wood_bounce_09.ogg"
     },
     glass = {
+        "dbd/huntress/projglass1.mp3",
+        "dbd/huntress/projglass2.mp3",
+        "dbd/huntress/projglass3.mp3",
         "dbd/impact/imp_sur_glass_bounce_01.ogg",
         "dbd/impact/imp_sur_glass_bounce_04.ogg",
         "dbd/impact/imp_sur_glass_bounce_05.ogg",
@@ -232,16 +247,10 @@ end
 
 function ENT:CollideSound(data)
     local material = GetSurfaceMaterial(data and data.TheirSurfaceProps)
+    local sounds = MATERIAL_SOUNDS[material]
 
-    self:EmitSound(
-        ("dbd/huntress/proj%s%d.mp3"):format(material, math.random(1, 3)),
-        80,
-        100
-    )
-
-    local extra = IMPACT_SOUNDS[material]
-    if extra and #extra > 0 and math.random() <= 0.6 then
-        self:EmitSound(extra[math.random(1, #extra)], 60, math.random(95, 105))
+    if sounds and #sounds > 0 then
+        self:EmitSound(sounds[math.random(1, #sounds)], 80, math.random(95, 105))
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------

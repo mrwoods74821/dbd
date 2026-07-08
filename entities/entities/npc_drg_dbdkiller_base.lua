@@ -730,8 +730,11 @@ local MELEE_SURFACE_MATERIALS = {
              "upholstery", "plexiglass"}
 }
 
-local MELEE_IMPACT_SOUNDS = {
+local MELEE_MATERIAL_SOUNDS = {
     dirt = {
+        "dbd/shared/projdirt1.mp3",
+        "dbd/shared/projdirt2.mp3",
+        "dbd/shared/projdirt3.mp3",
         "dbd/impact/imp_sur_dirt_bounce_01.ogg",
         "dbd/impact/imp_sur_dirt_bounce_02.ogg",
         "dbd/impact/imp_sur_dirt_bounce_03.ogg",
@@ -760,6 +763,9 @@ local MELEE_IMPACT_SOUNDS = {
         "dbd/impact/sfx_weapon_impact_snow_03.ogg"
     },
     rock = {
+        "dbd/shared/projrock1.mp3",
+        "dbd/shared/projrock2.mp3",
+        "dbd/shared/projrock3.mp3",
         "dbd/impact/imp_sur_brick_bounce_01.ogg",
         "dbd/impact/imp_sur_brick_bounce_02.ogg",
         "dbd/impact/imp_sur_brick_bounce_03.ogg",
@@ -789,6 +795,9 @@ local MELEE_IMPACT_SOUNDS = {
         "dbd/impact/sfx_weapon_impact_debris_drywall_07.ogg"
     },
     metal = {
+        "dbd/shared/projmetal1.mp3",
+        "dbd/shared/projmetal2.mp3",
+        "dbd/shared/projmetal3.mp3",
         "dbd/impact/imp_sur_chainlinkfence_bounce_01.ogg",
         "dbd/impact/imp_sur_chainlinkfence_bounce_02.ogg",
         "dbd/impact/imp_sur_chainlinkfence_bounce_03.ogg",
@@ -809,6 +818,9 @@ local MELEE_IMPACT_SOUNDS = {
         "dbd/impact/sfx_weapon_impact_metal_soft_hit_04.ogg"
     },
     wood = {
+        "dbd/shared/projwood1.mp3",
+        "dbd/shared/projwood2.mp3",
+        "dbd/shared/projwood3.mp3",
         "dbd/impact/imp_sur_tree_bounce_01.ogg",
         "dbd/impact/imp_sur_tree_bounce_02.ogg",
         "dbd/impact/imp_sur_tree_bounce_03.ogg",
@@ -828,6 +840,9 @@ local MELEE_IMPACT_SOUNDS = {
         "dbd/impact/imp_sur_wood_bounce_09.ogg"
     },
     glass = {
+        "dbd/shared/projglass1.mp3",
+        "dbd/shared/projglass2.mp3",
+        "dbd/shared/projglass3.mp3",
         "dbd/impact/imp_sur_glass_bounce_01.ogg",
         "dbd/impact/imp_sur_glass_bounce_04.ogg",
         "dbd/impact/imp_sur_glass_bounce_05.ogg",
@@ -883,12 +898,10 @@ end
 
 function ENT:PlayMeleeMaterialSound(material)
     material = material or "rock"
-    local snd = ("dbd/shared/proj%s%d.mp3"):format(material, math.random(1, 3))
-    self:EmitSound(snd, 80, math.random(95, 105))
+    local sounds = MELEE_MATERIAL_SOUNDS[material]
 
-    local extra = MELEE_IMPACT_SOUNDS[material]
-    if extra and #extra > 0 and math.random() <= 0.6 then
-        self:EmitSound(extra[math.random(1, #extra)], 60, math.random(95, 105))
+    if sounds and #sounds > 0 then
+        self:EmitSound(sounds[math.random(1, #sounds)], 80, math.random(95, 105))
     end
 end
 ------------------------------------------------
