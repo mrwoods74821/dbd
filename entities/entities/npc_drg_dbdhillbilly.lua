@@ -1012,7 +1012,7 @@ end
 function ENT:ChainsawIncreaseTemperature() 
 	if self.Sprinting == true then
 	local dt = FrameTime()
-	self.Temperature = math.min(100,self.Temperature + (self.IncreaseTempAmount + self.TemperatureRevAdd*0.33)*dt)
+	self.Temperature = math.min(100,self.Temperature + (self.IncreaseTempAmount + self.TemperatureRevAdd*0.33)*2*dt)
 	self.TemperatureRevAdd = math.min(25,self.TemperatureRevAdd + 2*dt)
 
 	
@@ -1029,7 +1029,7 @@ end
 function ENT:ChainsawDecreaseTemperature() --- haha copy and paste go brr
 	if CurTime() > self.TempDecreaseCD and !self:ChainsawOn() then
 	local decreaseRate = math.max(0,self.CSCooldownAmount - self.TemperatureRevAdd*0.15 + 1)
-	self.Temperature = math.max(0,self.Temperature - decreaseRate*FrameTime())
+	self.Temperature = math.max(0,self.Temperature - decreaseRate*2*FrameTime())
 	
 	
 	if self.Temperature == 0 and self.OverHeated == true then 
