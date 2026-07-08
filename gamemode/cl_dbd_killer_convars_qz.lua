@@ -2394,6 +2394,10 @@ hook.Add( "HUDPaint", "DBDTrapper_PossessorPowerStuff", function()
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.15  - boxH / 2, boxW*setvalue, boxH*0.18 )
+
+	surface.SetTexture(surface.GetTextureID("overlays/Trap"))
+	surface.SetDrawColor(color_white)
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.54, scrh / 1.27  - boxH / 2, boxW*0.15, boxH*0.6 )
 	end
 
 

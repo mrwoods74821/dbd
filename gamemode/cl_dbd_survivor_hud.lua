@@ -697,6 +697,7 @@ function DBD_DrawButton(binding, xPos, yPos, width, height, btnColor)
 end
 
 function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor)
+	text = string.upper(text)
 	textColor = textColor or color_white
 	font = font or "TargetID"
 	btnColor = btnColor or color_white
@@ -713,8 +714,8 @@ end
 
 local function GetPromptText(key, fallback)
 	local text = language.GetPhrase(key)
-	if text == key then return fallback end
-	return text
+	if text == key then return string.upper(fallback) end
+	return string.upper(text)
 end
 
 local function DrawHealPrompt(yPosActionKey)

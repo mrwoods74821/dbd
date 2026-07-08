@@ -1460,15 +1460,19 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	if bot:GetNWInt('DBDHillbilly_CSCD',0) == 0 then
 	
 
-	DBD_DrawInputPrompt("+attack2", "Rev Chainsaw", scrw / 2, scrh / 1.2 - boxH / 2)
+	DBD_DrawInputPrompt("+attack2", "Use Chainsaw", scrw / 2, scrh / 1.2 - boxH / 2)
 	else
 	end
 	end
 	
 	if revving == true or sprinting == true then
+		DBD_DrawInputPrompt("+attack2", "Cancel", scrw / 2, scrh / 1.2 - boxH / 2)
+	end
+
+	-- Only show the chainsaw image while the rev bar is being drawn.
+	if revving == true then
 		surface.SetTexture(DBDIcon("overlays/dbdhillbilly/chainsaw")) 
 		surface.DrawTexturedRect( scrw / 2 + boxW *-0.54, scrh / 1.37  - boxH / 2, boxW*0.15, boxH*0.6 )
-		DBD_DrawInputPrompt("+attack2", "Cancel", scrw / 2, scrh / 1.2 - boxH / 2)
 	end
 	
 	end
