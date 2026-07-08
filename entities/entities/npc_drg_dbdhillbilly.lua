@@ -1011,9 +1011,10 @@ function ENT:CancelChainsawPossessor()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:ChainsawIncreaseTemperature() 
-	if CurTime() > self.TempIncreaseCD and self:ChainsawOn() then
+	if CurTime() > self.TempIncreaseCD and self.Sprinting == true then
 	self.TempIncreaseCD = CurTime() + 1
 	self.Temperature = math.min(100,self.Temperature + self.IncreaseTempAmount + self.TemperatureRevAdd*0.33)
+	self.TemperatureRevAdd = math.min(25,self.TemperatureRevAdd + 2)
 
 	
 	if self.Temperature == 100 and self.OverHeated == false then 
@@ -1363,9 +1364,6 @@ function ENT:RevChainsaw()
 
 	self.RunAnimation = ACT_WALK_AIM
 	self.WalkAnimation = ACT_WALK_AIM
-	self.TempIncreaseCD = CurTime() + 2
-	self.Temperature = math.min(100,self.Temperature + 2 + self.TemperatureRevAdd)
-	self.TemperatureRevAdd = math.min(25,self.TemperatureRevAdd + 2)
 	self.RunAnimRate = math.min(1.25,self.RevSpeedMulti)
 	self.WalkAnimRate = math.min(1.25,self.RevSpeedMulti)
 	self.RunSpeed = self.DefaultRunSpeed*self.RevSpeedMulti
@@ -1401,6 +1399,7 @@ function ENT:DoChainsawSprint()
 	self.Sprinting = true
 	self.Revving = false
 	self.RevFraction = 0
+	self.TempIncreaseCD = CurTime() + 1
 	self.LimitMovement = true
 	self:RemoveGesture(ACT_SPECIAL_ATTACK1)
 	self.RunAnimation = ACT_RUN_AIM
