@@ -41,6 +41,7 @@ function DBD_PickSpawn(spawns, opts)
     local maxKiller = opts.maxKiller or 0
     local minSurvivor = opts.minSurvivor or 0
     local avoidKillerPVS = opts.avoidKillerPVS or false
+    local strict = opts.strict or false
     local bestPos, bestDist = nil, -1
     for _ = 1, 40 do
         local p = spawns[math.random(#spawns)] + Vector(math.random(-128, 128), math.random(-128, 128), 8)
@@ -74,13 +75,41 @@ function DBD_PickSpawn(spawns, opts)
                 end
             end
             if valid then return pos end
-            if minDist > bestDist then
+            if not strict and minDist > bestDist then
                 bestPos = pos
                 bestDist = minDist
             end
         end
     end
     if bestPos then return bestPos end
+
+    -- Strict spawns are used for survivor round starts. Do not relax the killer
+    -- distance rule there, otherwise survivors can start inside terror radius.
+    if strict and IsValid(DBD_NPCS.killer) and minKiller > 0 then
+        local farthest, farthestDist = nil, -1
+        for _, sp in ipairs(spawns) do
+            local pos = sp + Vector(0, 0, 8)
+            local dSqr = DBD_NPCS.killer:GetPos():DistToSqr(pos)
+            if dSqr >= minKiller * minKiller then
+                local valid = true
+                if minSurvivor > 0 then
+                    for _, npc in ipairs(DBD_NPCS.survivors) do
+                        if IsValid(npc) and npc:GetPos():DistToSqr(pos) < minSurvivor * minSurvivor then
+                            valid = false
+                            break
+                        end
+                    end
+                end
+                if valid then return pos end
+            end
+            if dSqr > farthestDist then
+                farthest = pos
+                farthestDist = dSqr
+            end
+        end
+        if farthest then return farthest end
+    end
+
     return spawns[math.random(#spawns)]
 end
 
@@ -105,7 +134,16 @@ function DBD_GetOppositeSpawns(spawns, killerPos, centroid)
     local opp = filter(-0.25)
     if #opp < 4 then opp = filter(-0.1) end
     if #opp < 4 then opp = filter(0) end
-    if #opp < 4 then return spawns end
+    if #opp < 4 then
+        local sorted = table.Copy(spawns)
+        table.sort(sorted, function(a, b)
+            return a:DistToSqr(killerPos) > b:DistToSqr(killerPos)
+        end)
+        opp = {}
+        for i = 1, math.min(4, #sorted) do
+            table.insert(opp, sorted[i])
+        end
+    end
     return opp
 end
 

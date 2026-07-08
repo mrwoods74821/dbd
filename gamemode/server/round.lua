@@ -105,9 +105,10 @@ function DBD_StartRound()
     for i = 1, 4 do
         local class = survivorOrder[((i - 1) % #survivorOrder) + 1]
         local pos = DBD_PickSpawn(survivorSpawns, {
-            minKiller = 1500,
+            minKiller = DBD_RANGE_METER * 40,
             minSurvivor = 400,
             avoidKillerPVS = true,
+            strict = true,
         })
         local npc = ents.Create(class)
         if IsValid(npc) then

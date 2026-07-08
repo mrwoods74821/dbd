@@ -162,6 +162,7 @@ if SERVER then -- [[ SERVER SECTION ]] --
         end
 
         if event == "DBD.SurvivorScream" then
+            self:DBD_RevealKillerAura("scream", 2)
             local screamTable = self.SoundsScreamDown
             local pitchCorrection = 0
             if math.random(0, 1) == 1 then screamTable = self.SoundsScreamShort end
@@ -186,6 +187,16 @@ if SERVER then -- [[ SERVER SECTION ]] --
             end
             return
         end
+    end
+
+    function ENT:DBD_RevealKillerAura(auraType, duration)
+        duration = duration or 5
+        local endTime = CurTime() + duration
+        local currentEnd = self:GetNWFloat("DBD_KillerAuraEnd", 0)
+
+        if currentEnd > endTime then endTime = currentEnd end
+        self:SetNWString("DBD_KillerAuraType", auraType)
+        self:SetNWFloat("DBD_KillerAuraEnd", endTime)
     end
 
     --[[    Setting Custom Stats    ]]

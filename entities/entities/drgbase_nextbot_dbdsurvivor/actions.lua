@@ -185,6 +185,7 @@ if SERVER then -- [[ SERVER SECTION ]] --
                     self.VaultMomentum = true
                     self:EffortLightSound()
                     self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
+                    self:DBD_RevealKillerAura("fastvault", 2)
                     self:RemoveAllGestures()
                     self:Custom_PlaySequence("VaultFast", 1, 2)
                 end
