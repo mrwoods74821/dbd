@@ -65,6 +65,8 @@ ENT.PowerCD = 0
 ENT.ChainsawCD = 0
 ENT.RevTimeAdd = 3
 ENT.RevTime = 0
+ENT.RevFraction = 0
+ENT.RevDrainMultiplier = 0.2
 ENT.MoveLimitCD = 0
 ENT.ChainsawDamageCD = 0
 ENT.MoveCancelCD = 0
@@ -721,10 +723,14 @@ function ENT:DBD_PersonalNV()
 	self:SetNW2Bool('DBDNB_PerformingMori',self.PerformingMori) 
 
 	--------------- chainsaw bar value ------------------------
-	local revFraction = 0
+	local revFraction = self.RevFraction or 0
 	if self.Revving then
 		local revRemaining = math.max(0, self.RevTime - CurTime())
 		revFraction = (self.RevTimeAdd > 0) and math.Clamp(1 - revRemaining / self.RevTimeAdd, 0, 1) or 0
+		self.RevFraction = revFraction
+	elseif not self.Sprinting then
+		self.RevFraction = math.Approach(self.RevFraction or 0, 0, FrameTime() * self.RevDrainMultiplier / math.max(self.RevTimeAdd, 0.001))
+		revFraction = self.RevFraction
 	end
 
 	self:SetNWBool('DBDHillbilly_Revving',self.Revving)
@@ -1341,9 +1347,10 @@ end
 ------------------------------------------------
 function ENT:RevChainsaw() 
 	self.ChainsawRevCharges = 100
-	self.RevTime = CurTime() + self.RevTimeAdd
-	self.PowerCD = CurTime() + self.RevTimeAdd + 0.5
-	self.DoorCheckCD = CurTime() + self.RevTimeAdd + 0.5
+	local remaining = self.RevTimeAdd * (1 - math.Clamp(self.RevFraction or 0, 0, 1))
+	self.RevTime = CurTime() + remaining
+	self.PowerCD = CurTime() + remaining + 0.5
+	self.DoorCheckCD = CurTime() + remaining + 0.5
 	self.CanMelee = false
 	self.Revving = true
 	self.BloodLustLevel = 0
@@ -1393,6 +1400,7 @@ function ENT:DoChainsawSprint()
 	self:SetDeceleration(self.Deceleration)
 	self.Sprinting = true
 	self.Revving = false
+	self.RevFraction = 0
 	self.LimitMovement = true
 	self:RemoveGesture(ACT_SPECIAL_ATTACK1)
 	self.RunAnimation = ACT_RUN_AIM

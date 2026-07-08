@@ -48,6 +48,9 @@ ENT.CloakDistance = 1000
 
 ENT.CloakTime = 0
 ENT.UnCloakTime = 0
+ENT.CloakFraction = 0
+ENT.UncloakFraction = 0
+ENT.CloakDrainMultiplier = 0.2
 
 -- Wipe Options --
 ENT.WipeLimit = true
@@ -671,16 +674,24 @@ function ENT:DBD_PersonalNV()
 	self:SetNWBool('DBDWraith_Cloaked',self.Cloaked)
 
 	--------------- cloak bar values ------------------------
-	local cloakFraction = 0
+	local cloakFraction = self.CloakFraction or 0
 	if self.IsCloaking then
 		local cloakRemaining = math.max(0, self.CloakTime - CurTime())
 		cloakFraction = (self.CloakTime > 0) and math.Clamp(1 - cloakRemaining / 1.3, 0, 1) or 0
+		self.CloakFraction = cloakFraction
+	elseif not self.Cloaked then
+		self.CloakFraction = math.Approach(self.CloakFraction or 0, 0, FrameTime() * self.CloakDrainMultiplier / 1.3)
+		cloakFraction = self.CloakFraction
 	end
 
-	local uncloakFraction = 0
+	local uncloakFraction = self.UncloakFraction or 0
 	if self.IsUnCloaking then
 		local uncloakRemaining = math.max(0, self.UnCloakTime - CurTime())
 		uncloakFraction = (self.UnCloakTime > 0) and math.Clamp(1 - uncloakRemaining / 2.5, 0, 1) or 0
+		self.UncloakFraction = uncloakFraction
+	elseif self.Cloaked then
+		self.UncloakFraction = math.Approach(self.UncloakFraction or 0, 0, FrameTime() * self.CloakDrainMultiplier / 2.5)
+		uncloakFraction = self.UncloakFraction
 	end
 
 	self:SetNWBool('DBDWraith_Cloaking',self.IsCloaking)
@@ -882,7 +893,7 @@ function ENT:StartCloakCode()
 	self:SetBodygroup(2,1)
 	self:AddGesture(ACT_SPECIAL_ATTACK1)
 	self:PlayFPVGesture(ACT_SPECIAL_ATTACK1)
-	self.CloakTime = CurTime() + 1.3
+	self.CloakTime = CurTime() + 1.3 * (1 - math.Clamp(self.CloakFraction or 0, 0, 1))
 	self.DoorCheckCD = CurTime() + 6
 	end
 end
@@ -892,6 +903,7 @@ function ENT:FinishCloakCode()
 	self:SetNWBool('DBD_Undetectable',true)
 	self.Cloaked = true
 	self.IsCloaking = false
+	self.CloakFraction = 0
 	self:DrawShadow(false)
 	self.WeaponEnt:DrawShadow(false)
 	self:EmitSound("dbd/wraith/whoosh"..math.random(1,3)..".mp3",100,100)
@@ -924,7 +936,7 @@ function ENT:StartUnCloakCode()
 	self.RunAnimRate = 0.35
 	self.RunSpeed = self.DefaultRunSpeed*self.UncloakSpeedDecreaseMulti
 	self.WalkSpeed = self.DefaultRunSpeed*self.UncloakSpeedDecreaseMulti
-	self.UnCloakTime = CurTime() + 2.5
+	self.UnCloakTime = CurTime() + 2.5 * (1 - math.Clamp(self.UncloakFraction or 0, 0, 1))
 end
 ------------------------------------------------   
 function ENT:FinishUnCloakCode()
@@ -934,6 +946,7 @@ function ENT:FinishUnCloakCode()
 	self:RemoveFPVGesture(ACT_SPECIAL_ATTACK2)
 	self.Cloaked = false
 	self.IsUnCloaking = false
+	self.UncloakFraction = 0
 	self.CanMelee = true
 	self.IsBoosted = true
 	self.CanBloodLust = true

@@ -133,6 +133,8 @@ ENT.Phasing = false
 ENT.PhaseFindEnemiesThroughWalls = false
 
 ENT.ChargingPhase = false
+ENT.PhaseChargeFraction = 0
+ENT.PhaseChargeDrainMultiplier = 0.2
 ENT.ButtonCD = 0
 ENT.PCT = 0
 ENT.PCD = 0
@@ -664,7 +666,13 @@ function ENT:DBDNetworkValues()
 	self:SetNWBool('DBDSpirit_Phasing',self.Phasing)
 	self:SetNWBool('DBDSpirit_Charging',self.ChargingPhase)
 	self:SetNWInt('DBDSpirit_MaxChargeTime',1.5)
-	self:SetNWInt('DBDSpirit_ChargeDur',math.Round(self.PCD-CurTime(),1))
+	if self.ChargingPhase then
+		local chargeRemaining = math.max(0,self.PCD-CurTime())
+		self.PhaseChargeFraction = math.Clamp(1 - chargeRemaining / 1.5, 0, 1)
+	else
+		self.PhaseChargeFraction = math.Approach(self.PhaseChargeFraction or 0, 0, FrameTime() * self.PhaseChargeDrainMultiplier / 1.5)
+	end
+	self:SetNWInt('DBDSpirit_ChargeDur',math.Round((1 - (self.PhaseChargeFraction or 0)) * 1.5,1))
 	self:SetNWInt('DBDSpirit_DispCD',self.DisplayCD)
 	----------- Phase Cooldown --------------
 	if CurTime() < self.PhaseCD then
@@ -847,7 +855,7 @@ function ENT:PossessorPhase()
 	if !self.IsKicking and self.ChargingPhase == false and self.HasPower == true and !self:IsMeleeBusy() and ply:KeyDown(IN_ATTACK2) and CurTime() > self.ButtonCD and CurTime() > self.PhaseCD and self.Phasing == false  then
 	self.ButtonCD = CurTime() + 0.5
 	self.ChargingPhase = true
-	self.PCD = CurTime() + 1.5
+	self.PCD = CurTime() + 1.5 * (1 - math.Clamp(self.PhaseChargeFraction or 0, 0, 1))
 	self.DisplayCD = CurTime() + 0.5
 	end
 	
@@ -859,6 +867,7 @@ function ENT:PossessorPhase()
 		elseif CurTime() > self.PCD then
 		self.ChargingPhase = false
 		self.DisplayCD = CurTime() + 0.4
+		self.PhaseChargeFraction = 0
 		self.PCD = CurTime() + 1
 		self:StartPhaseCode()
 		end

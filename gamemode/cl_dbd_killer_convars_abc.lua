@@ -1117,9 +1117,7 @@ hook.Add( "HUDPaint", "DBDCannibal_PossessorPowerStuff", function()
 	cscharges = DBD_SmoothedProgress("cannibal_charges", cscharges/maxcscharges)
 
 	local revving = bot:GetNWBool('DBDCannibal_Revving',false)
-	local chargetime = bot:GetNWInt('DBDCannibal_ChargeCD',0)*1000
-	local maxcharges = bot:GetNWInt('DBDCannibal_MaxChargeCD',3)*3
-	local chargevalue = math.Clamp((maxcharges > 0) and (1 - chargetime / maxcharges) or 0, 0, 1)
+	local chargevalue = bot:GetNWFloat('DBDCannibal_RevFraction',0)
 	chargevalue = DBD_ChargeProgress("cannibal_rev", revving == true, chargevalue)
 	
 	------------------- Power Icon ----------------------------------------------

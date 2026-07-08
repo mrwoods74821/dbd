@@ -155,6 +155,8 @@ ENT.ChainsawSpeedMulti = 1.25
 
 ENT.ChainsawChargeTime = 3
 ENT.CSChargeCD = 0
+ENT.ChainsawRevFraction = 0
+ENT.ChainsawRevDrainMultiplier = 0.2
 
 ENT.Accelerate = true
 ENT.AccCD = 0
@@ -730,10 +732,15 @@ function ENT:DBDNetwork_Values()
 	self:SetNWInt('DBDCannibal_MaxChargeCD',self.ChainsawChargeTime)
 	if CurTime() < self.CSChargeCD then
 	local cd = self.CSChargeCD-CurTime()
+	self.ChainsawRevFraction = (self.ChainsawChargeTime > 0) and math.Clamp(1 - cd / self.ChainsawChargeTime, 0, 1) or 0
 	self:SetNWInt('DBDCannibal_ChargeCD',cd)
 	else
+	if not self.Sweeping then
+	self.ChainsawRevFraction = math.Approach(self.ChainsawRevFraction or 0, 0, FrameTime() * self.ChainsawRevDrainMultiplier / math.max(self.ChainsawChargeTime, 0.001))
+	end
 	self:SetNWInt('DBDCannibal_ChargeCD',0)
 	end
+	self:SetNWFloat('DBDCannibal_RevFraction',self.ChainsawRevFraction or 0)
 	
 	
 	
@@ -1079,7 +1086,7 @@ function ENT:ChargeChainsaw()
 	self:AddGesture(ACT_SPECIAL_ATTACK1,false)
 	self.RunAnimation = ACT_RUN_AIM
 	self.WalkAnimation = ACT_RUN_AIM
-	self.CSChargeCD = CurTime() + self.ChainsawChargeTime
+	self.CSChargeCD = CurTime() + self.ChainsawChargeTime * (1 - math.Clamp(self.ChainsawRevFraction or 0, 0, 1))
 	self.RunSpeed = self.DefaultRunSpeed*self.RevSpeedMulti + self.BloodlustSpeedAdd*self.BloodLustLevel
 	self.WalkSpeed = self.DefaultRunSpeed*self.RevSpeedMulti + self.BloodlustSpeedAdd*self.BloodLustLevel
 end
@@ -1091,6 +1098,7 @@ function ENT:DoChainsawSweep()
 	self.ChainsawDrainCD = CurTime() + self.ChainsawDrainRate*0.5
 	self.Sweeping = true
 	self.Charging = false
+	self.ChainsawRevFraction = 0
 	self.BloodLustLevel = 0
 	self:RemoveGesture(ACT_SPECIAL_ATTACK1)
 	self:AddGesture(ACT_GESTURE_RANGE_ATTACK1,false)

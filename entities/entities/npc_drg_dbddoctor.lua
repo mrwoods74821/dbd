@@ -129,6 +129,7 @@ ENT.ShouldRenderIcon = true
 ENT.ShockCD = 0
 ENT.TherapyChargeCD = 0
 ENT.TherapyChargeTime = 1.5
+ENT.TherapyFraction = 0
 ENT.DoTherapyDist = 330
 ENT.TherapyDamage = 15
 ENT.TherapyCharges = 0
@@ -141,6 +142,8 @@ ENT.BlastCD = 0
 ENT.DoBlastGestureCD = 0
 ENT.BlastCDAdd = 45
 ENT.BlastTime = 2.5
+ENT.BlastFraction = 0
+ENT.ShockDrainMultiplier = 0.2
 ENT.BlastDamageCD = 0
 ENT.BlastMoveMulti = 0.25
 ENT.BlastRadius = 3000
@@ -717,14 +720,22 @@ function ENT:DBDNetwork_Values()
 	if self.ChargingTherapy == true then
 	local therRemaining = math.max(0, self.TherapyChargeCD - CurTime())
 	local therFraction = (self.TherapyChargeTime > 0) and math.Clamp(1 - therRemaining / self.TherapyChargeTime, 0, 1) or 0
+	self.TherapyFraction = therFraction
 	self:SetNWFloat('DBDDoctor_TherapyFraction',therFraction)
+	else
+	self.TherapyFraction = math.Approach(self.TherapyFraction or 0, 0, FrameTime() * self.ShockDrainMultiplier / math.max(self.TherapyChargeTime, 0.001))
+	self:SetNWFloat('DBDDoctor_TherapyFraction',self.TherapyFraction)
 	end
 
 	--------------- Blast Charge Time ----------
 	if self.ChargingBlast == true then
 	local blastRemaining = math.max(0, self.BlastDamageCD - CurTime())
 	local blastFraction = (self.BlastTime > 0) and math.Clamp(1 - blastRemaining / self.BlastTime, 0, 1) or 0
+	self.BlastFraction = blastFraction
 	self:SetNWFloat('DBDDoctor_BlastFraction',blastFraction)
+	else
+	self.BlastFraction = math.Approach(self.BlastFraction or 0, 0, FrameTime() * self.ShockDrainMultiplier / math.max(self.BlastTime, 0.001))
+	self:SetNWFloat('DBDDoctor_BlastFraction',self.BlastFraction)
 	end
 	
 	
@@ -947,8 +958,9 @@ function ENT:PrepareStaticBlast()
 end
 ------------------------------------------------
 function ENT:StartBlastCharge()
-	self.BlastDamageCD = CurTime() + self.BlastTime
-	self.OpenCD = CurTime() + self.BlastTime + 0.5
+	local remaining = self.BlastTime * (1 - math.Clamp(self.BlastFraction or 0, 0, 1))
+	self.BlastDamageCD = CurTime() + remaining
+	self.OpenCD = CurTime() + remaining + 0.5
 	self.CanMelee = false
 	self.ChargingBlast = true
 	self.DoBlastGestureCD = CurTime() + 0.75
@@ -1413,8 +1425,9 @@ function ENT:PrepareShockTherapy()
 end
 ------------------------------------------------   
 function ENT:ChargeTherapy() 
-	self.TherapyChargeCD = CurTime() + self.TherapyChargeTime
-	self.DisplayCD = CurTime() + self.TherapyChargeTime + 0.5
+	local remaining = self.TherapyChargeTime * (1 - math.Clamp(self.TherapyFraction or 0, 0, 1))
+	self.TherapyChargeCD = CurTime() + remaining
+	self.DisplayCD = CurTime() + remaining + 0.5
 	self.TherapyCharges = 100
 	self.CanMelee = false
 	self.ChargingTherapy = true
@@ -1465,6 +1478,8 @@ function ENT:AIDoTherapyAttack()
 end
 ------------------------------------------------   
 function ENT:EndShockAttack()
+	local therapyCommitted = self.ChargingTherapy and CurTime() >= self.TherapyChargeCD
+	local blastCommitted = self.ChargingBlast and CurTime() >= self.BlastDamageCD
 	self.DisplayCD = CurTime() + 0.6
 	self.BloodLustLevel = 0
 	self.BloodLustCD = CurTime() + self.BloodlustTime + 3
@@ -1473,6 +1488,8 @@ function ENT:EndShockAttack()
 	self.CanMelee = true
 	self.ChargingTherapy = false
 	self.ChargingBlast = false
+	if therapyCommitted then self.TherapyFraction = 0 end
+	if blastCommitted then self.BlastFraction = 0 end
 	self:RemoveGesture(ACT_GESTURE_RANGE_ATTACK1)
 	self:RemoveGesture(ACT_SIGNAL1)
 	self.RunAnimation = ACT_RUN

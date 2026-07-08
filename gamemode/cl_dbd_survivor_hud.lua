@@ -114,7 +114,6 @@ local PROGRESS_SMOOTH_RATE = 8    -- higher = snappier catch-up
 local PROGRESS_SESSION_GAP = 0.2  -- seconds a bar can be hidden before the
                                   -- next draw is treated as a new session
 local CHARGE_FALLBACK_RATE = 1
-local CHARGE_DRAIN_MULTIPLIER = 0.2
 
 -- Returns a smoothed progress value for `key`, animating toward `target`.
 -- Must be called every frame the bar is drawn.
@@ -148,9 +147,8 @@ end
 -- can smooth their own continuous-fill power/charge bars the same way.
 DBD_SmoothedProgress = SmoothedProgress
 
--- Ability charge bars smooth toward their actual networked charge while active,
--- and drain slower after a cancelled charge. If the ability committed, hide
--- instead of visibly draining the completed bar.
+-- Ability charge bars smooth toward their actual networked charge value. The
+-- entity owns real fill/drain rates; the HUD only smooths presentation.
 local function ChargeProgress(key, active, targetFraction, committed, fallbackRate)
 	local now = CurTime()
 	local entry = chargeProgress[key]
@@ -187,12 +185,16 @@ local function ChargeProgress(key, active, targetFraction, committed, fallbackRa
 		entry.active = false
 		entry.lastFraction = nil
 		entry.lastActiveSeen = nil
-		entry.displayed = math.Approach(entry.displayed or 0, 0, (entry.fillRate or fallbackRate) * CHARGE_DRAIN_MULTIPLIER * FrameTime())
-		if entry.displayed <= 0.001 then entry.displayed = 0 end
 	end
 
+	if committed or entry.wasFull then targetFraction = 0 end
+
+	local t = math.Clamp(FrameTime() * PROGRESS_SMOOTH_RATE, 0, 1)
+	entry.displayed = Lerp(t, entry.displayed or 0, targetFraction)
+	if active and entry.displayed > targetFraction then entry.displayed = targetFraction end
+	if entry.displayed <= 0.001 then entry.displayed = 0 end
 	entry.lastSeen = now
-	return entry.displayed, active or entry.displayed > 0
+	return entry.displayed, active or targetFraction > 0 or entry.displayed > 0
 end
 
 DBD_ChargeProgress = ChargeProgress

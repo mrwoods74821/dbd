@@ -142,6 +142,8 @@ ENT.AIManifestCD = 0
 ENT.ManifestCDAdd = 2
 ENT.ManifestChargeCD = 0
 ENT.ManifestChargeTime = 0
+ENT.ManifestChargeFraction = 0
+ENT.ManifestChargeDrainMultiplier = 0.2
 ENT.RandomFadeCD = 0
 ENT.PatrolManifestCD = 0
 ENT.CloseRangeCD = 0
@@ -678,7 +680,14 @@ function ENT:DBDNetworkValues()
 	self:SetNWBool('DBDOnryo_Demanifested',self.Demanifested)
 	
 	--------------- cloak bar values ------------------------
-	local chargetime =   math.Round(self.ManifestChargeTime-CurTime(),1)
+	local chargeDur = self:GetNWInt('DBDOnryo_ChargeDur',1)
+	if self.Charging then
+		local remaining = math.max(0,self.ManifestChargeTime-CurTime())
+		self.ManifestChargeFraction = (chargeDur > 0) and math.Clamp(1 - remaining / chargeDur, 0, 1) or 0
+	else
+		self.ManifestChargeFraction = math.Approach(self.ManifestChargeFraction or 0, 0, FrameTime() * self.ManifestChargeDrainMultiplier / math.max(chargeDur, 0.001))
+	end
+	local chargetime = math.Round((self.ManifestChargeFraction or 0) * chargeDur,1)
 	self:SetNWBool('DBDOnryo_Charging',self.Charging)
 	self:SetNWInt('DBDOnryo_ChargeTime',chargetime)
 	self:SetNWInt('DBDOnryo_DispCD',self.DisplayCD)
@@ -1106,6 +1115,7 @@ function ENT:Demanifest()
 	self:SetRenderMode(RENDERMODE_TRANSTEXTURE)
 	self:SetColor(Color(col.r,col.g,col.b,75))
 	self.Charging = false
+	self.ManifestChargeFraction = 0
 	self.ManifestCD = CurTime() + 1
 	self.TeleportCD = CurTime() + self.TeleportCDAdd
 	self.AIManifestCD = CurTime() + math.random(1,2)
@@ -1282,7 +1292,7 @@ function ENT:ChargeManifest()
 	self.ManifestCD = CurTime() + duration + 0.5
 	self.DisplayCD = CurTime() + duration + 0.5
 	self.MeleeCD = CurTime() + duration
-	self.ManifestChargeTime = CurTime() + duration
+	self.ManifestChargeTime = CurTime() + duration * (1 - math.Clamp(self.ManifestChargeFraction or 0, 0, 1))
 	self:SetNWInt('DBDOnryo_ChargeDur',duration)
 	self:SetNWInt('DBDOnryo_ManifestTime',duration + 0.15)
 	self:PlaySequence("ManifestGesture",1)
@@ -1293,6 +1303,7 @@ function ENT:FinishManifest()
 	self.ManifestChargeCD = CurTime() + 1
 	
 	self.Charging = false
+	self.ManifestChargeFraction = 0
 	self.ManifestCD = CurTime() + self.ManifestCDAdd
 	
 	

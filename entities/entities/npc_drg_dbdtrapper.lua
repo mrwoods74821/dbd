@@ -24,6 +24,8 @@ ENT.OGFOV = 75
 -- Power --
 ENT.PlacingTrap = false
 ENT.TrapBarProg = 0
+ENT.TrapSetFraction = 0
+ENT.TrapSetDrainMultiplier = 0.2
 ENT.DisplayCD = 0
 ENT.PickUpCD = 0
 ENT.AITrapChanceDelay = 0
@@ -699,10 +701,14 @@ function ENT:DBD_PersonalNV()
 
 	-------------- Trap Set Bar ---------
 
-	local trapFraction = 0
+	local trapFraction = self.TrapSetFraction or 0
 	if self.PlacingTrap then
 		local trapRemaining = math.max(0, self.TrapBarProg - CurTime())
 		trapFraction = (self.TrapBarProg > 0) and math.Clamp(1 - trapRemaining / 2.8, 0, 1) or 0
+		self.TrapSetFraction = trapFraction
+	else
+		self.TrapSetFraction = math.Approach(self.TrapSetFraction or 0, 0, FrameTime() * self.TrapSetDrainMultiplier / 2.8)
+		trapFraction = self.TrapSetFraction
 	end
 	self:SetNWFloat('DBDTrapper_SetFraction',trapFraction)
 
@@ -905,16 +911,18 @@ function ENT:PlaceBearTrapCode()
 	if CurTime() > self.TrapPlaceCD then
 	self.PickUpCD = CurTime() + 3
 	self.PlacingTrap = true
-	self.TrapBarProg = CurTime() + 2.8
-	self.MeleeCD = CurTime() + 2.8
-	self.DoorCheckCD = CurTime() + 2.8
+	local remaining = 2.8 * (1 - math.Clamp(self.TrapSetFraction or 0, 0, 1))
+	self.TrapBarProg = CurTime() + remaining
+	self.MeleeCD = CurTime() + remaining
+	self.DoorCheckCD = CurTime() + remaining
 	self:Custom_PlaySequence("Settrap",0.7)	
 	local dur = self:SequenceDuration("Settrap")
 	self:DBDFPV_ForcePlayerLook(2.6,true,true)
 	self.DisplayCD = CurTime() + 3
 	
-	timer.Simple(2.8,function() if IsValid(self) then 
-		self.PlacingTrap = false 
+	timer.Simple(remaining,function() if IsValid(self) then
+		self.PlacingTrap = false
+		self.TrapSetFraction = 0
 		self.WalkSpeed = self.WalkSpeed + self.PlaceHasteSpeed
 		self.RunSpeed = self.RunSpeed + self.PlaceHasteSpeed
 		self.CurrentRunSpeed = self.RunSpeed + self.PlaceHasteSpeed
@@ -1269,4 +1277,4 @@ end
 end
 -- DO NOT TOUCH --
 AddCSLuaFile()
-DrGBase.AddNextbot(ENT)
+DrGBase.AddNextbot(ENT)
