@@ -307,8 +307,11 @@ hook.Add("StartCommand", "DBD_InputFilter", function(ply, cmd)
         ply:SetEyeAngles(possessedNpc.DBD_LockerFreezeAng)
     end
 
-    -- Freeze camera during melee attacks so the FPV stays aligned.
-    if IsValid(possessedNpc) and possessedNpc:IsPossessed() and possessedNpc.IsMeleeAttacking and possessedNpc.IsMeleeAttacking == true then
+    -- Freeze camera during melee attacks and the follow-through wipe so the
+    -- FPV body/head animation stays aligned. FPV-enabled killers get an
+    -- additional animation-driven lock via DBDFPV_ForcePlayerLook; this is a
+    -- fallback for non-FPV killers and for when FPV is disabled.
+    if IsValid(possessedNpc) and possessedNpc:IsPossessed() and (possessedNpc.IsMeleeAttacking or possessedNpc.IsWiping) then
         if not possessedNpc.DBD_MeleeFreezeAng then
             possessedNpc.DBD_MeleeFreezeAng = ply:EyeAngles()
         end

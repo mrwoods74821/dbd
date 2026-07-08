@@ -1483,6 +1483,7 @@ function ENT:DoMeleeDamageCode(v)
 	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
 	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
 	self:EndMeleeAttack()
+	self:DBDFPV_ForcePlayerLook(cds, true, true)
 	self:Custom_PlaySequence("Hit",1)
 	self:PlayFPVGesture(self.WipeGest)
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
