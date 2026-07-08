@@ -22,9 +22,13 @@ function GM:CreateTeams()
     team.SetUp(TEAM_SPECTATOR, "Spectators", Color(150, 150, 150), true)
 end
 
--- TESTING: only Hillbilly is selectable as killer.
 GM.DBD_Killers = {
+    "npc_drg_dbdtrapper",
     "npc_drg_dbdhillbilly",
+    "npc_drg_dbdwraith",
+    "npc_drg_dbdnurse",
+    "npc_drg_dbdhuntress",
+    "npc_drg_dbddoctor",
 }
 
 GM.DBD_Survivors = {

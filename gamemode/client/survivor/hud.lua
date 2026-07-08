@@ -1123,15 +1123,6 @@ timer.Simple(0.25, function()
 		render.SuppressEngineLighting(true)
 		render.ModelMaterialOverride(aura_mat)
 
-		-- Hatch ESP: always draw the hatch model through walls.
-		local hatch = ents.FindByClass("dbd_hatch")[1]
-		if IsValid(hatch) then
-			render.SetLightingMode(2)
-			render.SetBlend(0.85)
-			render.SetColorModulation(1, 1, 1)
-			hatch:DrawModel()
-		end
-	
 		if not isSurvivor or DBD_SVR_CVAR_AURA_MODE:GetInt() == 0 then
 			render.SetLightingMode(0)
 			render.SetColorModulation(1, 1, 1)
