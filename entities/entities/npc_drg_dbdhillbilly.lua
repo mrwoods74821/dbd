@@ -89,6 +89,7 @@ ENT.ChainsawSound = nil
 ENT.ChainsawLayerSound = nil
 ENT.ChainsawLayerSounds = nil
 ENT.ChainsawLayerIndex = 0
+ENT.ChainsawRevSound = nil
 
 ENT.CSCooldownAmount = 5
 
@@ -1097,9 +1098,13 @@ function ENT:ChainsawSoundCode()
 				if sound and sound:IsPlaying() then sound:Stop() end
 			end
 		end
+		if self.ChainsawRevSound and self.ChainsawRevSound:IsPlaying() then
+			self.ChainsawRevSound:Stop()
+		end
 		self.ChainsawSound = nil
 		self.ChainsawLayerSound = nil
 		self.ChainsawLayerSounds = nil
+		self.ChainsawRevSound = nil
 		return
 	end
 
@@ -1263,9 +1268,13 @@ function ENT:ChainsawEndCode()
 			if sound and sound:IsPlaying() then sound:Stop() end
 		end
 	end
+	if self.ChainsawRevSound and self.ChainsawRevSound:IsPlaying() then
+		self.ChainsawRevSound:Stop()
+	end
 	self.ChainsawSound = nil
 	self.ChainsawLayerSound = nil
 	self.ChainsawLayerSounds = nil
+	self.ChainsawRevSound = nil
 	timer.Simple(1,function() if IsValid(self) then self.Acceleration = 2500 end end)
 	self.RunAnimRate = 1
 	self.WalkAnimRate = 1
@@ -1314,7 +1323,16 @@ function ENT:RevChainsaw()
 	self.WalkSpeed = self.DefaultRunSpeed*self.RevSpeedMulti
 	self.ChainsawEnt:ResetSequence(2)
 	self.ChainsawEnt:SetSequence(2)
-	self:EmitSound("dbd/hillbilly/rev"..math.random(1,4)..".mp3",80,math.random(95,105))
+	if self.ChainsawRevSound and self.ChainsawRevSound:IsPlaying() then
+		self.ChainsawRevSound:Stop()
+	end
+	local filter = RecipientFilter()
+	filter:AddAllPlayers()
+	self.ChainsawRevSound = CreateSound(self,"dbd/hillbilly/rev"..math.random(1,4)..".mp3",filter)
+	if self.ChainsawRevSound then
+		self.ChainsawRevSound:SetSoundLevel(80)
+		self.ChainsawRevSound:PlayEx(1,math.random(95,105))
+	end
 	self.ChainsawSoundCD = CurTime() + 0.5
 end
 ------------------------------------------------   
@@ -1622,6 +1640,7 @@ function ENT:OnRemove()
 	self:StopCustomSounds()
 	self:Custom_StopSound(self.ChainsawSound)
 	self:Custom_StopSound(self.ChainsawLayerSound)
+	self:Custom_StopSound(self.ChainsawRevSound)
 	if self.ChainsawLayerSounds then
 		for _, sound in pairs(self.ChainsawLayerSounds) do
 			self:Custom_StopSound(sound)
