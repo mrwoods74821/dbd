@@ -4275,8 +4275,15 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 	
 	------------------- Button Binding ----------------------------------------------
 	
-	if CurTime() > dispcd and bot:GetNWInt('DBDWraith_CloakCD',0) == 0 then
-		if bot:GetNWBool('DBDWraith_Cloaked',false) == true then
+	local cloaking = bot:GetNWBool('DBDWraith_Cloaking',false)
+	local uncloaking = bot:GetNWBool('DBDWraith_Uncloaking',false)
+	local cloaked = bot:GetNWBool('DBDWraith_Cloaked',false)
+
+	-- Only show the Cloak/Uncloak prompt when the power is available and we are
+	-- not currently in the cloak/uncoak transition. This keeps the prompt from
+	-- overlapping the charge bar and matches Spirit/Doctor behavior.
+	if CurTime() > dispcd and bot:GetNWInt('DBDWraith_CloakCD',0) == 0 and not cloaking and not uncloaking then
+		if cloaked == true then
 			DBD_DrawInputPrompt("+attack2", "Uncloak", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 		else
 			DBD_DrawInputPrompt("+attack2", "Cloak", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
@@ -4284,12 +4291,6 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 	end
 
 	-------------------- Cloak Bar ---------------------------------------------
-
-
-
-	local cloaking = bot:GetNWBool('DBDWraith_Cloaking',false)
-	local uncloaking = bot:GetNWBool('DBDWraith_Uncloaking',false)
-	local cloaked = bot:GetNWBool('DBDWraith_Cloaked',false)
 	local cloakvalue, cloakvisible = DBD_ChargeProgress("wraith_cloak", cloaking == true, cloakFraction, cloaked == true)
 	local uncloakvalue, uncloakvisible = DBD_ChargeProgress("wraith_uncloak", uncloaking == true, uncloakFraction, cloaked == false)
 	local showCloakBar = cloakvisible or uncloakvisible
