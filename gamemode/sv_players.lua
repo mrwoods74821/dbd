@@ -135,39 +135,7 @@ function DBD_LockPossession(npc)
         -- Allow game-managed exits (escape, death cleanup) to force dispossess.
         return DBD_STATE ~= ROUND_ACTIVE or self.DBD_ForceDispossess
     end
-
-    npc.PossessionControls = function(self, forward, backward, right, left, moveDir)
-        self:PossessionFaceForward()
-        if not moveDir:IsZero() then
-            local target = self:GetPos() + moveDir * 10000
-            self:Approach(target, 1)
-        end
-    end
-
-    local origHandle = npc._HandlePossession
-    npc._HandlePossession = function(self, cor)
-        local saved
-        if cor and self.PossessionMovement == POSSESSION_MOVE_8DIR then
-            saved = self.PossessionMovement
-            self.PossessionMovement = POSSESSION_MOVE_CUSTOM
-        end
-        origHandle(self, cor)
-        if saved then
-            self.PossessionMovement = saved
-        end
-    end
 end
-
-hook.Add("Think", "DBD_PossessedNPCFacing", function()
-    for _, ply in ipairs(player.GetAll()) do
-        if ply.DrG_IsPossessing and ply:DrG_IsPossessing() then
-            local npc = ply:DrG_Possessing()
-            if IsValid(npc) and npc:GetNWBool("DBD_IsNextbot", false) and npc.PossessionFaceForward then
-                npc:PossessionFaceForward()
-            end
-        end
-    end
-end)
 
 function DBD_AssignPlayerToNPC(ply, npc)
     if not IsValid(ply) or not IsValid(npc) then return false end
