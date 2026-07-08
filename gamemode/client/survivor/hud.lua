@@ -844,7 +844,10 @@ hook.Add("PostDrawHUD", "DBD_DrawInputPromptRows", function()
 			drawX = math.Clamp(row.x - rowW / 2, 24, ScrW() - rowW - 24)
 		end
 		for _, prompt in ipairs(row.prompts) do
-			DBD_DrawInputPromptNow(prompt, drawX, row.y)
+			-- Draw each prompt at its own intended Y so adding/removing other
+			-- prompts in the same row group cannot pull it up or down.
+			-- The row still handles horizontal centering/spacing.
+			DBD_DrawInputPromptNow(prompt, drawX, prompt.y)
 			drawX = drawX + prompt.w + spacing
 		end
 	end
