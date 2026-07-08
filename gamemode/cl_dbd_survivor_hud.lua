@@ -164,6 +164,7 @@ local function ChargeProgress(key, active, targetFraction, committed, fallbackRa
 	end
 	committed = committed == true
 	fallbackRate = fallbackRate or CHARGE_FALLBACK_RATE
+	local hideNow = committed or (not active and entry.wasFull)
 
 	if active then
 		if entry.lastFraction and entry.lastActiveSeen and now > entry.lastActiveSeen then
@@ -178,7 +179,7 @@ local function ChargeProgress(key, active, targetFraction, committed, fallbackRa
 		entry.wasFull = targetFraction >= 0.995
 		entry.active = true
 	else
-		if committed or entry.wasFull then
+		if hideNow then
 			entry.displayed = 0
 			entry.wasFull = false
 		end
@@ -187,14 +188,14 @@ local function ChargeProgress(key, active, targetFraction, committed, fallbackRa
 		entry.lastActiveSeen = nil
 	end
 
-	if committed or entry.wasFull then targetFraction = 0 end
+	if hideNow then targetFraction = 0 end
 
 	local t = math.Clamp(FrameTime() * PROGRESS_SMOOTH_RATE, 0, 1)
 	entry.displayed = Lerp(t, entry.displayed or 0, targetFraction)
 	if active and entry.displayed > targetFraction then entry.displayed = targetFraction end
 	if entry.displayed <= 0.001 then entry.displayed = 0 end
 	entry.lastSeen = now
-	return entry.displayed, active or targetFraction > 0 or entry.displayed > 0
+	return entry.displayed, (not hideNow) and (active or targetFraction > 0 or entry.displayed > 0)
 end
 
 DBD_ChargeProgress = ChargeProgress
