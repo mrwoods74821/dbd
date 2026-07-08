@@ -166,6 +166,10 @@ function ENT:DBDFPV_ForcePlayerLook(dur,useview,usepos,cusang)
 		cusv:SetOwner(self) 
 		cusv:SetModelScale(0,0)
 		self:SetNWEntity('DBDNB_CusViewEnt',cusv)
+		-- Snap the anchor to the FPV model's CamDetails attachment so the
+		-- camera rides the first-person viewmodel instead of the main model's
+		-- jittery head bone during forced-look animations.
+		self:DBDFPV_CusViewPos()
 		end
 
 		if useview then
@@ -247,9 +251,17 @@ end
 function ENT:GetPossessorPos(tr) 
 	local pcam = self:GetNWEntity('DBDKiller_ViewCam',nil)
 	local viewent = self:GetNW2Entity('DBDOffice_ViewEnt',nil)
+	local cusview = self:GetNWEntity('DBDNB_CusViewEnt',nil)
 
 	if IsValid(pcam) then ----- if the killers Viewcam is active then use the viewcam
 	return pcam:GetPos(),pcam:GetAngles()
+	end
+
+	-- When a forced-look anchor is active, use the FPV model's camera
+	-- attachment position directly instead of tracing from the main model.
+	-- This avoids the main model's jittery head bone during hit/wipe.
+	if IsValid(cusview) then
+	return cusview:GetPos(), self:GetPossessor():EyeAngles()
 	end
 
 	if !IsValid(pcam) then ------- if not then do regular view
@@ -1147,6 +1159,7 @@ function ENT:DoMeleeDamageCode(v)
 	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
 	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
 	self:EndMeleeAttack()
+	self:DBDFPV_ForcePlayerLook(cds, true, true)
 	self:Custom_PlaySequence("Hit",1)
 	self:PlayFPVGesture(self.WipeGest)
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
@@ -1231,6 +1244,7 @@ end
 ------------------------------------------------   
 function ENT:CustomThinkFuncs()
 	self:DBDFPV_HandlePlayerFOV()
+	self:DBDFPV_CusViewPos()
 end
 ------------------------------------------------   
 function ENT:DBDFPV_HandlePlayerFOV()
