@@ -1176,15 +1176,27 @@ function ENT:CollideCode()
 	self:DoPropDamage()
 	local wasSprinting = self.Sprinting
 	self:SetVelocity(Vector(0,0,0))
+	if self.loco then self.loco:SetVelocity(Vector(0,0,0)) end
 	self.RunSpeed = 0
 	self.WalkSpeed = 0
 	self.Deceleration = 8000
 	self.Acceleration = 0
-	self:HandleStuck()
+	self:SetDeceleration(self.Deceleration)
+	self:SetAcceleration(self.Acceleration)
+	self:ClearStuck()
 	if wasSprinting then
 		self:ChainsawEndCode()
 	else
 		self.Sprinting = false
+		self.PossessionMovement = POSSESSION_MOVE_8DIR
+		self.Deceleration = 2500
+		self.Acceleration = 2500
+		self.RunSpeed = self.DefaultRunSpeed
+		self.WalkSpeed = self.DefaultRunSpeed
+		self:SetDeceleration(self.Deceleration)
+		self:SetAcceleration(self.Acceleration)
+		self:SetDesiredSpeed(self.DefaultRunSpeed)
+		self:ClearStuck()
 	end
 	self.MoveLimitCD = CurTime() + 1
 	self:Custom_PlaySequence("ChainsawSwing",0.42)
@@ -1217,7 +1229,6 @@ function ENT:DoChainsawDamage()
 	v:TakeDamageInfo(dmg)
 	
 	
-	self:ChainsawEndCode()
 	self:DoImpactSound()
 	self:CollideCode()
 	self:DoPropDamage()
@@ -1251,14 +1262,20 @@ function ENT:ChainsawEndCode(suppressEndSound)
 	self.CanMelee = true
 	self.Sprinting = false
 	self.Revving = false
+	self.PossessionMovement = POSSESSION_MOVE_8DIR
 	self.RunAnimation = ACT_RUN
 	self.WalkAnimation = ACT_RUN
 	self:RemoveGesture(ACT_SPECIAL_ATTACK1)
 	self.Deceleration = 2500
+	self.Acceleration = 2500
+	self:SetDeceleration(self.Deceleration)
+	self:SetAcceleration(self.Acceleration)
+	self:ClearStuck()
 	self.RunAnimRate = 1
 	self.WalkAnimRate = 1
 	self.RunSpeed = self.DefaultRunSpeed
 	self.WalkSpeed = self.DefaultRunSpeed
+	self:SetDesiredSpeed(self.DefaultRunSpeed)
 	self.MoveLimitCD = CurTime() + 0.5
 	self.ChainsawEnt:ResetSequence(1)
 	self.ChainsawEnt:SetSequence(1)
@@ -1280,7 +1297,7 @@ function ENT:ChainsawEndCode(suppressEndSound)
 	self.ChainsawLayerSound = nil
 	self.ChainsawLayerSounds = nil
 	self.ChainsawRevSound = nil
-	timer.Simple(1,function() if IsValid(self) then self.Acceleration = 2500 end end)
+	timer.Simple(1,function() if IsValid(self) then self.Acceleration = 2500 self:SetAcceleration(self.Acceleration) end end)
 	self.RunAnimRate = 1
 	self.WalkAnimRate = 1
 	
@@ -1373,6 +1390,7 @@ function ENT:DoChainsawSprint()
 	self.DetectCollisionCD = CurTime() + 0.5
 	self.RevTime = CurTime() + 1
 	self.Deceleration = 8000
+	self:SetDeceleration(self.Deceleration)
 	self.Sprinting = true
 	self.Revving = false
 	self.LimitMovement = true
@@ -1383,6 +1401,8 @@ function ENT:DoChainsawSprint()
 	self.WalkSpeed = self.DefaultRunSpeed*self.SprintMulti
 	self.Acceleration = 5000
 	self.Deceleration = 5000
+	self:SetAcceleration(self.Acceleration)
+	self:SetDeceleration(self.Deceleration)
 	self.RunAnimRate = self.SprintAnimRate
     self.WalkAnimRate = self.SprintAnimRate
 
