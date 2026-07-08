@@ -156,7 +156,7 @@ ENT.ChainsawSpeedMulti = 1.25
 ENT.ChainsawChargeTime = 3
 ENT.CSChargeCD = 0
 ENT.ChainsawRevFraction = 0
-ENT.ChainsawRevDrainMultiplier = 0.2
+ENT.ChainsawRevDrainMultiplier = 0.4
 
 ENT.Accelerate = true
 ENT.AccCD = 0

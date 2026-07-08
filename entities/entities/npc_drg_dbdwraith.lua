@@ -50,7 +50,7 @@ ENT.CloakTime = 0
 ENT.UnCloakTime = 0
 ENT.CloakFraction = 0
 ENT.UncloakFraction = 0
-ENT.CloakDrainMultiplier = 0.2
+ENT.CloakDrainMultiplier = 0.4
 
 -- Wipe Options --
 ENT.WipeLimit = true

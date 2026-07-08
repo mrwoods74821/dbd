@@ -1908,7 +1908,7 @@ function ENT:DashCharges()
 		self.Charges = math.min(self.MaxCharges,self.Charges + self.ChargeRate)
 	else
 
-		self.Charges = math.max(0,self.Charges - self.ChargeRate * 0.2)
+		self.Charges = math.max(0,self.Charges - self.ChargeRate * 0.4)
 	end
 end
 end	

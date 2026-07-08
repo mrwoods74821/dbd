@@ -134,7 +134,7 @@ ENT.PhaseFindEnemiesThroughWalls = false
 
 ENT.ChargingPhase = false
 ENT.PhaseChargeFraction = 0
-ENT.PhaseChargeDrainMultiplier = 0.2
+ENT.PhaseChargeDrainMultiplier = 0.4
 ENT.ButtonCD = 0
 ENT.PCT = 0
 ENT.PCD = 0
