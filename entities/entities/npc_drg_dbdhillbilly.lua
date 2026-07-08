@@ -749,7 +749,7 @@ function ENT:DBD_PersonalNV()
 	end
 	
 	
-	self:SetNWInt('DBDHillbilly_Temp',math.Round(self.Temperature,0))
+	self:SetNWFloat('DBDHillbilly_Temp',self.Temperature)
 
 end
 

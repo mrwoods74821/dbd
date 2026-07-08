@@ -1404,7 +1404,11 @@ local function DrawHillbillyTempOutline(x, y, w, h, fraction)
 	fraction = math.Clamp(fraction or 0, 0, 1)
 	if fraction <= 0 then return end
 
-	local thick = math.max(6, math.floor(ScrH() * 0.008))
+	local thick = math.max(8, math.floor(ScrH() * 0.011))
+	x = x - thick
+	y = y - thick
+	w = w + thick * 2
+	h = h + thick * 2
 	local remaining = (w + h + w + h) * fraction
 	local col = Color(255, 20, 20, 230)
 	surface.SetDrawColor(col)
@@ -1458,7 +1462,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	surface.DrawTexturedRect( iconX, iconY, iconW, iconH )
 
 	-- Temperature outline
-	local temp = bot:GetNWInt('DBDHillbilly_Temp', 0)
+	local temp = bot:GetNWFloat('DBDHillbilly_Temp', 0)
 	hillbillyTempFraction = Lerp(math.Clamp(FrameTime() * 8, 0, 1), hillbillyTempFraction, math.Clamp(temp / 100, 0, 1))
 	if hillbillyTempFraction <= 0.001 then hillbillyTempFraction = 0 end
 	DrawHillbillyTempOutline(iconX, iconY, iconW, iconH, hillbillyTempFraction)
