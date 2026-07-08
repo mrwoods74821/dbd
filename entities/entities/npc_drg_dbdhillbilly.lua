@@ -1231,8 +1231,8 @@ function ENT:PlayChainsawEndSound()
 end
 ------------------------------------------------
 function ENT:ChainsawEndCode() 
-	local wasUsingChainsaw = self:ChainsawOn()
-	if wasUsingChainsaw then
+	local wasSprinting = self.Sprinting
+	if wasSprinting then
 		self:PlayChainsawEndSound()
 	end
 
