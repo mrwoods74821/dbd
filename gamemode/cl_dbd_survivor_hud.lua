@@ -114,7 +114,7 @@ local PROGRESS_SMOOTH_RATE = 8    -- higher = snappier catch-up
 local PROGRESS_SESSION_GAP = 0.2  -- seconds a bar can be hidden before the
                                   -- next draw is treated as a new session
 local CHARGE_FALLBACK_RATE = 1
-local CHARGE_DRAIN_MULTIPLIER = 0.01
+local CHARGE_DRAIN_MULTIPLIER = 0.02
 
 -- Returns a smoothed progress value for `key`, animating toward `target`.
 -- Must be called every frame the bar is drawn.
