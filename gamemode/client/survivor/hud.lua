@@ -806,7 +806,11 @@ hook.Add("PostDrawHUD", "DBD_DrawInputPromptRows", function()
 	if DBD_InputPromptFrame ~= FrameNumber() or #DBD_InputPromptQueue == 0 then return end
 
 	local rows = {}
-	local rowThreshold = math.max(60, ScrH() * 0.06)
+	-- Only group prompts that are essentially on the same horizontal line.
+	-- The old threshold (~60 px) grouped prompts that were meant to sit on
+	-- different rows and averaged their Y, yanking them up/down when other
+	-- prompts appeared or disappeared.
+	local rowThreshold = 5
 	for _, prompt in ipairs(DBD_InputPromptQueue) do
 		local row
 		for _, candidate in ipairs(rows) do
