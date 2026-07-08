@@ -171,11 +171,12 @@ local function ChargeProgress(key, active, targetFraction, committed, fallbackRa
 	if active then
 		if not entry.active or (entry.lastSeen and now - entry.lastSeen > PROGRESS_SESSION_GAP) then
 			entry.base = math.Clamp(entry.displayed or 0, 0, 1)
+			entry.startFraction = targetFraction
 			entry.lastTarget = nil
 			entry.lastActiveSeen = nil
 		end
 
-		local target = entry.base + (1 - entry.base) * targetFraction
+		local target = math.Clamp(entry.base + targetFraction - (entry.startFraction or 0), 0, 1)
 		if entry.lastTarget and entry.lastActiveSeen and now > entry.lastActiveSeen then
 			local rate = (target - entry.lastTarget) / (now - entry.lastActiveSeen)
 			if rate > 0 then entry.fillRate = rate end
