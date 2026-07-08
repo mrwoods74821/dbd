@@ -149,8 +149,9 @@ DBD_SmoothedProgress = SmoothedProgress
 
 -- Ability charge bars keep their partial client-side value after release,
 -- drain back to zero at the same rate they were filling, and resume from that
--- drained value if the same charge starts again before it empties.
-local function ChargeProgress(key, active, targetFraction, fallbackRate)
+-- drained value if the same charge starts again before it empties. If the
+-- ability committed, hide instead of visibly draining the completed bar.
+local function ChargeProgress(key, active, targetFraction, committed, fallbackRate)
 	local now = CurTime()
 	local entry = chargeProgress[key]
 	if not entry then
@@ -159,6 +160,11 @@ local function ChargeProgress(key, active, targetFraction, fallbackRate)
 	end
 
 	targetFraction = math.Clamp(targetFraction or 0, 0, 1)
+	if isnumber(committed) and fallbackRate == nil then
+		fallbackRate = committed
+		committed = false
+	end
+	committed = committed == true
 	fallbackRate = fallbackRate or CHARGE_FALLBACK_RATE
 
 	if active then
@@ -178,8 +184,13 @@ local function ChargeProgress(key, active, targetFraction, fallbackRate)
 
 		local t = math.Clamp(FrameTime() * PROGRESS_SMOOTH_RATE, 0, 1)
 		entry.displayed = Lerp(t, entry.displayed or 0, target)
+		entry.wasFull = target >= 0.995
 		entry.active = true
 	else
+		if committed or entry.wasFull then
+			entry.displayed = 0
+			entry.wasFull = false
+		end
 		entry.base = 0
 		entry.active = false
 		entry.lastTarget = nil

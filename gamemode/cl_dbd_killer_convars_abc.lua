@@ -738,7 +738,7 @@ hook.Add( "HUDPaint", "DBDChucky_PossessorPowerStuff", function()
 		local maxvalue =  100
 		local setvalue = charges
 		local chargevisible
-		setvalue, chargevisible = DBD_ChargeProgress("chucky_charge", charging == true, setvalue/maxvalue)
+		setvalue, chargevisible = DBD_ChargeProgress("chucky_charge", charging == true, setvalue/maxvalue, dashing == true)
 		----- Power Icon -----
 		if tiptoe then
 			surface.SetTexture(DBDIcon("overlays/dbdgoodguy/goodguy_icon2")) 

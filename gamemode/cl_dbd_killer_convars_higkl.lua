@@ -1443,7 +1443,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 
 	local chargevalue = bot:GetNWFloat('DBDHillbilly_RevFraction',0)
 	local chargeVisible
-	chargevalue, chargeVisible = DBD_ChargeProgress("hillbilly_chainsaw", revving == true, chargevalue)
+	chargevalue, chargeVisible = DBD_ChargeProgress("hillbilly_chainsaw", revving == true, chargevalue, sprinting == true)
 
 	if chargeVisible then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))

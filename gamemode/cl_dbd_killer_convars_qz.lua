@@ -1904,7 +1904,7 @@ hook.Add( "HUDPaint", "DBDSpirit_PossessorPowerStuff", function()
 	local chargeMax = bot:GetNWInt('DBDSpirit_MaxChargeTime',0)
 	local chargeDur = bot:GetNWInt('DBDSpirit_ChargeDur',0)
 	local chargeFraction = math.Clamp((chargeMax > 0) and (1 - chargeDur / chargeMax) or 0, 0, 1)
-	local chargevalue, chargevisible = DBD_ChargeProgress("spirit_charge", charging == true, chargeFraction)
+	local chargevalue, chargevisible = DBD_ChargeProgress("spirit_charge", charging == true, chargeFraction, phasing == true)
 	
 	----------- Phase Meter --------------
 	local phaseMax = bot:GetNWInt('DBDSpirit_PhaseTime',0)
@@ -4295,8 +4295,9 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 
 	local cloaking = bot:GetNWBool('DBDWraith_Cloaking',false)
 	local uncloaking = bot:GetNWBool('DBDWraith_Uncloaking',false)
-	local cloakvalue, cloakvisible = DBD_ChargeProgress("wraith_cloak", cloaking == true, cloakFraction)
-	local uncloakvalue, uncloakvisible = DBD_ChargeProgress("wraith_uncloak", uncloaking == true, uncloakFraction)
+	local cloaked = bot:GetNWBool('DBDWraith_Cloaked',false)
+	local cloakvalue, cloakvisible = DBD_ChargeProgress("wraith_cloak", cloaking == true, cloakFraction, cloaked == true)
+	local uncloakvalue, uncloakvisible = DBD_ChargeProgress("wraith_uncloak", uncloaking == true, uncloakFraction, cloaked == false)
 	local showCloakBar = cloakvisible or uncloakvisible
 
 	if showCloakBar then
