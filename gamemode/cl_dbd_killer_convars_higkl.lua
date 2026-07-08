@@ -1400,8 +1400,6 @@ local function BindD(bind) --------- also to make code look cleaner
 	return input.LookupBinding(bind)
 end
 
-local hillbillyDisplayedTemp = 0
-
 hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	local ply = LocalPlayer()
 	local scrw,scrh = ScrW(), ScrH()
@@ -1433,8 +1431,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 
 	-- Temperature count
 	local temp = bot:GetNWFloat('DBDHillbilly_Temp', 0)
-	hillbillyDisplayedTemp = math.Approach(hillbillyDisplayedTemp, temp, FrameTime() * 8)
-	local displayTemp = math.Round(hillbillyDisplayedTemp, 0)
+	local displayTemp = math.Round(temp, 0)
 	surface.SetFont( "HudNumbers" )
 	surface.SetTextColor( col.r, col.g, col.b, 70 )
 	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 )
