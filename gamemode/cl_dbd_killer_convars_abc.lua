@@ -737,7 +737,8 @@ hook.Add( "HUDPaint", "DBDChucky_PossessorPowerStuff", function()
 
 		local maxvalue =  100
 		local setvalue = charges
-		setvalue = DBD_SmoothedProgress("chucky_charge", setvalue/maxvalue)
+		local chargevisible
+		setvalue, chargevisible = DBD_ChargeProgress("chucky_charge", charging == true, setvalue/maxvalue)
 		----- Power Icon -----
 		if tiptoe then
 			surface.SetTexture(DBDIcon("overlays/dbdgoodguy/goodguy_icon2")) 
@@ -750,7 +751,7 @@ hook.Add( "HUDPaint", "DBDChucky_PossessorPowerStuff", function()
 
 	-------------------- Charge Bar ---------------------------------------------
 	
-	if charging then
+	if chargevisible then
 		surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 		surface.SetDrawColor( Color(255,0,0,128) ) 
 		surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.15 - boxH / 2, boxW*1, boxH*0.2 )	
@@ -1115,9 +1116,11 @@ hook.Add( "HUDPaint", "DBDCannibal_PossessorPowerStuff", function()
 	local maxcscharges = bot:GetNWInt('DBDCannibal_MaxCharges',100)*5
 	cscharges = DBD_SmoothedProgress("cannibal_charges", cscharges/maxcscharges)
 
+	local revving = bot:GetNWBool('DBDCannibal_Revving',false)
 	local chargetime = bot:GetNWInt('DBDCannibal_ChargeCD',0)*1000
 	local maxcharges = bot:GetNWInt('DBDCannibal_MaxChargeCD',3)*3
-	chargetime = DBD_SmoothedProgress("cannibal_rev", chargetime/maxcharges)
+	local chargevalue = math.Clamp((maxcharges > 0) and (1 - chargetime / maxcharges) or 0, 0, 1)
+	chargevalue = DBD_ChargeProgress("cannibal_rev", revving == true, chargevalue)
 	
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdcannibal/dbdcannibal_icon")) 
@@ -1152,7 +1155,7 @@ if CurTime() > dispcd then
 
 	if bot:GetNWBool('DBDCannibal_Sweeping',false) == false then
 	
-		if bot:GetNWBool('DBDCannibal_Revving',false) == false then 
+		if revving == false then
 	
 DBD_DrawInputPrompt("+attack2", "Use Chainsaw", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 		end
@@ -1168,12 +1171,12 @@ DBD_DrawInputPrompt("+attack", "Cancel Chainsaw", scrw / 2, scrh / 1.2 - boxH / 
 	-------------- Power Bar -------------------------------------------------------
 
 	
-	if bot:GetNWBool('DBDCannibal_Revving',false) == true then
+	if chargevalue > 0 then
 
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
 
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25 - boxH / 2.6, boxW-chargetime/1, boxH*0.18 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25 - boxH / 2.6, boxW*chargevalue, boxH*0.18 )
 	end
 	
 	

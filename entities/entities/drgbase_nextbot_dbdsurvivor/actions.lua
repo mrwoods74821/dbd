@@ -428,12 +428,11 @@ if SERVER then -- [[ SERVER SECTION ]] --
                     self:EmitSound(self.SoundsHealingFail[math.random(#self.SoundsHealingFail)], 75, 100, 1, CHAN_BODY, SND_SHOULDPAUSE, 0, filter)
                 end
 
-                -- Play the corresponding animation on the target that is being healed
-                if IsValid(self.ObjectiveEnt) and self.ObjectiveEnt.BeingHealed and #self.ObjectiveEnt.Healers > 0 then
-                    self.ObjectiveEnt.HealPenalty = CurTime() + 1.5
-                    self.ObjectiveEnt.HealProgress = math.max(0, self.ObjectiveEnt.HealProgress - 10 / math.max(1, #self.ObjectiveEnt.Healers))
-                    if self.ObjectiveEnt.HealthState == "injured" then
-                        self.ObjectiveEnt:HurtHardSound()
+				-- Play the corresponding animation on the target that is being healed
+				if IsValid(self.ObjectiveEnt) and self.ObjectiveEnt.BeingHealed and #self.ObjectiveEnt.Healers > 0 then
+					self.ObjectiveEnt.HealPenalty = CurTime() + 1.5
+					if self.ObjectiveEnt.HealthState == "injured" then
+						self.ObjectiveEnt:HurtHardSound()
                         self.ObjectiveEnt:PlayGesture("BeingHealedFailGesture", true)
                     end
                 end

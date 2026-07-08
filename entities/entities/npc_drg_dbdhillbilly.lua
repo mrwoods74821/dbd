@@ -1175,16 +1175,17 @@ end
 function ENT:CollideCode()
 	self:DoPropDamage()
 	local wasSprinting = self.Sprinting
-	if wasSprinting then
-		self:ChainsawEndCode()
-	end
-	self.Sprinting = false
 	self:SetVelocity(Vector(0,0,0))
 	self.RunSpeed = 0
 	self.WalkSpeed = 0
 	self.Deceleration = 8000
 	self.Acceleration = 0
 	self:HandleStuck()
+	if wasSprinting then
+		self:ChainsawEndCode()
+	else
+		self.Sprinting = false
+	end
 	self.MoveLimitCD = CurTime() + 1
 	self:Custom_PlaySequence("ChainsawSwing",0.42)
 	self:DBDFPV_ForcePlayerLook(1.6,true,true)

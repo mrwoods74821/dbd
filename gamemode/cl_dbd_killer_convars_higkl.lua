@@ -1442,15 +1442,17 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	if CurTime() > dispcd then
 
 	local chargevalue = bot:GetNWFloat('DBDHillbilly_RevFraction',0)
+	local chargeVisible
+	chargevalue, chargeVisible = DBD_ChargeProgress("hillbilly_chainsaw", revving == true, chargevalue)
 
-	if revving == true then
+	if chargeVisible then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 	surface.SetDrawColor( Color(255,0,0,128) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25  - boxH / 2, boxW*1, boxH*0.2 )
 
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25  - boxH / 2, boxW*DBD_SmoothedProgress("hillbilly_chainsaw", chargevalue), boxH*0.18 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49, scrh / 1.25  - boxH / 2, boxW*chargevalue, boxH*0.18 )
 	end
 	
 	--------------- CS cooldown ----------------------------
@@ -1470,7 +1472,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	end
 
 	-- Only show the chainsaw image while the rev bar is being drawn.
-	if revving == true then
+	if chargeVisible then
 		surface.SetTexture(DBDIcon("overlays/dbdhillbilly/chainsaw")) 
 		surface.DrawTexturedRect( scrw / 2 + boxW *-0.54, scrh / 1.37  - boxH / 2, boxW*0.15, boxH*0.6 )
 	end

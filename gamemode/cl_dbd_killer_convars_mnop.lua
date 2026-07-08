@@ -2248,6 +2248,8 @@ hook.Add( "HUDPaint", "DBDOnryo_PossessorPowerStuff", function()
 	local tv = bot:GetNWEntity('DBDOnryo_TargettedTV',nil)
 	local chargeMax = bot:GetNWInt('DBDOnryo_ChargeDur',0)
 	local chargevalue = math.Clamp((chargeMax > 0) and (chargetime / chargeMax) or 0, 0, 1)
+	local chargevisible
+	chargevalue, chargevisible = DBD_ChargeProgress("onryo_manifest_charge", charging == true, chargevalue)
 
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(surface.GetTextureID("overlays/dbdonryo/power_icon"))
@@ -2284,11 +2286,11 @@ hook.Add( "HUDPaint", "DBDOnryo_PossessorPowerStuff", function()
 	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25 - boxH / 2, boxW*1, boxH*0.2 )	
 
-	if charging == true then
+	if chargevisible then
 	
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25 - boxH / 2, boxW*DBD_SmoothedProgress("onryo_manifest_charge", chargevalue), boxH*0.18 )	
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.25 - boxH / 2, boxW*chargevalue, boxH*0.18 )
 	end
 	
 	------------------- Enemy Condemned Status ----------------------------------------------	

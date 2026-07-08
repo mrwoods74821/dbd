@@ -1819,25 +1819,28 @@ hook.Add( "HUDPaint", "DBDDoctor_PossessorPowerStuff", function() ---- also than
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
-	if bot:GetNWBool('DBDDoctor_ChargingTherapy',false) == true or bot:GetNWBool('DBDDoctor_ChargingBlast',false) == true then
+	local chargingTherapy = bot:GetNWBool('DBDDoctor_ChargingTherapy',false)
+	local chargingBlast = bot:GetNWBool('DBDDoctor_ChargingBlast',false)
+	local thervalue, thervisible = DBD_ChargeProgress("doctor_therapy", chargingTherapy == true, bot:GetNWFloat('DBDDoctor_TherapyFraction',0))
+	local blastvalue, blastvisible = DBD_ChargeProgress("doctor_blast", chargingBlast == true, bot:GetNWFloat('DBDDoctor_BlastFraction',0))
+
+	if thervisible or blastvisible then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5, scrh / 1.25  - boxH / 2.6, boxW*1, boxH*0.2 )
 	end
 
 	--------------------------- Therapy Bar ---------------------------
-	if bot:GetNWBool('DBDDoctor_ChargingTherapy',false) == true then
-	local thervalue = bot:GetNWFloat('DBDDoctor_TherapyFraction',0)
+	if thervisible then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.009, scrh / 1.25  - boxH / 2.6, boxW*DBD_SmoothedProgress("doctor_therapy", thervalue), boxH*0.2 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.009, scrh / 1.25  - boxH / 2.6, boxW*thervalue, boxH*0.2 )
 	end
 	--------------------------- Blast Bar ---------------------------
-	if bot:GetNWBool('DBDDoctor_ChargingBlast',false) == true then
-	local blastvalue = bot:GetNWFloat('DBDDoctor_BlastFraction',0)
+	if blastvisible then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_red"))
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.009, scrh / 1.25  - boxH / 2.6, boxW*DBD_SmoothedProgress("doctor_blast", blastvalue), boxH*0.2 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.5 + boxW * 0.009, scrh / 1.25  - boxH / 2.6, boxW*blastvalue, boxH*0.2 )
 	end
 	---------------------------------------------------------------------------------
 
