@@ -454,6 +454,7 @@ function DBD_EscapeSurvivor(surv, msg)
     if not IsValid(surv) or surv.DBD_Escaped then return end
     surv.DBD_Escaped = true
     surv:SetNWBool("DBD_Escaped", true)
+    surv:SetNWString("DBD_SurvivorState", "escaped")
     DBD_ESCAPED_COUNT = (DBD_ESCAPED_COUNT or 0) + 1
     if msg then
         DBD_BroadcastMsg(msg)
@@ -484,7 +485,9 @@ function DBD_EscapeSurvivor(surv, msg)
 
     if IsValid(ply) then
         -- Spectate from the escape location instead of the round-start stash point.
-        DBD_Spectate(ply, surv:GetPos() + Vector(0, 0, 64))
+        local specPos = surv.DBD_EscapeSpectatePos or (surv:GetPos() + Vector(0, 0, 64))
+        surv.DBD_EscapeSpectatePos = nil
+        DBD_Spectate(ply, specPos)
     end
 end
 

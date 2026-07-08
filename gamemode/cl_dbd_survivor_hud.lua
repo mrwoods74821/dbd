@@ -88,6 +88,7 @@ local defaultIcons = {
 	["hooked"] = "status/MI_statusIcon_hook",
 	["trapped"] = "status/MI_statusIcon_trap",
 	["dead"] = "status/MI_statusIcon_dead",
+	["escaped"] = "dbd/interactables/Exit Gates",
 }
 
 -- [[ Drawing the custom HUD ]] --
@@ -98,7 +99,7 @@ local cvarHUDHealthBar = DBD_SVR_CVAR_HUD_DISPLAYHEALTHBAR
 local survivorsHUDs = {}
 local nearestSurvivors = {}
 surface.CreateFont("DBD_HUDGenCounter", { font = "Roboto Condensed", size = 64, weight = 800, antialias = true })
-surface.CreateFont("DBD_HUDHatchOr", { font = "Roboto Condensed", size = 32, weight = 600, antialias = true })
+surface.CreateFont("DBD_HUDHatchOr", { font = "Roboto Condensed", size = 24, weight = 600, antialias = true })
 local generatorIconMat = Material("dbd/interactables/Generators.png")
 local hatchIconMat = Material("dbd/interactables/Hatches.png")
 
@@ -420,8 +421,13 @@ local function DrawSurvivorIcon(hud, offsetX, offsetY)
 		h = size
 	}
 
+	local iconPath = "hud/survivornbs/"  ..  portraitMaterial
+	-- Full material paths (e.g. addon content) are used as-is.
+	if string.sub(portraitMaterial, 1, 4) == "dbd/" then
+		iconPath = portraitMaterial
+	end
 	local survivorIcon = {
-		texture = surface.GetTextureID("hud/survivornbs/"  ..  portraitMaterial),
+		texture = surface.GetTextureID(iconPath),
 		color   = color_white,
 		x = xPos,
 		y = yPos,
@@ -754,6 +760,14 @@ local function DrawHatchPrompt(survivor)
 	return true
 end
 
+local function DrawKillerHatchPrompt(killer)
+	if not killer:GetNWBool("DBD_HatchCloseInRange", false) then return false end
+
+	local actionText = GetPromptText("hud.prompt.action.close_hatch", "CLOSE HATCH")
+	DBD_DrawInputPrompt("+attack", actionText, ScrW() / 2, ScrH() / 1.25 + 55)
+	return true
+end
+
 local function DrawActionPrompts(survivor)
 
 	-- Network Variables
@@ -964,32 +978,49 @@ timer.Simple(0.25, function()
 		local ply = LocalPlayer()
 		if not IsValid(ply) then return end
 		if not DrGBase then return end
-		if DBD_SVR_CVAR_AURA_MODE:GetInt() == 0 then return end
 		
 		if not ply:DrG_IsPossessing() then return end
-		local surv = ply:DrG_Possessing()
-		if not IsValid(surv) or not surv:GetNWBool("DBD_IsSurvivor", false) then return end
+		local bot = ply:DrG_Possessing()
+		if not IsValid(bot) or not bot:GetNWBool("DBD_IsNextbot", false) then return end
+		local isSurvivor = bot:GetNWBool("DBD_IsSurvivor", false)
 	
-		local survPos = surv:GetPos()
+		local botPos = bot:GetPos()
 		local aura_mat = Material("models/dbd/shared/MI_AuraSurvivor")
 	
 		render.SuppressEngineLighting(true)
 		render.ModelMaterialOverride(aura_mat)
+
+		-- Hatch ESP: always draw the hatch model through walls.
+		local hatch = ents.FindByClass("dbd_hatch")[1]
+		if IsValid(hatch) then
+			render.SetLightingMode(2)
+			render.SetBlend(0.85)
+			render.SetColorModulation(1, 1, 1)
+			hatch:DrawModel()
+		end
+	
+		if not isSurvivor or DBD_SVR_CVAR_AURA_MODE:GetInt() == 0 then
+			render.SetLightingMode(0)
+			render.SetColorModulation(1, 1, 1)
+			render.ModelMaterialOverride(nil)
+			render.SuppressEngineLighting(false)
+			return
+		end
 	
 		for _, teammate in ipairs(ents.FindByClass("npc_drg_dbd_s*")) do
-			if teammate == surv then continue end
-	
+			if teammate == bot then continue end
+
 			local teammateState = teammate:GetNWString("DBD_SurvivorState", "healthy")
 			local teammateAction = teammate:GetNWString("DBD_SurvivorAction", "idle")
-	
+
 			if teammateAction == "mori" or teammateAction == "killer" then continue end
-	
-			local dist = survPos:DistToSqr(teammate:GetPos())
-	
+
+			local dist = botPos:DistToSqr(teammate:GetPos())
+
 			local minDist = 150 * 150
 			local fadeStart = (DBD_RANGE_METER * 4) ^ 2
 			local fadeEnd = (DBD_RANGE_METER * 16) ^ 2
-	
+
 			local alpha = 0
 			alpha = Lerp((dist - fadeStart) / (fadeEnd - fadeStart), 0, 0.999)
 			render.SetLightingMode(2)
@@ -1014,9 +1045,9 @@ timer.Simple(0.25, function()
 					teammate:DrawModel()
 				end
 			end
-	
+
 		end
-	
+
 		render.SetLightingMode(0)
 		render.SetColorModulation(1, 1, 1)
 		render.ModelMaterialOverride(nil)
@@ -1112,8 +1143,9 @@ timer.Simple(0.25, function()
 			if hatchAvailable then
 				local orFont = "DBD_HUDHatchOr"
 				local rightX = divX + genIconSize * 0.7 + genIconSize + genGap
+				local orY = genIconY + genIconSize / 2 + 4
 				draw.SimpleText("OR", orFont,
-					rightX, genIconY + genIconSize / 2,
+					rightX, orY,
 					Color(255, 255, 255, hudAlpha), TEXT_ALIGN_LEFT, TEXT_ALIGN_CENTER)
 
 				surface.SetFont(orFont)
@@ -1132,12 +1164,16 @@ timer.Simple(0.25, function()
 		local ply = LocalPlayer()
 		if !DrGBase or not ply:DrG_IsPossessing() then return end
 	
-		local survivor = ply:DrG_Possessing()
-		if survivor:GetNWBool("DBD_IsNextbot", false) and survivor:GetNWBool("DBD_IsSurvivor", false) then
-			DrawActionPrompts(survivor)
-			if not DrawHatchPrompt(survivor) then
-				DrawGeneratorPrompt(survivor)
+		local bot = ply:DrG_Possessing()
+		if not bot:GetNWBool("DBD_IsNextbot", false) then return end
+
+		if bot:GetNWBool("DBD_IsSurvivor", false) then
+			DrawActionPrompts(bot)
+			if not DrawHatchPrompt(bot) then
+				DrawGeneratorPrompt(bot)
 			end
+		else
+			DrawKillerHatchPrompt(bot)
 		end
 	end)
 

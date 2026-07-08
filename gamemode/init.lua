@@ -67,12 +67,12 @@ DBD_NPC_PLAYER = {}
 DBD_NPC_ROLE = {}
 DBD_ESCAPED = {}
 
-DBD_VOLUNTEER_SURVIVOR = nil
+DBD_VOLUNTEER_KILLER = nil
 
-concommand.Add("dbd_volunteer_survivor", function(ply)
+concommand.Add("dbd_volunteer_killer", function(ply)
     if not IsValid(ply) then return end
-    DBD_VOLUNTEER_SURVIVOR = ply
-    DBD_BroadcastMsg(ply:Nick() .. " volunteered as survivor next round")
+    DBD_VOLUNTEER_KILLER = ply
+    DBD_BroadcastMsg(ply:Nick() .. " volunteered as killer next round")
 end)
 
 function GM:Initialize()

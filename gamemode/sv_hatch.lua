@@ -235,15 +235,15 @@ function DBD_SpawnHatch()
 	hatch:SetPos(pos)
 
 	DBD_HATCH_ENT = hatch
+end
 
+function DBD_OpenHatch()
+	if not IsValid(DBD_HATCH_ENT) then return end
+	if DBD_HATCH_ENT:GetOpen() or DBD_HATCH_ENT:GetClosed() then return end
+	DBD_HATCH_ENT:Open()
 	if DBD_BroadcastMsg then
 		DBD_BroadcastMsg("The hatch has opened!")
 	end
-
-	-- Open the hatch 10 seconds after it spawns so players have time to reach it.
-	timer.Simple(10, function()
-		if IsValid(hatch) then hatch:Open() end
-	end)
 end
 
 function DBD_RemoveHatch()
@@ -299,6 +299,11 @@ function DBD_HatchEscapeSequence(surv, hatch, msg)
 	surv:SetPos(startPos)
 	surv:SetAngles(Angle(0, hatch:GetAngles().y, 0))
 	surv:SetLocalVelocity(Vector(0, 0, 0))
+
+	-- Mark this as the final escape if this survivor is the last one alive.
+	local wasLastSurvivor = DBD_CountAliveSurvivors() <= 1
+	-- Spectate from above the hatch so the closing animation is visible.
+	surv.DBD_EscapeSpectatePos = hatch:GetPos() + Vector(0, 0, 80)
 
 	local seq, seqName = findFallSequence(surv)
 	if seq then
@@ -357,9 +362,24 @@ function DBD_HatchEscapeSequence(surv, hatch, msg)
 						ply:ScreenFade(SCREENFADE.PURGE, Color(0, 0, 0), 0, 0)
 					end
 				end)
+				-- Last survivor: slam the hatch shut and end the round.
+				if wasLastSurvivor and IsValid(hatch) then
+					hatch:Close()
+					timer.Simple(1.5, function()
+						if DBD_STATE == ROUND_ACTIVE then
+							DBD_EndRound(WIN_SURVIVOR)
+						end
+					end)
+				end
 			end)
 		else
 			finish()
+			if wasLastSurvivor and IsValid(hatch) then
+				hatch:Close()
+				if DBD_STATE == ROUND_ACTIVE then
+					DBD_EndRound(WIN_SURVIVOR)
+				end
+			end
 		end
 		end
 	end)
@@ -380,6 +400,19 @@ function DBD_MonitorHatch()
 	end
 
 	local hatch = DBD_HATCH_ENT
+
+	-- Auto-open the hatch once only one survivor remains.
+	if not hatch:GetOpen() and not hatch:GetClosed() then
+		if DBD_CountAliveSurvivors() <= 1 then
+			DBD_OpenHatch()
+		else
+			for _, s in ipairs(DBD_NPCS.survivors) do
+				if IsValid(s) then s:SetNWBool("DBD_HatchInRange", false) end
+			end
+			return
+		end
+	end
+
 	local hatchOpen = hatch:GetOpen() and not hatch:GetClosed()
 	local escapeSqr = HATCH_ESCAPE_DIST * HATCH_ESCAPE_DIST
 
@@ -406,16 +439,76 @@ function DBD_MonitorHatch()
 		end
 	end
 
-	-- Possessed killer can close the hatch with +use
+	-- Possessed killer can close the hatch with +attack.
 	local killer = DBD_NPCS.killer
-	if IsValid(killer) and killer:IsPossessed() then
-		local kply = killer:GetPossessor()
-		if IsValid(kply) and kply:KeyDown(IN_USE) and (kply.DBD_HatchInteractCD or 0) < CurTime() then
-			if killer:GetPos():DistToSqr(hatch:GetPos()) <= HATCH_CLOSE_DIST * HATCH_CLOSE_DIST then
+	if IsValid(killer) then
+		local closeInRange = hatchOpen and killer:GetPos():DistToSqr(hatch:GetPos()) <= HATCH_CLOSE_DIST * HATCH_CLOSE_DIST
+		killer:SetNWBool("DBD_HatchCloseInRange", closeInRange)
+
+		if closeInRange and killer:IsPossessed() then
+			local kply = killer:GetPossessor()
+			if IsValid(kply) and kply:KeyDown(IN_ATTACK) and (kply.DBD_HatchInteractCD or 0) < CurTime() then
 				kply.DBD_HatchInteractCD = CurTime() + HATCH_INTERACT_COOLDOWN
-				hatch:KillerClose()
-				DBD_HATCH_CLOSED = true
+				DBD_KillerCloseHatch(killer, hatch)
 			end
 		end
 	end
+end
+
+local KILLER_HATCH_CLOSE_ANIM = {
+	["npc_drg_dbdtrapper"] = "Destroy",
+	["npc_drg_dbdwraith"] = "destroypallet",
+	["npc_drg_dbdhillbilly"] = "Destroy",
+}
+
+function DBD_KillerCloseHatch(killer, hatch)
+	if not IsValid(killer) or not IsValid(hatch) then return end
+	if hatch:GetClosed() then return end
+	if killer.DBD_ClosingHatch then return end
+	killer.DBD_ClosingHatch = true
+
+	killer:SetNWBool("DBD_HatchCloseInRange", false)
+	local faceAng = (hatch:GetPos() - killer:GetPos()):Angle()
+	faceAng.p = 0
+	faceAng.r = 0
+	killer:SetAngles(faceAng)
+
+	if killer.SetAIDisabled then killer:SetAIDisabled(true) end
+
+	local anim = KILLER_HATCH_CLOSE_ANIM[killer:GetClass()] or "Destroy"
+	local seq = killer:LookupSequence(anim)
+	local dur = 1
+	if seq and seq > 0 then
+		dur = killer:SequenceDuration(seq)
+	end
+
+	if killer.Custom_PlaySequence then
+		killer:Custom_PlaySequence(anim, 1)
+	end
+
+	-- Force the FPV body model to play the matching sequence so the first-person view animates.
+	if IsValid(killer.FPVBase) then
+		local fpvSeq = killer.FPVBase:LookupSequence(anim)
+		if fpvSeq and fpvSeq > 0 then
+			killer.FPVBase:ResetSequence(fpvSeq)
+			killer.FPVBase:SetCycle(0)
+			killer.FPVBase:SetPlaybackRate(1)
+		end
+	end
+
+	timer.Simple(0.5, function()
+		if IsValid(hatch) and not hatch:GetClosed() then
+			hatch:KillerClose()
+			DBD_HATCH_CLOSED = true
+		end
+	end)
+
+	timer.Simple(dur + 0.1, function()
+		if IsValid(killer) then
+			killer.DBD_ClosingHatch = nil
+			if killer.SetAIDisabled then
+				killer:SetAIDisabled(false)
+			end
+		end
+	end)
 end

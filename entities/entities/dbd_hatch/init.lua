@@ -125,6 +125,39 @@ function ENT:StopAmbience()
 	end
 end
 
+function ENT:Close()
+	if not self:GetOpen() or self:GetClosed() then return end
+
+	self:SetOpen(false)
+	self:SetClosed(true)
+
+	self:StopAmbience()
+
+	-- Play a hatch shut sound at the start of the closing sequence.
+	local shut = self.SoundsShut[math.random(#self.SoundsShut)]
+	self:PlayHatchSound(shut, 85)
+
+	local seq = self:LookupSequence("close")
+	local dur = 0.1
+	if seq and seq > 0 then
+		self:ResetSequenceInfo()
+		self:SetSequence(seq)
+		dur = self:SequenceDuration()
+	end
+
+	timer.Simple(math.max(dur, 0.01), function()
+		if not IsValid(self) then return end
+		local idle = self:LookupSequence("idleclose")
+		if idle and idle > 0 then
+			self:SetSequence(idle)
+		end
+	end)
+
+	if DBD_BroadcastMsg then
+		DBD_BroadcastMsg("The hatch has closed!")
+	end
+end
+
 function ENT:KillerClose()
 	if not self:GetOpen() or self:GetClosed() then return end
 
@@ -136,7 +169,7 @@ function ENT:KillerClose()
 	local snd = self.SoundsShut[math.random(#self.SoundsShut)]
 	self:PlayHatchSound(snd, 85)
 
-	local seq = self:LookupSequence("killerclose")
+	local seq = self:LookupSequence("close")
 	local dur = 0.1
 	if seq and seq > 0 then
 		self:ResetSequenceInfo()

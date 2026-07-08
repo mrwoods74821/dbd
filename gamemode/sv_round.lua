@@ -59,9 +59,9 @@ function DBD_Think()
 end
 
 local function volunteerStillValid()
-    if not IsValid(DBD_VOLUNTEER_SURVIVOR) then return false end
+    if not IsValid(DBD_VOLUNTEER_KILLER) then return false end
     for _, p in ipairs(getActivePlayers()) do
-        if p == DBD_VOLUNTEER_SURVIVOR then return true end
+        if p == DBD_VOLUNTEER_KILLER then return true end
     end
     return false
 end
@@ -122,22 +122,17 @@ function DBD_StartRound()
     DBD_SetupRelationships()
 
     local assignedPlayers = {}
-    -- Killer is always AI-controlled; players can only volunteer for survivor.
-    local killerPly = nil
+    local killerPly = volunteerStillValid() and DBD_VOLUNTEER_KILLER or players[1]
+
+    if IsValid(killerNPC) and IsValid(killerPly) then
+        killerPly:SetTeam(TEAM_KILLER)
+        DBD_AssignPlayerToNPC(killerPly, killerNPC)
+        assignedPlayers[killerPly] = true
+    end
 
     local survivorPlayers = {}
     for _, p in ipairs(players) do
-        table.insert(survivorPlayers, p)
-    end
-    if volunteerStillValid() then
-        local volunteer = DBD_VOLUNTEER_SURVIVOR
-        for i, p in ipairs(survivorPlayers) do
-            if p == volunteer then
-                table.remove(survivorPlayers, i)
-                break
-            end
-        end
-        table.insert(survivorPlayers, 1, volunteer)
+        if p ~= killerPly then table.insert(survivorPlayers, p) end
     end
 
     for i, npc in ipairs(DBD_NPCS.survivors) do
@@ -157,20 +152,13 @@ function DBD_StartRound()
     DBD_SpawnGenerators()
     DBD_SpawnEscapeZones()
 
-    -- Test: spawn the hatch immediately so it can be found/debugged without waiting for one survivor.
+    -- Hatch spawns at round start, closed. It only opens when one survivor remains.
     DBD_SpawnHatch()
-
-    -- Test: spawn the volunteer/first survivor NPC on the hatch.
-    -- DBD_AssignPlayerToNPC sets up possession asynchronously, so teleport the
-    -- NPC directly rather than waiting for DBD_PLAYER_NPCS to be populated.
-    if IsValid(DBD_HATCH_ENT) and IsValid(DBD_NPCS.survivors[1]) then
-        DBD_NPCS.survivors[1]:SetPos(DBD_HATCH_ENT:GetPos() + Vector(0, 0, 16))
-    end
 
     DBD_SetState(ROUND_ACTIVE)
     DBD_STATE_DEADLINE = CurTime() + DBD_CONVARS.round_time:GetInt()
 
-    DBD_VOLUNTEER_SURVIVOR = nil
+    DBD_VOLUNTEER_KILLER = nil
 end
 
 function DBD_EndRound(winner)
