@@ -24,6 +24,16 @@ local TerrorStinger = CreateClientConVar("dbd_terror_stinger", 1, true, true, "E
 -- local TerrorLayerClose = CreateConVar("dbd_terror_layer_close_ratio", 1, {FCVAR_ARCHIVE, FCVAR_REPLICATED}, "Changes the value indicating which part of the terror radius the \"Close\" layer will occupy. The ratio of the \"Far\" layer will be determined according to the values of the ratios of the \"Close\" and \"Near\" layers. Value from 0 to 3 (Max. Terror Radius * Ratio / 3).", 0, 3)
 -- local TerrorLayerNear = CreateConVar("dbd_terror_layer_near_ratio", 2, {FCVAR_ARCHIVE, FCVAR_REPLICATED}, "Changes the value indicating which part of the terror radius the \"Near\" layer will occupy. The ratio of the \"Far\" layer will be determined according to the values of the ratios of the \"Close\" and \"Near\" layers. Value from 0 to 3 (Max. Terror Radius * Ratio / 3).", 0, 3)
 
+local function LocalPlayerIsDying()
+    if not CLIENT then return false end
+
+    local poss = LocalPlayer():GetNW2Entity("DrGBasePossessing", NULL)
+    if IsValid(poss) and poss:GetNWBool("DBD_IsSurvivor", false) then
+        return poss:GetNWString("DBD_SurvivorState", "healthy") == "dying"
+    end
+    return false
+end
+
 -- List of Killers
 local killersDefault = {
     ["npc_drg_dbdanimatronic"] = "animatronic",
@@ -799,14 +809,6 @@ if SERVER then
 end
 
 if CLIENT then
-    local function LocalPlayerIsDying()
-        local poss = LocalPlayer():GetNW2Entity("DrGBasePossessing", NULL)
-        if IsValid(poss) and poss:GetNWBool("DBD_IsSurvivor", false) then
-            return poss:GetNWString("DBD_SurvivorState", "healthy") == "dying"
-        end
-        return false
-    end
-
     function DBD_TR_Heartbeat(klr)
         if klr ~= Killer then return end
         if IsValid(Killer) then

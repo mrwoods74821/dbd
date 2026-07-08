@@ -15,19 +15,28 @@ ENT.TrapLifeTime = 120
 ENT.TrapLifeTimeAdd = 60
 ENT.TrapDamage = 25
 ENT.TrapVictim = nil
+ENT.InactivePickup = false
 
 ENT.GroundCD = 0
 
 function ENT:Initialize()
 	self:SetModel("models/dbd/trapper_trap.mdl")
-	self:SetSolid(0)
 	self:SetCollisionGroup(COLLISION_GROUP_DEBRIS)
-	self:SetCollisionBounds(Vector(0,0,0),Vector(0,0,0))
 	self:SetHealth(1)
 	self:AddFlags(FL_NOTARGET)
-	timer.Simple(1,function() if IsValid(self) then 
-	self:SetSequence(1)
-	self.IsArmed = true end end)
+	self:SetNWBool('DBDTrapper_InactivePickup', self.InactivePickup == true)
+	if self.InactivePickup then
+		self:SetSolid(SOLID_BBOX)
+		self:SetCollisionBounds(Vector(-18,-18,0),Vector(18,18,8))
+		self:SetSequence(0)
+		self.IsArmed = false
+	else
+		self:SetSolid(0)
+		self:SetCollisionBounds(Vector(0,0,0),Vector(0,0,0))
+		timer.Simple(1,function() if IsValid(self) then 
+		self:SetSequence(1)
+		self.IsArmed = true end end)
+	end
 	self:DoTrapTimer()
 end
 -----------------------------------------------------------
@@ -199,6 +208,8 @@ function ENT:DetectPlayerNoOwner()
 end
 -----------------------------------------------------------
 function ENT:DoTrapTimer()
+	if self.InactivePickup == true then return end
+	if IsValid(self:GetOwner()) then return end
 	-- Only start lifetime expiry if owner allows despawn
 	timer.Simple(1,function() if IsValid(self) then
 		local owner = self:GetOwner()
@@ -222,6 +233,27 @@ function ENT:DetectOwnerPickup()
 		end
 	end
 
+	-- Round-spawned pickup traps are closed/inactive and only add to inventory.
+	if self.InactivePickup == true then
+		if owner.Inventory and owner.Inventory < owner.MaxTraps and owner:GetPos():Distance(self:GetPos()) <= 75 then
+			local aiCanPickup = not requireButton and IsValid(owner.TargetedTrap) and owner.TargetedTrap == self
+			local playerCanPickup = requireButton and IsValid(poss) and poss:KeyDown(IN_ATTACK2)
+			if aiCanPickup or playerCanPickup then
+				owner.Inventory = math.min(owner.MaxTraps, owner.Inventory + 1)
+				self:EmitSound("dbd/trapper/pickup.mp3", 75, 100, 1, CHAN_AUTO, 0, 0, 75)
+				owner:Custom_PlaySequence("pickup_beartrap")
+				if playerCanPickup and owner.DBDFPV_ForcePlayerLook then owner:DBDFPV_ForcePlayerLook(1,true,true) end
+				owner.TrapPlaceCD = CurTime() + 1
+				if IsValid(owner.TargetedTrap) and owner.TargetedTrap == self then
+					owner.TargetedTrap = nil
+				end
+				self:Remove()
+				return
+			end
+		end
+		return
+	end
+
 	-- owner can pick up untriggered or disarmed (triggered) traps to re-add to inventory (requires button when possessed)
 	if owner.Inventory and owner.Inventory < owner.MaxTraps and owner.PickUpCD <= CurTime() then
 		if owner:GetPos():Distance(self:GetPos()) <= 75 then
@@ -235,6 +267,7 @@ function ENT:DetectOwnerPickup()
 					owner.Inventory = math.min(owner.MaxTraps, owner.Inventory + 1)
 					self:EmitSound("dbd/trapper/pickup.mp3", 75, 100, 1, CHAN_AUTO, 0, 0, 75)
 					owner:Custom_PlaySequence("pickup_beartrap")
+					if playerCanPickup and owner.DBDFPV_ForcePlayerLook then owner:DBDFPV_ForcePlayerLook(1,true,true) end
 					-- short cooldown to prevent immediate re-placement after pickup
 					owner.TrapPlaceCD = CurTime() + 1
 					-- clear targeted trap reference
@@ -255,6 +288,7 @@ function ENT:DetectOwnerPickup()
 					owner.Inventory = math.min(owner.MaxTraps, owner.Inventory + 1)
 					self:EmitSound("dbd/trapper/pickup.mp3", 75, 100, 1, CHAN_AUTO, 0, 0, 75)
 					owner:Custom_PlaySequence("pickup_beartrap")
+					if playerCanPickup and owner.DBDFPV_ForcePlayerLook then owner:DBDFPV_ForcePlayerLook(1,true,true) end
 					owner.TrapPlaceCD = CurTime() + 1
 					-- clear targeted trap reference
 					if IsValid(owner.TargetedTrap) and owner.TargetedTrap == self then

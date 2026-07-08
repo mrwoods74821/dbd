@@ -24,11 +24,11 @@ end
 
 GM.DBD_Killers = {
     "npc_drg_dbdtrapper",
-    "npc_drg_dbdhillbilly",
-    "npc_drg_dbdwraith",
-    "npc_drg_dbdnurse",
-    "npc_drg_dbdhuntress",
-    "npc_drg_dbddoctor",
+    -- "npc_drg_dbdhillbilly",
+    -- "npc_drg_dbdwraith",
+    -- "npc_drg_dbdnurse",
+    -- "npc_drg_dbdhuntress",
+    -- "npc_drg_dbddoctor",
 }
 
 GM.DBD_Survivors = {

@@ -66,6 +66,164 @@ local function volunteerStillValid()
     return false
 end
 
+DBD_TRAPPER_WORLD_TRAPS = DBD_TRAPPER_WORLD_TRAPS or {}
+
+local function isUsableTrapperTrapArea(area)
+    return area and area:IsValid() and not area:IsBlocked() and not area:IsUnderwater() and not area:IsDamaging()
+end
+
+local function buildTrapperPlayableAreas(killer)
+    local playable = {}
+    local queue = {}
+
+    local function addSeed(pos)
+        local area = navmesh.GetNearestNavArea(pos, false, 768, false, true)
+        if not isUsableTrapperTrapArea(area) then return end
+        local id = area:GetID()
+        if playable[id] then return end
+        playable[id] = area
+        table.insert(queue, area)
+    end
+
+    if IsValid(killer) then addSeed(killer:GetPos()) end
+    for _, survivor in ipairs(DBD_NPCS.survivors or {}) do
+        if IsValid(survivor) then addSeed(survivor:GetPos()) end
+    end
+    for _, spawnPos in ipairs(DBD_GetSpawnPoints()) do
+        addSeed(spawnPos)
+    end
+
+    local head = 1
+    while head <= #queue do
+        local area = queue[head]
+        head = head + 1
+
+        for _, nextArea in ipairs(area:GetAdjacentAreas()) do
+            if isUsableTrapperTrapArea(nextArea) then
+                local id = nextArea:GetID()
+                if not playable[id] then
+                    playable[id] = nextArea
+                    table.insert(queue, nextArea)
+                end
+            end
+        end
+    end
+
+    return playable
+end
+
+local function getTrapperGroundLevelZ(killer)
+    local zs = {}
+
+    if IsValid(killer) then table.insert(zs, killer:GetPos().z) end
+    for _, survivor in ipairs(DBD_NPCS.survivors or {}) do
+        if IsValid(survivor) then table.insert(zs, survivor:GetPos().z) end
+    end
+    for _, spawnPos in ipairs(DBD_GetSpawnPoints()) do
+        table.insert(zs, spawnPos.z)
+    end
+
+    if #zs == 0 then return nil end
+    table.sort(zs)
+    return zs[math.ceil(#zs * 0.5)]
+end
+
+local function isValidTrapperTrapSpawn(pos, placed, playableAreas, groundLevelZ)
+    local sky = util.TraceLine({
+        start = pos + Vector(0, 0, 32),
+        endpos = pos + Vector(0, 0, 32768),
+        mask = MASK_SOLID_BRUSHONLY,
+    })
+    if sky.Hit and not sky.HitSky then return false end
+
+    local ground = util.TraceLine({
+        start = pos + Vector(0, 0, 96),
+        endpos = pos - Vector(0, 0, 256),
+        mask = MASK_SOLID_BRUSHONLY,
+    })
+    if not ground.HitWorld or ground.HitSky or ground.HitNormal.z < 0.95 then return false end
+
+    local trapPos = ground.HitPos + Vector(0, 0, 2)
+    if groundLevelZ and trapPos.z > groundLevelZ + 160 then return false end
+
+    if playableAreas then
+        local area = navmesh.GetNearestNavArea(trapPos, false, 128, false, true)
+        if not isUsableTrapperTrapArea(area) or not playableAreas[area:GetID()] then return false end
+    end
+
+    local clear = util.TraceHull({
+        start = trapPos + Vector(0, 0, 4),
+        endpos = trapPos + Vector(0, 0, 4),
+        mins = Vector(-22, -22, 0),
+        maxs = Vector(22, 22, 12),
+        mask = MASK_SOLID,
+    })
+    if clear.StartSolid or clear.AllSolid or clear.Hit then return false end
+
+    for _, other in ipairs(placed) do
+        if other:DistToSqr(trapPos) < 600 * 600 then return false end
+    end
+
+    if IsValid(DBD_NPCS.killer) and DBD_NPCS.killer:GetPos():DistToSqr(trapPos) < 600 * 600 then return false end
+    for _, survivor in ipairs(DBD_NPCS.survivors or {}) do
+        if IsValid(survivor) and survivor:GetPos():DistToSqr(trapPos) < 300 * 300 then return false end
+    end
+
+    return trapPos
+end
+
+function DBD_RemoveTrapperWorldTraps()
+    for _, trap in ipairs(DBD_TRAPPER_WORLD_TRAPS or {}) do
+        if IsValid(trap) then trap:Remove() end
+    end
+    DBD_TRAPPER_WORLD_TRAPS = {}
+end
+
+function DBD_SpawnTrapperWorldTraps(killer)
+    DBD_RemoveTrapperWorldTraps()
+    if not IsValid(killer) or killer:GetClass() ~= "npc_drg_dbdtrapper" then return end
+
+    local candidates = {}
+    local playableAreas = nil
+    local groundLevelZ = getTrapperGroundLevelZ(killer)
+    if navmesh.IsLoaded() then
+        playableAreas = buildTrapperPlayableAreas(killer)
+        for _, area in pairs(playableAreas) do
+            if area:GetSizeX() >= 80 and area:GetSizeY() >= 80 then
+                table.insert(candidates, area:GetCenter())
+            end
+        end
+    end
+    if #candidates == 0 then
+        for _, pos in ipairs(DBD_GetSpawnPoints()) do table.insert(candidates, pos) end
+    end
+
+    local placed = {}
+    for _ = 1, 1200 do
+        if #placed >= 20 or #candidates == 0 then break end
+        local base = candidates[math.random(#candidates)]
+        local pos = base + Vector(math.random(-192, 192), math.random(-192, 192), 0)
+        local trapPos = isValidTrapperTrapSpawn(pos, placed, playableAreas, groundLevelZ)
+        if trapPos then
+            local trap = ents.Create("dbd_trappertrap")
+            if IsValid(trap) then
+                trap.InactivePickup = true
+                trap:SetPos(trapPos)
+                trap:SetAngles(Angle(0, math.random(0, 359), 0))
+                trap:SetOwner(killer)
+                trap:Spawn()
+                trap:SetSequence(0)
+                trap.IsArmed = false
+                trap:SetNWBool('DBDTrapper_InactivePickup', true)
+                killer:AddEntityRelationship(trap, D_LI, 99)
+                trap:AddEntityRelationship(killer, D_LI, 99)
+                table.insert(DBD_TRAPPER_WORLD_TRAPS, trap)
+                table.insert(placed, trapPos)
+            end
+        end
+    end
+end
+
 function DBD_StartRound()
     if DBD_IsEditorActive() then
         DBD_SetState(ROUND_WAITING)
@@ -155,6 +313,7 @@ function DBD_StartRound()
 
     -- Hatch spawns at round start, closed. It only opens when one survivor remains.
     DBD_SpawnHatch()
+    DBD_SpawnTrapperWorldTraps(killerNPC)
 
     DBD_SetState(ROUND_ACTIVE)
     DBD_STATE_DEADLINE = CurTime() + DBD_CONVARS.round_time:GetInt()
@@ -194,6 +353,7 @@ function DBD_Cleanup()
     DBD_RemoveGenerators()
     DBD_RemoveEscapeZones()
     DBD_RemoveHatch()
+    DBD_RemoveTrapperWorldTraps()
     DBD_NPCS = { killer = NULL, survivors = {} }
     DBD_PLAYER_NPCS = {}
     DBD_NPC_PLAYER = {}

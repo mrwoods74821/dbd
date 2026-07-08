@@ -43,8 +43,8 @@ ENT.CanSelfTrap = false
 ENT.SelfTrapCD = 0
 ENT.SelfTrapCDTime = 15
 ENT.IsCaughtInTrap = false
-ENT.MaxTraps = 10
-ENT.Inventory = 10
+ENT.MaxTraps = 4
+ENT.Inventory = 2
 ENT.TrapDespawn = true
 ENT.AITrapManage = true
 ENT.AITrapManageMin = 40
@@ -268,17 +268,12 @@ end
 function ENT:GetPossessorPos(tr) 
 	local pcam = self:GetNWEntity('DBDKiller_ViewCam',nil)
 	local viewent = self:GetNW2Entity('DBDOffice_ViewEnt',nil)
-	local cusview = self:GetNWEntity('DBDNB_CusViewEnt',nil)
 
 	if IsValid(pcam) then ----- if the killers Viewcam is active then use the viewcam
 	return pcam:GetPos(),pcam:GetAngles()
 	end
 
-	if IsValid(cusview) then ----- if the killers FPV Force Cam is active then use the viewcam
-	return cusview:GetPos(),cusview:GetAngles()
-	end
-
-	if !IsValid(pcam) and !IsValid(cusview) then ------- if not then do regular view
+	if !IsValid(pcam) then ------- if not then do regular view
 	return tr.HitPos, self:GetPossessor():EyeAngles()
 	end
 end
@@ -303,8 +298,8 @@ function ENT:CustomInitialize_Personal()
 	self.WeaponEnt:SetNW2Bool('DBDNB_IsNoDraw',false)
 
 	-- initialize inventory
-	self.MaxTraps = self.MaxTraps or 10
-	self.Inventory = self.MaxTraps
+	self.MaxTraps = 4
+	self.Inventory = 2
 	self.TrapDespawn = true
 	self.AITrapManageCD = CurTime() + math.random(self.AITrapManageMin, self.AITrapManageMax)
 end
@@ -385,7 +380,7 @@ function ENT:SetCustomStats()
 	self.TrapTime = Creator:GetInfoNum( "dbd_trapper_traptime", 1 )
 	self.TrapDamage = Creator:GetInfoNum( "dbd_trapper_trapdamage", 1 )
 	self.SelfTrapCDTime = Creator:GetInfoNum( "dbd_trapper_selftrap_cd", 1 )
-	self.MaxTraps = Creator:GetInfoNum( "dbd_trapper_trapinventory", 10 )
+	self.MaxTraps = 4
 	self.TrapDespawn = Creator:GetInfoNum( "dbd_trapper_trap_despawn", 1 ) == 1
 	self.AITrapManage = Creator:GetInfoNum( "dbd_trapper_ai_trapmanage", 1 ) == 1
 	self.AITrapManageMin = Creator:GetInfoNum( "dbd_trapper_ai_trapmanage_min", 10 )
@@ -398,8 +393,8 @@ function ENT:SetCustomStats()
 
 	if Creator:GetInfoNum( "dbd_trapper_selftrap", 1 ) == 1 then self.CanSelfTrap = true else self.CanSelfTrap = false end
 
-	-- initialize inventory from ConVar
-	self.Inventory = self.MaxTraps
+	-- initialize inventory
+	self.Inventory = math.min(2, self.MaxTraps)
 
 	self:SetCosmeticsCreator(Creator)
 	if Creator:GetInfoNum( "dbd_trapper_power", 1 ) == 0 then self.HasPower = false else self.HasPower = true  end
@@ -753,7 +748,8 @@ function ENT:PossessorPickupTrap()
 					timer.Simple(0.25, function() if IsValid(pickupSound) then pickupSound:Stop() end end)
 					self.TrapPlaceCD = CurTime() + 1
 					self.TargetedTrap:Remove()
-					self:DBDFPV_ForcePlayerLook(1,true,false)
+					self:Custom_PlaySequence("pickup_beartrap")
+					self:DBDFPV_ForcePlayerLook(1,true,true)
 					self.MeleeCD = CurTime() + 1
 				end
 		end

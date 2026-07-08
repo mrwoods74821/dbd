@@ -152,6 +152,7 @@ end )
 local function DBDIcon(text) --------- make code look somewhat cleaner lol
 	return surface.GetTextureID(text)
 end
+local TrapperBearTrapIcon = Material("dbd/powers and add-ons/trapper/Bear Trap.png", "smooth")
 local function BindD(bind) --------- also to make code look cleaner
 	return input.LookupBinding(bind)
 end
@@ -2385,7 +2386,7 @@ hook.Add( "HUDPaint", "DBDTrapper_PossessorPowerStuff", function()
 
 	-------------------- Cloak Bar ---------------------------------------------
 	
-	local setvalue, setvisible = DBD_ChargeProgress("trapper_set", placingtrap == true, bot:GetNWFloat('DBDTrapper_SetFraction',0))
+	local setvalue, setvisible = DBD_ChargeProgress("trapper_set", placingtrap == true, bot:GetNWFloat('DBDTrapper_SetFraction',0), placingtrap == false)
 	if setvisible then
 	surface.SetTexture(surface.GetTextureID("overlays/dbdshared/progbar_base"))
 	surface.SetDrawColor( Color(255,0,0,128) ) 
@@ -2395,9 +2396,9 @@ hook.Add( "HUDPaint", "DBDTrapper_PossessorPowerStuff", function()
 	surface.SetDrawColor( Color(255, 255, 255, 255) )
 	surface.DrawTexturedRect( scrw / 2 + boxW *-0.49 + boxW * 0.009, scrh / 1.15  - boxH / 2, boxW*setvalue, boxH*0.18 )
 
-	surface.SetTexture(surface.GetTextureID("overlays/Trap"))
+	surface.SetMaterial(TrapperBearTrapIcon)
 	surface.SetDrawColor(color_white)
-	surface.DrawTexturedRect( scrw / 2 + boxW *-0.54, scrh / 1.27  - boxH / 2, boxW*0.15, boxH*0.6 )
+	surface.DrawTexturedRect( scrw / 2 + boxW *-0.54, scrh / 1.27  - boxH / 2 + boxH * 0.16, boxW*0.15, boxH*0.6 )
 	end
 
 
@@ -2420,15 +2421,14 @@ hook.Add( "HUDPaint", "DBDTrapper_PossessorPowerStuff", function()
 		end
 	end
 
+	local max = bot.MaxTraps or 4
 	if IsValid(nearestTrap) and CurTime() > dispcd then
 		if nearestTrap.Triggered then
 			DBD_DrawInputPrompt("+attack2", "Reset Trap", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
-			local inv = bot:GetNWInt('DBDTrapper_Inventory', 0)
-			local max = bot.MaxTraps or GetConVarNumber("dbd_trapper_trapinventory")
 			if inv < max then
 				DBD_DrawInputPrompt("+attack2", "Pick Up Trap", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 			end
-		else
+		elseif inv < max then
 			DBD_DrawInputPrompt("+attack2", "Pick Up Trap", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 		end
 	elseif placingtrap == false and CurTime() > dispcd and bot:GetNWInt('DBDTrapper_TrapCD',0) == 0 then
@@ -2457,28 +2457,22 @@ end )
 		
 
 			for k,v in pairs(ents.FindByClass("dbd_trappertrap")) do
-				local ppos = ply:GetPos() + ply:GetForward()*-25
-				local dist = ppos:Distance(v:GetPos())
-				local dadd = 0
-				if dist >= 400 then
-				
-				dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-				
-				elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-				
-				else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-					
-				end
-	
-				render.SetColorModulation(255,255,255)
-	
-					if dist >= 75 then 
-					
-					render.SetBlend(dadd)
-					render.ModelMaterialOverride(aura_mat)
-					v:DrawModel()
+				if v:GetNWBool('DBDTrapper_InactivePickup',false) then
+					local dist = bot:GetPos():Distance(v:GetPos())
+					local dadd = math.Clamp((dist - 450) / 450, 0, 1)
+		
+					if dadd > 0 then 
+						
+						render.SetColorModulation(1,0.45,0)
+						render.SetBlend(dadd)
+						render.ModelMaterialOverride(aura_mat)
+						v:DrawModel()
+					end
 				end
 			end
+			render.SetBlend(1)
+			render.SetColorModulation(1,1,1)
+			render.ModelMaterialOverride(nil)
 		cam.End3D()
 	
 		end
