@@ -1400,38 +1400,6 @@ local function BindD(bind) --------- also to make code look cleaner
 	return input.LookupBinding(bind)
 end
 
-local function DrawHillbillyTempOutline(x, y, w, h, fraction)
-	fraction = math.Clamp(fraction or 0, 0, 1)
-	if fraction <= 0 then return end
-
-	local thick = math.max(8, math.floor(ScrH() * 0.011))
-	x = x - thick
-	y = y - thick
-	w = w + thick * 2
-	h = h + thick * 2
-	local remaining = (w + h + w + h) * fraction
-	local col = Color(255, 20, 20, 230)
-	surface.SetDrawColor(col)
-
-	local top = math.min(remaining, w)
-	if top > 0 then surface.DrawRect(x, y, top, thick) end
-	remaining = remaining - top
-
-	local right = math.min(math.max(remaining, 0), h)
-	if right > 0 then surface.DrawRect(x + w - thick, y, thick, right) end
-	remaining = remaining - right
-
-	local bottom = math.min(math.max(remaining, 0), w)
-	if bottom > 0 then surface.DrawRect(x + w - bottom, y + h - thick, bottom, thick) end
-	remaining = remaining - bottom
-
-	local left = math.min(math.max(remaining, 0), h)
-	if left > 0 then surface.DrawRect(x, y + h - left, thick, left) end
-end
-
-local hillbillyTempFraction = 0
-
-
 hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	local ply = LocalPlayer()
 	local scrw,scrh = ScrW(), ScrH()
@@ -1461,11 +1429,13 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	surface.SetDrawColor(Color(255,255,255,70))
 	surface.DrawTexturedRect( iconX, iconY, iconW, iconH )
 
-	-- Temperature outline
-	local temp = bot:GetNWFloat('DBDHillbilly_Temp', 0)
-	hillbillyTempFraction = Lerp(math.Clamp(FrameTime() * 8, 0, 1), hillbillyTempFraction, math.Clamp(temp / 100, 0, 1))
-	if hillbillyTempFraction <= 0.001 then hillbillyTempFraction = 0 end
-	DrawHillbillyTempOutline(iconX, iconY, iconW, iconH, hillbillyTempFraction)
+	-- Temperature count
+	local temp = math.Round(bot:GetNWFloat('DBDHillbilly_Temp', 0), 0)
+	surface.SetFont( "HudNumbers" )
+	surface.SetTextColor( col.r, col.g, col.b, 70 )
+	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 )
+	surface.DrawText( temp, true )
+	surface.SetFont( "HudSelectionText" )
  
 	
 	------------------- Button Binding ----------------------------------------------
