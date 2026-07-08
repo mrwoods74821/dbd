@@ -1431,7 +1431,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 
 	-- Temperature count
 	local temp = bot:GetNWFloat('DBDHillbilly_Temp', 0)
-	local displayTemp = math.Round(temp, 0)
+	local displayTemp = math.floor(math.Clamp(temp, 0, 100))
 	surface.SetFont( "HudNumbers" )
 	surface.SetTextColor( col.r, col.g, col.b, 70 )
 	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 )

@@ -31,6 +31,7 @@ ENT.MaxYawRate = 900
 ENT.DefaultYawRate = 900
 ENT.InitialSprintYawRate = 300
 ENT.SprintYawRate = 100
+ENT.ChainsawLookLimit = 65
 ENT.InitialTurnTime = 0.7
 
 -- Animations --
@@ -212,7 +213,7 @@ function ENT:DBDFPV_ForcePlayerLook(dur,useview,usepos,cusang)
 		local base = self.FPVBase
 		local attn = base:LookupAttachment("CamDetails")
 		local att = base:GetAttachment(attn)
-		local ang = att.Ang
+		local ang = Angle(0,att.Ang.y,0)
 
 		if usepos then
 		self.FPVCusView = ents.Create("prop_dynamic")
@@ -227,10 +228,12 @@ function ENT:DBDFPV_ForcePlayerLook(dur,useview,usepos,cusang)
 		self:SetNWEntity('DBDNB_CusViewEnt',cusv)
 		end
 
+
 		if useview then
 		ply:SetNWAngle('DBDNB_TargetView',ang)
 		else
-		ply:SetNWAngle('DBDNB_TargetView',ang + cusang)
+		local add = cusang or Angle(0,0,0)
+		ply:SetNWAngle('DBDNB_TargetView',Angle(0,ang.y + add.y,0))
 		end
 
 		timer.Simple(dur - 0.025,function()
@@ -862,11 +865,29 @@ function ENT:PossessorChainsawCode()
     if self:IsPossessed() then
         local ply = self:GetPossessor()
 
+		if self.Revving then
+			local eyeAng = ply:EyeAngles()
+			local baseYaw = self.ChainsawUseYaw or self:GetAngles().y
+			local lookLimit = self.ChainsawLookLimit or 65
+			local yawDiff = math.AngleDifference(eyeAng.yaw, baseYaw)
+			if math.abs(yawDiff) > lookLimit or eyeAng.r ~= 0 then
+				local clampedYaw = baseYaw + math.Clamp(yawDiff, -lookLimit, lookLimit)
+				ply:SetEyeAngles(Angle(math.Clamp(eyeAng.p, -45, 45), clampedYaw, 0))
+			end
+		end
+
         if self.Sprinting then
             self.PossessionMovement = POSSESSION_MOVE_1DIR
             local ang = self:GetAngles()
-            local plyYaw = ply:EyeAngles().yaw
+            local eyeAng = ply:EyeAngles()
+            local plyYaw = eyeAng.yaw
             local yawDiff = math.AngleDifference(plyYaw, ang.y)
+			local lookLimit = self.ChainsawLookLimit or 65
+			if math.abs(yawDiff) > lookLimit then
+				plyYaw = ang.y + math.Clamp(yawDiff, -lookLimit, lookLimit)
+				ply:SetEyeAngles(Angle(math.Clamp(eyeAng.p, -45, 45), plyYaw, 0))
+				yawDiff = math.AngleDifference(plyYaw, ang.y)
+			end
 
 			self:ReactInCoroutine(function()
 			self:MoveForward(15)
@@ -1271,6 +1292,7 @@ function ENT:ChainsawEndCode(suppressEndSound)
 	self.CanMelee = true
 	self.Sprinting = false
 	self.Revving = false
+	self.ChainsawUseYaw = nil
 	self.PossessionMovement = POSSESSION_MOVE_8DIR
 	self.RunAnimation = ACT_RUN
 	self.WalkAnimation = ACT_RUN
@@ -1350,6 +1372,7 @@ end
 ------------------------------------------------
 function ENT:RevChainsaw() 
 	self.ChainsawRevCharges = 100
+	self.ChainsawUseYaw = self:GetAngles().y
 	local remaining = self.RevTimeAdd * (1 - math.Clamp(self.RevFraction or 0, 0, 1))
 	self.RevTime = CurTime() + remaining
 	self.PowerCD = CurTime() + remaining + 0.5

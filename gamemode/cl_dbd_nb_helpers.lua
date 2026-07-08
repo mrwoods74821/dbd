@@ -307,8 +307,12 @@ hook.Add("PreRender","DBDNB_SetupFPV", function()
 		local attn = fpvbase:LookupAttachment("CamDetails")
 		local att = fpvbase:GetAttachment(attn)
 		cusview:SetPos(att.Pos)
-		cusview:SetAngles(att.Ang)
-		ply:SetEyeAngles(att.Ang)
+		local viewAng = att.Ang
+		if bot:GetClass() == "npc_drg_dbdhillbilly" or bot:GetClass() == "npc_drg_dbdhillbillyteam" then
+			viewAng = Angle(0,viewAng.y,0)
+		end
+		cusview:SetAngles(viewAng)
+		ply:SetEyeAngles(viewAng)
 		end
 
         ------- if the fpv model belongs to the possessed bot then unhide -------
