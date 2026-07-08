@@ -5,7 +5,7 @@
 -- As soon as the killer's terror radius audio (heartbeat / chase music) starts
 -- playing the ambient fades out. When the terror radius audio stops there is
 -- a short delay before a fresh ambient track fades in.
--- When the survivor enters the dying state survivor_down.mp3 loops instead.
+-- When the survivor enters the dying state 1018525471.ogg loops instead.
 -- When healed or killed the down music fades out smoothly.
 --
 -- Key design decision: CSoundPatch objects that sit at volume 0 get culled by
@@ -18,7 +18,7 @@ local AMBIENT_TRACKS = {
     "dbd/music/game/survivor_ambient2.mp3",
     "dbd/music/game/survivor_ambient3.mp3",
 }
-local DOWN_TRACK = "dbd/music/game/survivor_down.mp3"
+local DOWN_TRACK = "dbd/sfx/wasn't in folder/1018525471.ogg"
 
 local AMBIENT_VOL  = 0.5
 local DOWN_VOL     = 0.6

@@ -799,9 +799,25 @@ if SERVER then
 end
 
 if CLIENT then
+    local function LocalPlayerIsDying()
+        local poss = LocalPlayer():GetNW2Entity("DrGBasePossessing", NULL)
+        if IsValid(poss) and poss:GetNWBool("DBD_IsSurvivor", false) then
+            return poss:GetNWString("DBD_SurvivorState", "healthy") == "dying"
+        end
+        return false
+    end
+
     function DBD_TR_Heartbeat(klr)
         if klr ~= Killer then return end
         if IsValid(Killer) then
+            if LocalPlayerIsDying() then
+                if DBD_TR_HeartbeatSound ~= NULL then
+                    DBD_TR_HeartbeatSound:Stop()
+                    DBD_TR_HeartbeatSound = NULL
+                end
+                timer.Simple(0.5, function() if IsValid(Killer) then DBD_TR_Heartbeat(klr) end end)
+                return
+            end
             local distance = LocalPlayer():GetPos():Distance(Killer:GetPos())
             local ControlledVJBaseKiller = Killer:GetNW2Entity("VJBaseController", NULL) == LocalPlayer()
             local ControlledDrGBaseKiller = Killer:GetNW2Entity("DrGBasePossessor", NULL) == LocalPlayer()
@@ -1512,6 +1528,20 @@ hook.Add("Tick", "DBD_TR_Update", function()
             local Volume = TerrorVolume:GetFloat()
             Distances = LocalPlayer():GetPos():Distance(Killer:GetPos())
             Oblivious = LocalPlayer():GetNWBool("DBDDreamWorld", false) or (LocalPlayer():GetNW2Entity("DrGBasePossessing", NULL) ~= NULL and LocalPlayer():GetNW2Entity("DrGBasePossessing"):GetNWBool("DBDDreamWorld", false))
+
+            -- Dying survivors should not hear the terror radius audio.
+            if LocalPlayerIsDying() then
+                DBD_TR_Killer_Normal:ChangeVolume(0, .5)
+                if DBD_TR_UniqueChase ~= NULL then DBD_TR_UniqueChase:ChangeVolume(0, .5) end
+                if killers[Killer:GetClass()] == "default" and DBD_TR_Killer_Chase ~= NULL then DBD_TR_Killer_Chase:ChangeVolume(0, .5) end
+                if DBD_TR_Layer_Lullaby ~= NULL then DBD_TR_Layer_Lullaby:ChangeVolume(0, .5) end
+                DBD_TR_Layer_Chase:ChangeVolume(0, .5)
+                DBD_TR_Layer_Close:ChangeVolume(0, .5)
+                DBD_TR_Layer_Near:ChangeVolume(0, .5)
+                DBD_TR_Layer_Far:ChangeVolume(0, .5)
+                LocalPlayer():SetNWBool("TR_InRadius", false)
+                return
+            end
 
             if LocalPlayer():Health() > 0 and not (ControlledDrGBaseKiller or ControlledVJBaseKiller) then
 
