@@ -1433,8 +1433,7 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 
 	-- Temperature count
 	local temp = bot:GetNWFloat('DBDHillbilly_Temp', 0)
-	local tempRate = temp > hillbillyDisplayedTemp and 8 or 35
-	hillbillyDisplayedTemp = math.Approach(hillbillyDisplayedTemp, temp, FrameTime() * tempRate)
+	hillbillyDisplayedTemp = math.Approach(hillbillyDisplayedTemp, temp, FrameTime() * 8)
 	local displayTemp = math.Round(hillbillyDisplayedTemp, 0)
 	surface.SetFont( "HudNumbers" )
 	surface.SetTextColor( col.r, col.g, col.b, 70 )

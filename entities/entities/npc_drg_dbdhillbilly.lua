@@ -1258,6 +1258,9 @@ function ENT:ChainsawEndCode(suppressEndSound)
 	if wasSprinting and not suppressEndSound then
 		self:PlayChainsawEndSound()
 	end
+	if self:ChainsawOn() then
+		self.TempDecreaseCD = CurTime() + 3
+	end
 
 	self.OpenCD = CurTime() + 2
 	self.PowerCD = CurTime() + 2
