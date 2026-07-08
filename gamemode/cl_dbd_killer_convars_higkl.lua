@@ -1400,6 +1400,31 @@ local function BindD(bind) --------- also to make code look cleaner
 	return input.LookupBinding(bind)
 end
 
+local function DrawHillbillyTempOutline(x, y, w, h, fraction)
+	fraction = math.Clamp(fraction or 0, 0, 1)
+	if fraction <= 0 then return end
+
+	local thick = math.max(2, math.floor(ScrH() * 0.003))
+	local remaining = (w + h + w + h) * fraction
+	local col = Color(255, 20, 20, 230)
+	surface.SetDrawColor(col)
+
+	local top = math.min(remaining, w)
+	if top > 0 then surface.DrawRect(x, y, top, thick) end
+	remaining = remaining - top
+
+	local right = math.min(math.max(remaining, 0), h)
+	if right > 0 then surface.DrawRect(x + w - thick, y, thick, right) end
+	remaining = remaining - right
+
+	local bottom = math.min(math.max(remaining, 0), w)
+	if bottom > 0 then surface.DrawRect(x + w - bottom, y + h - thick, bottom, thick) end
+	remaining = remaining - bottom
+
+	local left = math.min(math.max(remaining, 0), h)
+	if left > 0 then surface.DrawRect(x, y + h - left, thick, left) end
+end
+
 
 hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 	local ply = LocalPlayer()
@@ -1422,17 +1447,17 @@ hook.Add( "HUDPaint", "DBDHillbilly_PossessorPowerStuff", function()
 
 	------------------- Power Icon ----------------------------------------------
 	surface.SetTexture(DBDIcon("overlays/dbdhillbilly/dbdhillbilly_icon")) 
+	local iconX = scrw * 0.475 + boxW *-1.8
+	local iconY = scrh / 1.13 + scrh * 0.04 - boxH / 2
+	local iconW = boxW*0.2
+	local iconH = boxH*0.8
 	
 	surface.SetDrawColor(Color(255,255,255,70))
-	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
+	surface.DrawTexturedRect( iconX, iconY, iconW, iconH )
 
-	-- Temperature count
+	-- Temperature outline
 	local temp = bot:GetNWInt('DBDHillbilly_Temp', 0)
-	surface.SetFont( "HudNumbers" )
-	surface.SetTextColor( col.r, col.g, col.b, 70 )
-	surface.SetTextPos( scrw * 0.475 + boxW *-1.632, scrh / 1.17 + scrh * 0.04 - boxH / 2 )
-	surface.DrawText( temp, true )
-	surface.SetFont( "HudSelectionText" )
+	DrawHillbillyTempOutline(iconX, iconY, iconW, iconH, temp / 100)
  
 	
 	------------------- Button Binding ----------------------------------------------
