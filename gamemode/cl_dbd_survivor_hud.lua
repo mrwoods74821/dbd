@@ -170,11 +170,13 @@ local function ChargeProgress(key, active, targetFraction, committed, fallbackRa
 	if active then
 		if entry.lastFraction and entry.lastActiveSeen and now > entry.lastActiveSeen then
 			local rate = (targetFraction - entry.lastFraction) / (now - entry.lastActiveSeen)
-			if rate > 0 then entry.fillRate = rate end
+			if rate > 0 then entry.fillRate = Lerp(0.25, entry.fillRate or rate, rate) end
 		end
 		entry.lastFraction = targetFraction
 		entry.lastActiveSeen = now
-		entry.displayed = math.Approach(entry.displayed or 0, targetFraction, (entry.fillRate or fallbackRate) * FrameTime())
+		local t = math.Clamp(FrameTime() * PROGRESS_SMOOTH_RATE, 0, 1)
+		entry.displayed = Lerp(t, entry.displayed or 0, targetFraction)
+		if entry.displayed > targetFraction then entry.displayed = targetFraction end
 		entry.wasFull = targetFraction >= 0.995
 		entry.active = true
 	else
