@@ -43,11 +43,10 @@ if SERVER then -- [[ SERVER SECTION ]] --
         self.HealthState = "dying"
         self.HealProgress = 0
         self:SetMaxHealth(self.DyingTimeDefault)
-        if self.DyingTimeReset then
-            self:SetHealth(self.DyingTimeDefault)
-        else
-            self:SetHealth(self.DyingTime)
-        end
+        -- Always reset the bleed-out timer to full on every down so the progress
+        -- bar never resumes from a previous dying state.
+        self:SetHealth(self.DyingTimeDefault)
+        self.DyingTime = self.DyingTimeDefault
 
         self:EnableGodMode()
         self:ResetMovementSpeed()
