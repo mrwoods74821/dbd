@@ -306,6 +306,16 @@ hook.Add("StartCommand", "DBD_InputFilter", function(ply, cmd)
         cmd:SetUpMove(0)
         ply:SetEyeAngles(possessedNpc.DBD_LockerFreezeAng)
     end
+
+    -- Freeze camera during melee attacks so the FPV stays aligned.
+    if IsValid(possessedNpc) and possessedNpc:IsPossessed() and possessedNpc.IsMeleeAttacking and possessedNpc.IsMeleeAttacking == true then
+        if not possessedNpc.DBD_MeleeFreezeAng then
+            possessedNpc.DBD_MeleeFreezeAng = ply:EyeAngles()
+        end
+        ply:SetEyeAngles(possessedNpc.DBD_MeleeFreezeAng)
+    elseif IsValid(possessedNpc) and possessedNpc.DBD_MeleeFreezeAng then
+        possessedNpc.DBD_MeleeFreezeAng = nil
+    end
 end)
 
 hook.Add("PlayerDisconnected", "DBD_ClearSpamState", function(ply)

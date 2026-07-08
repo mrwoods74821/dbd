@@ -569,11 +569,11 @@ function ENT:OpenLocker(lock)
 		if self:IsViableLockerVictim(lock) then 
 		self:RemoveIdleGestureTemp(3.5)
 		self.PhaseCD = CurTime() + 3.5
-		self:Custom_PlaySequence("SearchAttack")
+		self:Custom_PlaySequence("search")
 		lock:SearchFound(self)		
 		else
 		self:RemoveIdleGestureTemp(2.8)
-		self:Custom_PlaySequence("Search")
+		self:Custom_PlaySequence("search")
 		lock:SearchEmpty(self)
 		end
 		

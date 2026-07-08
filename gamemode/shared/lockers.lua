@@ -96,15 +96,59 @@ local vmeta = FindMetaTable( "Vehicle" )
 function vmeta:SearchEmpty(bot)
 	bot.StunCD = CurTime() + 2
 	self:SetNWBool('DBDLocker_RecentlySearched',true)
-	self:ResetSequence(4)
-	timer.Create( "DBD_LockerJM_"..self:EntIndex(), math.random(45,60), 1, function() if IsValid(self) then self:SetNWBool('DBDLocker_RecentlySearched',false) end end )	
+
+	-- self:EmitSound("dbd/lockerent/openfast.mp3", 90, 100)
+	-- self:EmitSound("dbd/lockerent/open" .. math.random(1, 2) .. ".mp3", 90, 100)
+
+	local seq = self:LookupSequence("closet01_dooropenempty")
+	if seq and seq >= 0 then
+		self:ResetSequenceInfo()
+		self:SetSequence(seq)
+		self:SetCycle(0)
+		self:SetPlaybackRate(1)
+	end
+
+	timer.Create( "DBD_LockerJM_"..self:EntIndex(), math.random(45,60), 1, function() if IsValid(self) then self:SetNWBool('DBDLocker_RecentlySearched',false) end end )
+
+	timer.Simple(1, function()
+		if not IsValid(self) then return end
+		-- self:EmitSound("dbd/lockerent/squeak" .. math.random(1, 2) .. ".mp3", 90, 100)
+		-- self:EmitSound("dbd/lockerent/closefast.mp3", 90, 100)
+		local idle = self:LookupSequence("idle")
+		if not idle or idle < 0 then idle = 0 end
+		self:ResetSequenceInfo()
+		self:SetSequence(idle)
+		self:SetPlaybackRate(1)
+	end)
 end
 
 function vmeta:SearchFound(bot)
 	bot.StunCD = CurTime() + 4
 	self:SetNWBool('DBDLocker_RecentlySearched',true)
-	self:ResetSequence(5)
+
+	-- self:EmitSound("dbd/lockerent/openfast.mp3", 90, 100)
+	-- self:EmitSound("dbd/lockerent/open" .. math.random(1, 2) .. ".mp3", 90, 100)
+
+	local seq = self:LookupSequence("closet01_dooropenempty")
+	if seq and seq >= 0 then
+		self:ResetSequenceInfo()
+		self:SetSequence(seq)
+		self:SetCycle(0)
+		self:SetPlaybackRate(1)
+	end
+
 	timer.Create( "DBD_LockerJMFOUND_"..self:EntIndex(),2, 1, function() if IsValid(self:GetDriver()) and IsValid(bot) then
 	self:GetDriver():Kill()
 	end end )
+
+	timer.Simple(1, function()
+		if not IsValid(self) then return end
+		-- self:EmitSound("dbd/lockerent/squeak" .. math.random(1, 2) .. ".mp3", 90, 100)
+		-- self:EmitSound("dbd/lockerent/closefast.mp3", 90, 100)
+		local idle = self:LookupSequence("idle")
+		if not idle or idle < 0 then idle = 0 end
+		self:ResetSequenceInfo()
+		self:SetSequence(idle)
+		self:SetPlaybackRate(1)
+	end)
 end

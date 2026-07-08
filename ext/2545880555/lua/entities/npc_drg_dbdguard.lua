@@ -1146,7 +1146,7 @@ function ENT:OpenLocker(lock)
 
 
 		if self:IsViableLockerVictim(lock) then 
-		self:Custom_PlaySequence("SearchAttack")
+		self:Custom_PlaySequence("search")
 		lock:SearchFound(self)
 		end
 

@@ -681,11 +681,11 @@ function ENT:OpenLocker(lock)
 
 
 		if self:IsViableLockerVictim(lock) then 
-		self:Custom_PlaySequence("SearchAttack")
+		self:Custom_PlaySequence("search")
 		lock:SearchFound(self)	
 		timer.Simple(0.44,function() if IsValid(self) then self:DBD_LockerFoundSound() end end)
 		else
-		self:Custom_PlaySequence("Search")
+		self:Custom_PlaySequence("search")
 		lock:SearchEmpty(self)
 		timer.Simple(0.25,function() if IsValid(self) then self:DBD_LockerSearchSound() end end)
 		end

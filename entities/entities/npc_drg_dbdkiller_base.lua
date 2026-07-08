@@ -996,8 +996,11 @@ function ENT:OpenLocker(lock)
 			if IsValid(ply) then self.DBD_LockerFreezeAng = ply:EyeAngles() end
 		end
 		if self:GetClass() == "npc_drg_dbdhuntress" then
-			self:OpenHuntressLocker(lock)
-			return
+			if self.HatchetCount < self.MaxHatchetCount then
+				self:OpenHuntressLocker(lock)
+				return
+			end
+			self:SpawnHuntressLockerHatchets(lock)
 		end
 
 		self:Custom_LockerOpen()
@@ -1008,12 +1011,11 @@ function ENT:OpenLocker(lock)
 		
 		self:MoveToLockerUsePosition(lock)
 
+		self:Custom_PlaySequence("search")
 
 		if self:IsViableLockerVictim(lock) then 
-		self:Custom_PlaySequence("SearchAttack")
 		lock:SearchFound(self)		
 		else
-		self:Custom_PlaySequence("Search")
 		lock:SearchEmpty(self)
 		end
 		
@@ -1021,6 +1023,9 @@ function ENT:OpenLocker(lock)
 		self.IsKicking = false
 		self:SetNWBool("DBD_LockerSearching", false)
 		self.DBD_LockerFreezeAng = nil
+		if self:GetClass() == "npc_drg_dbdhuntress" then
+			self:ClearHuntressLockerHatchets(lock)
+		end
 		end end)
 
 		end
@@ -1081,6 +1086,19 @@ function ENT:OpenHuntressLocker(lock)
 	self:ClearPatrols()
 	self:MoveToLockerUsePosition(lock)
 	self:SpawnHuntressLockerHatchets(lock)
+
+	-- Mirror the normal locker-search camera lock.
+	-- The generic OpenLocker path calls Custom_LockerOpen() and freezes the
+	-- possessor's camera/movement; this specialized hatchet-refill path
+	-- skipped both, leaving the camera free while the FPV body animated.
+	self:SetNWBool("DBD_LockerSearching", true)
+	if self:IsPossessed() then
+		local ply = self:GetPossessor()
+		if IsValid(ply) then self.DBD_LockerFreezeAng = ply:EyeAngles() end
+	end
+	self:DBDFPV_ForcePlayerLook(5, true, true)
+
+	self:Custom_PlaySequence("search")
 
 	lock:EmitSound("dbd/lockerent/openfast.mp3", 90, 100)
 	lock:EmitSound("dbd/lockerent/open" .. math.random(1, 2) .. ".mp3", 90, 100)

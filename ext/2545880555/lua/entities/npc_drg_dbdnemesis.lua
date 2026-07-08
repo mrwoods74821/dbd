@@ -790,14 +790,14 @@ function ENT:OpenLocker(lock)
 
 
 		if self:IsViableLockerVictim(lock) then 
-		self:Custom_PlaySequence("SearchAttack")
+		self:Custom_PlaySequence("search")
 		self:DBDFPV_ForcePlayerLook(2,true,false)
 		lock:SearchFound(self)
 		timer.Simple(0.55,function() if IsValid(self) and CurTime() > self.StarsCD then
 		self:EmitSound("dbdnem_stars"..math.random(1,3),85,100)
 		end end)
 		else
-		self:Custom_PlaySequence("Search")
+		self:Custom_PlaySequence("search")
 		self:DBDFPV_ForcePlayerLook(2,true,false)
 		lock:SearchEmpty(self)
 		end

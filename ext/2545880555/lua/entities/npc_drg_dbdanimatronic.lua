@@ -1398,14 +1398,14 @@ function ENT:OpenLocker(lock)
 		self:CancelWipe()
 		self:RemoveAllGestures()
 
-		self:Custom_PlaySequence("SearchAttack")
+		self:Custom_PlaySequence("search")
 		
 		lock:SearchFound(self)
 		
 		timer.Simple(0.9,function() if IsValid(self) then self:IncreaseYRSmileFlex(0.05,55,0.25) end end)
 		timer.Simple(0.15,function() if IsValid(self) and CurTime() > self.LockerDCD then  self:DoLockerFoundDialogue() end end)
 		else
-		self:Custom_PlaySequence("Search")
+		self:Custom_PlaySequence("search")
 		lock:SearchEmpty(self)
 		
 		end

@@ -581,11 +581,11 @@ function ENT:OpenLocker(lock)
 
 
 		if self:IsViableLockerVictim(lock) then 
-		self:Custom_PlaySequence("SearchAttack")
+		self:Custom_PlaySequence("search")
 		lock:SearchFound(self)		
 		self.DisplayCD = CurTime() + 4
 		else
-		self:Custom_PlaySequence("Search")
+		self:Custom_PlaySequence("search")
 		lock:SearchEmpty(self)
 		end
 		
