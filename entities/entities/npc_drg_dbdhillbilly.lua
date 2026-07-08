@@ -81,7 +81,6 @@ ENT.OverHeated = false
 ENT.InitTempAdd = 0
 ENT.IncreaseTempAmount = 2
 ENT.TempDecreaseCD = 0
-ENT.TempIncreaseCD = 0
 ENT.TemperatureRevAdd = 0
 ENT.ChainsawSoundCD = 0
 ENT.TemperatureResetCD = 0
@@ -1011,10 +1010,10 @@ function ENT:CancelChainsawPossessor()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:ChainsawIncreaseTemperature() 
-	if CurTime() > self.TempIncreaseCD and self.Sprinting == true then
-	self.TempIncreaseCD = CurTime() + 1
-	self.Temperature = math.min(100,self.Temperature + self.IncreaseTempAmount + self.TemperatureRevAdd*0.33)
-	self.TemperatureRevAdd = math.min(25,self.TemperatureRevAdd + 2)
+	if self.Sprinting == true then
+	local dt = FrameTime()
+	self.Temperature = math.min(100,self.Temperature + (self.IncreaseTempAmount + self.TemperatureRevAdd*0.33)*dt)
+	self.TemperatureRevAdd = math.min(25,self.TemperatureRevAdd + 2*dt)
 
 	
 	if self.Temperature == 100 and self.OverHeated == false then 
@@ -1029,8 +1028,8 @@ end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:ChainsawDecreaseTemperature() --- haha copy and paste go brr
 	if CurTime() > self.TempDecreaseCD and !self:ChainsawOn() then
-	self.TempDecreaseCD = CurTime() +  1
-	self.Temperature = math.max(0,self.Temperature - self.CSCooldownAmount + self.TemperatureRevAdd*0.15 - 1)
+	local decreaseRate = math.max(0,self.CSCooldownAmount - self.TemperatureRevAdd*0.15 + 1)
+	self.Temperature = math.max(0,self.Temperature - decreaseRate*FrameTime())
 	
 	
 	if self.Temperature == 0 and self.OverHeated == true then 
@@ -1402,7 +1401,6 @@ function ENT:DoChainsawSprint()
 	self.Sprinting = true
 	self.Revving = false
 	self.RevFraction = 0
-	self.TempIncreaseCD = CurTime() + 1
 	self.LimitMovement = true
 	self:RemoveGesture(ACT_SPECIAL_ATTACK1)
 	self.RunAnimation = ACT_RUN_AIM
