@@ -212,7 +212,7 @@ function ENT:DBDDoorPopup()
 		end
 		
 		local startpos = self:GetShootPos() + self:GetUp()*10
-		local endpos2 = startpos + ply:GetAimVector()*130
+		local endpos2 = startpos + ply:GetAimVector()*80
 		local doortbl = {
 		prop_door_rotating = true,
 		prop_door = true,
@@ -964,7 +964,7 @@ end
 function ENT:OpenTargetedLocker()
 	if self.IsKicking == false and self.SearchingLocker == true and IsValid(self.Locker) and CurTime() > self.OpenCD then
 		
-		if self.Locker:GetPos():Distance(self:GetPos()) < 80 and self.Locker:Visible(self) then
+		if self.Locker:GetPos():Distance(self:GetPos()) < 60 and self.Locker:Visible(self) then
 			self:CancelLockerSearch()
 			self:OpenLocker(self.Locker)
 			self.Locker = nil
@@ -983,7 +983,7 @@ function ENT:IsViableLockerVictim(lock)
 end
 function ENT:MoveToLockerUsePosition(lock)
 	if self:IsPossessed() then return end
-	local pos = lock:GetPos() - lock:GetForward() * 85
+	local pos = lock:GetPos() - lock:GetForward() * 65
 
 	self:SetPos(pos)
 end
