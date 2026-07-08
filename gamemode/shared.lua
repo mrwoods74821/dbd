@@ -23,10 +23,10 @@ function GM:CreateTeams()
 end
 
 GM.DBD_Killers = {
-    -- Huntress only while testing killer gameplay.
-    "npc_drg_dbdhuntress",
+    -- Wraith only while testing killer gameplay.
+    -- "npc_drg_dbdhuntress",
     -- "npc_drg_dbdhillbilly",
-    -- "npc_drg_dbdwraith",
+    "npc_drg_dbdwraith",
     -- "npc_drg_dbdnurse",
     -- "npc_drg_dbdtrapper",
     -- "npc_drg_dbddoctor",
