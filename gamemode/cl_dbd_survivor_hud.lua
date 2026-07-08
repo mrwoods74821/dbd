@@ -114,6 +114,7 @@ local PROGRESS_SMOOTH_RATE = 8    -- higher = snappier catch-up
 local PROGRESS_SESSION_GAP = 0.2  -- seconds a bar can be hidden before the
                                   -- next draw is treated as a new session
 local CHARGE_FALLBACK_RATE = 1
+local CHARGE_DRAIN_MULTIPLIER = 0.2
 
 -- Returns a smoothed progress value for `key`, animating toward `target`.
 -- Must be called every frame the bar is drawn.
@@ -195,7 +196,7 @@ local function ChargeProgress(key, active, targetFraction, committed, fallbackRa
 		entry.active = false
 		entry.lastTarget = nil
 		entry.lastActiveSeen = nil
-		entry.displayed = math.Approach(entry.displayed or 0, 0, (entry.fillRate or fallbackRate) * FrameTime())
+		entry.displayed = math.Approach(entry.displayed or 0, 0, (entry.fillRate or fallbackRate) * CHARGE_DRAIN_MULTIPLIER * FrameTime())
 		if entry.displayed <= 0.001 then entry.displayed = 0 end
 	end
 
