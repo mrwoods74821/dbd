@@ -266,8 +266,13 @@ DBD_LAST_PRESS = DBD_LAST_PRESS or {}
 hook.Add("StartCommand", "DBD_InputFilter", function(ply, cmd)
     if not DBD_PLAYER_NPCS[ply] then return end
 
+    local possessedNpc = DBD_PLAYER_NPCS[ply]
+    if IsValid(possessedNpc) then
+        possessedNpc.DBD_PossessorJumpDown = cmd:KeyDown(IN_JUMP)
+    end
+
     -- Killers can't jump (keeps them grounded); survivors need IN_JUMP to vault.
-    if DBD_NPC_ROLE[DBD_PLAYER_NPCS[ply]] == "killer" then
+    if DBD_NPC_ROLE[possessedNpc] == "killer" then
         cmd:RemoveKey(IN_JUMP)
     end
     cmd:RemoveKey(KEY_V)
@@ -293,6 +298,14 @@ hook.Add("StartCommand", "DBD_InputFilter", function(ply, cmd)
 
     DBD_PREV_BUTTONS[ply] = cur
     DBD_LAST_PRESS[ply] = press
+
+    -- Freeze movement and camera during locker interaction.
+    if IsValid(possessedNpc) and possessedNpc.DBD_LockerFreezeAng then
+        cmd:SetForwardMove(0)
+        cmd:SetSideMove(0)
+        cmd:SetUpMove(0)
+        ply:SetEyeAngles(possessedNpc.DBD_LockerFreezeAng)
+    end
 end)
 
 hook.Add("PlayerDisconnected", "DBD_ClearSpamState", function(ply)

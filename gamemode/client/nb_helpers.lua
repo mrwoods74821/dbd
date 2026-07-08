@@ -221,7 +221,7 @@ local tab = {
 	local door = bot:GetNWEntity('DBDNB_DoorEntity',nil)
 	local kicking = bot:GetNWBool('DBDNB_Kicking',false)
 	
-	if IsValid(door) and door != "NONE" and kicking == false then
+	if IsValid(door) and door:GetClass() != "prop_vehicle_prisoner_pod" and kicking == false then
 	local pos = door:WorldSpaceCenter() + Vector(0,0,10)
 	pos = pos:ToScreen()
 

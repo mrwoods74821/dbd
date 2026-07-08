@@ -755,11 +755,19 @@ local DBD_InputPromptQueue = {}
 local DBD_InputPromptFrame = -1
 
 local function DBD_DrawInputPromptNow(prompt, x, y)
-	DBD_DrawButton(prompt.binding, x, y, prompt.btnSize, prompt.btnSize, prompt.btnColor)
-	draw.DrawText(prompt.text, prompt.font, x + prompt.btnSize + prompt.gap, y + prompt.btnSize / 2 - prompt.textH / 2, prompt.textColor, TEXT_ALIGN_LEFT)
+	local halfBtn = prompt.btnSize / 2
+	local btnY = y - halfBtn
+	if prompt.keyTexture then
+		surface.SetTexture(prompt.keyTexture)
+		surface.SetDrawColor(prompt.btnColor)
+		surface.DrawTexturedRect(x, btnY, prompt.btnSize, prompt.btnSize)
+	else
+		DBD_DrawButton(prompt.binding, x, btnY, prompt.btnSize, prompt.btnSize, prompt.btnColor)
+	end
+	draw.DrawText(prompt.text, prompt.font, x + prompt.btnSize + prompt.gap, y - prompt.textH / 2, prompt.textColor, TEXT_ALIGN_LEFT)
 end
 
-function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor)
+function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor, keyTexture, btnSize)
 	local frame = FrameNumber()
 	if DBD_InputPromptFrame ~= frame then
 		DBD_InputPromptFrame = frame
@@ -770,7 +778,7 @@ function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor)
 	textColor = textColor or color_white
 	font = font or "TargetID"
 	btnColor = btnColor or color_white
-	local btnSize = 64
+	btnSize = btnSize or 64
 	local gap = 8
 	surface.SetFont(font)
 	local textW, textH = surface.GetTextSize(text)
@@ -784,6 +792,7 @@ function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor)
 		textColor = textColor,
 		font = font,
 		btnColor = btnColor,
+		keyTexture = keyTexture,
 		btnSize = btnSize,
 		gap = gap,
 		textH = textH,

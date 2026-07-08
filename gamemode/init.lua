@@ -3,6 +3,7 @@ AddCSLuaFile("shared.lua")
 AddCSLuaFile("client/hud.lua")
 AddCSLuaFile("client/net.lua")
 AddCSLuaFile("client/editor.lua")
+AddCSLuaFile("client/locker_esp.lua")
 
 -- DBD NPC client/shared files
 AddCSLuaFile("client/nb_helpers.lua")
@@ -30,6 +31,7 @@ include("server/round.lua")
 include("server/players.lua")
 include("server/generators.lua")
 include("server/hatch.lua")
+include("server/lockers.lua")
 include("server/bsp_static.lua")
 include("server/editor.lua")
 
@@ -73,6 +75,49 @@ concommand.Add("dbd_volunteer_killer", function(ply)
     if not IsValid(ply) then return end
     DBD_VOLUNTEER_KILLER = ply
     DBD_BroadcastMsg(ply:Nick() .. " volunteered as killer next round")
+end)
+
+concommand.Add("dbd_print_dynamic_props", function(ply)
+    if IsValid(ply) and not ply:IsAdmin() then return end
+
+    local props = {}
+    for _, ent in ipairs(ents.GetAll()) do
+        local class = ent:GetClass()
+        if class == "prop_dynamic" or class == "prop_dynamic_override" then
+            local pos = ent:GetPos()
+            local ang = ent:GetAngles()
+            table.insert(props, {
+                class = class,
+                model = ent:GetModel() or "",
+                name = ent:GetName() or "",
+                pos = { x = pos.x, y = pos.y, z = pos.z },
+                ang = { p = ang.p, y = ang.y, r = ang.r },
+            })
+        end
+    end
+
+    if not file.IsDir("dbd", "DATA") then file.CreateDir("dbd") end
+
+    local path = "dbd/" .. game.GetMap() .. "_dynamic_props.json"
+    file.Write(path, util.TableToJSON(props, true))
+
+    print(string.format("[DBD] Dynamic props on %s: %d", game.GetMap(), #props))
+    print("[DBD] Wrote data/" .. path)
+    for i, prop in ipairs(props) do
+        print(string.format(
+            "[DBD] #%03d class=%s model=%s name=%s pos=Vector(%.2f, %.2f, %.2f) ang=Angle(%.2f, %.2f, %.2f)",
+            i,
+            prop.class,
+            prop.model,
+            prop.name,
+            prop.pos.x,
+            prop.pos.y,
+            prop.pos.z,
+            prop.ang.p,
+            prop.ang.y,
+            prop.ang.r
+        ))
+    end
 end)
 
 function GM:Initialize()

@@ -527,6 +527,8 @@ function ENT:OnAnimEvent(event, data, cycle)
 end
 ------------------------------------------------    
 function ENT:OnIdle()
+	if self.SearchingHuntressLocker then return end
+
 	if IsValid(self.Locker) then
 	local attach = self.Locker:GetAttachment(6)
 	self.SearchingLocker = true
@@ -802,16 +804,21 @@ function ENT:UnmuteLullabye()
 	end
 end
 ------------------------------------------------   
-function ENT:PossessorHatchetCode() 
+function ENT:PossessorHatchetCode()
 	if self:IsPossessed() and self.HasPower == true then
-	
+
 	local ply = self:GetPossessor()
-	
+
 	if self.Aiming == true then
 	self.LullabyeToggleCD = CurTime() + 1
 	end
-	
-	if self.IsKicking == false and self.Aiming == false and CurTime() > self.HatchetCD and !self:IsMeleeBusy() and ply:KeyDown(IN_ATTACK2) and self.HatchetCount > 0 then
+
+	if self.IsKicking then
+		if self.Aiming then self:CancelHatchet() end
+		return
+	end
+
+	if self.Aiming == false and CurTime() > self.HatchetCD and !self:IsMeleeBusy() and ply:KeyDown(IN_ATTACK2) and self.HatchetCount > 0 then
 	self:AimHatchet()
 	end
 	
@@ -955,7 +962,8 @@ function ENT:DrainAimCharges()
 	end
 end
 ------------------------------------------------   
-function ENT:AIThrowHatchet() 
+function ENT:AIThrowHatchet()
+	if self.IsKicking then return end
 	if self.Aiming == true and self:HasEnemy() and CurTime() > self.AIAimCD then
 
 	local Enemy = self:GetEnemy()
@@ -1290,18 +1298,16 @@ function ENT:DoAttackSound()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:StartLullabye()
-	
-	if self.HasLullabye == true then
+	if self.HasLullabye ~= true then return end
+	if self.LullabyeSound then return end
+
+	self.LullabyeSound = CreateSound(self, "dbd/huntress/mu_k08_lullaby.wav")
+	if not self.LullabyeSound then return end
+
 	self.LullabyeOn = true
-	self.LullabyeSound = CreateSound(self,"dbd/huntress/mu_k08_lullaby.wav")
 	self.LullabyeSound:SetSoundLevel(100)
-	self.LullabyeSound:PlayEx(self.LullabyeVolume,92)
-	self.LullabyeSound:SetSoundLevel(100)
-	end
-
-
+	self.LullabyeSound:PlayEx(self.LullabyeVolume, 92)
 end
-
 local FootstepMaterials = {
     [85] = { sounds = "dirt",     volume = 0.25 },
     [68] = { sounds = "dirt",     volume = 0.25 },
@@ -1590,6 +1596,20 @@ end
 ------------------------------------------------   
 function ENT:CustomThinkFuncs()
 	self:DBDFPV_HandlePlayerFOV()
+
+	-- Recover lullaby if CreateSound failed or the sound channel died.
+	if self.HasLullabye and CurTime() > (self.DBD_LullabyeRetryCD or 0) then
+		local needsRestart = not self.LullabyeSound
+		if self.LullabyeSound and self.LullabyeOn and isfunction(self.LullabyeSound.IsPlaying) and not self.LullabyeSound:IsPlaying() then
+			needsRestart = true
+		end
+		if needsRestart then
+			self.DBD_LullabyeRetryCD = CurTime() + 3
+			if self.LullabyeSound then self.LullabyeSound:Stop() end
+			self.LullabyeSound = nil
+			self:StartLullabye()
+		end
+	end
 
 	if self.Aiming and CurTime() > self.PowerAddT then
 	local max = 5000

@@ -131,6 +131,7 @@ ENT.BloodLustLevel = 0
 ENT.LockerEnt = nil
 ENT.UseLockers = true
 ENT.SearchingLocker = false
+ENT.SearchingHuntressLocker = false
 ENT.GiveUpPlayerLockerCD = 0
 ENT.CancelLockerSearchCD = 0
 ENT.OpenCD = 0
@@ -180,9 +181,10 @@ function ENT:DBDDoorPopup()
 	if self:IsPossessed() and !self:UsingPower() then
 		local ply = self:GetPossessor()
 		local door = self:GetNWEntity('DBDNB_DoorEntity',nil)
+		local jumpDown = self.DBD_PossessorJumpDown or ply:KeyDown(IN_JUMP)
 		
 		if IsValid(door) then
-			if  door:GetClass() != "prop_vehicle_prisoner_pod" and ply:KeyDown(IN_JUMP) and CurTime() > self.OpenCD and CurTime() > self.DoorCheckCD and self.IsKicking == false then
+			if  door:GetClass() != "prop_vehicle_prisoner_pod" and jumpDown and CurTime() > self.OpenCD and CurTime() > self.DoorCheckCD and self.IsKicking == false then
 				if self:IsDoorLocked(door) == false then
 				self.DoorCheckCD = CurTime() + 1.5
 				
@@ -201,7 +203,7 @@ function ENT:DBDDoorPopup()
 				end
 			end
 			
-			if door:GetClass() == "prop_vehicle_prisoner_pod" and ply:KeyDown(IN_JUMP) and CurTime() > self.OpenCD and CurTime() > self.LockerCD and !self:IsMeleeBusy() then
+			if door:GetClass() == "prop_vehicle_prisoner_pod" and jumpDown and CurTime() > self.OpenCD and CurTime() > self.LockerCD and !self:IsMeleeBusy() then
 			self:OpenLocker(door)
 			
 			end
@@ -210,7 +212,7 @@ function ENT:DBDDoorPopup()
 		end
 		
 		local startpos = self:GetShootPos() + self:GetUp()*10
-		local endpos2 = startpos + ply:GetAimVector()*75
+		local endpos2 = startpos + ply:GetAimVector()*130
 		local doortbl = {
 		prop_door_rotating = true,
 		prop_door = true,
@@ -226,9 +228,9 @@ function ENT:DBDDoorPopup()
 				
 				local ent = tr.Entity
 				if IsValid(ent) and self:IsViableDoor(ent,doortbl) then
-				self:SetNWBool('DBDNB_DoorEntity',ent)
+				self:SetNWEntity('DBDNB_DoorEntity',ent)
 				else
-				self:SetNWBool('DBDNB_DoorEntity',"NONE")
+				self:SetNWEntity('DBDNB_DoorEntity',NULL)
 				end
 		end
 		
@@ -289,23 +291,6 @@ function ENT:Custom_FaceNearestNav()
 end
 ------------------------------------------------   
 function ENT:DBDNetworkValues()
-	
-	-------------- Door Button Pop up ---------
-	-- Doors now open automatically via OpenDoors() function
-	-- Keep locker handling for possession mode
-	if self:IsPossessed() then
-        local ply = self:GetPossessor()
-        
-        -- Handle lockers when ZOOM key is pressed
-        if ply:KeyDown(IN_JUMP) and CurTime() > self.LockerCD and !self:IsMeleeBusy() then
-            for k,v in pairs(ents.FindInSphere(self:GetPos() + self:GetForward()*12, 111)) do
-                if v:GetClass() == "prop_vehicle_prisoner_pod" then
-                    self:OpenLocker(v)
-                    break
-                end
-            end
-        end
-    end
 end
 ------------------------------------------------
 function ENT:IsViableDoor(door,doortbl)
@@ -996,21 +981,32 @@ function ENT:IsViableLockerVictim(lock)
 	end
 
 end
+function ENT:MoveToLockerUsePosition(lock)
+	if self:IsPossessed() then return end
+	local pos = lock:GetPos() - lock:GetForward() * 85
+
+	self:SetPos(pos)
+end
 ------------------------------------------------------------------------------------------------
 function ENT:OpenLocker(lock)
 		if lock:GetModel() == "models/dbd/dbdnb_entities/dbd_locker.mdl" then
+		self:SetNWBool("DBD_LockerSearching", true)
+		if self:IsPossessed() then
+			local ply = self:GetPossessor()
+			if IsValid(ply) then self.DBD_LockerFreezeAng = ply:EyeAngles() end
+		end
+		if self:GetClass() == "npc_drg_dbdhuntress" then
+			self:OpenHuntressLocker(lock)
+			return
+		end
+
 		self:Custom_LockerOpen()
 		self.IsKicking = true
 		self.MeleeCD = CurTime() + 3
 		self.StunCD = CurTime() + 3
 		self.OpenCD = CurTime() + 3
-		self:FaceInstant(lock)
-		local attach = lock:GetAttachment(6)
 		
-		timer.Simple(0.25,function() if IsValid(self) then
-		self:SetPos(attach.Pos)
-		self:SetAngles(attach.Ang)
-		end end)
+		self:MoveToLockerUsePosition(lock)
 
 
 		if self:IsViableLockerVictim(lock) then 
@@ -1023,9 +1019,111 @@ function ENT:OpenLocker(lock)
 		
 		timer.Simple(3,function() if IsValid(self) then
 		self.IsKicking = false
+		self:SetNWBool("DBD_LockerSearching", false)
+		self.DBD_LockerFreezeAng = nil
 		end end)
 
 		end
+end
+
+function ENT:ClearHuntressLockerHatchets(lock)
+	if not istable(lock.DBD_HuntressHatchets) then return end
+
+	for _, hatchet in ipairs(lock.DBD_HuntressHatchets) do
+		if IsValid(hatchet) then hatchet:Remove() end
+	end
+	lock.DBD_HuntressHatchets = nil
+end
+
+function ENT:SpawnHuntressLockerHatchets(lock)
+	self:ClearHuntressLockerHatchets(lock)
+	lock.DBD_HuntressHatchets = {}
+
+	for i = 1, 3 do
+		local hatchet = ents.Create("prop_dynamic")
+		if not IsValid(hatchet) then continue end
+
+		hatchet:SetModel("models/dbd/wepmodels/huntress_hatchet1.mdl")
+		hatchet:SetParent(lock)
+		hatchet:SetLocalPos(Vector(-10, -14 + (i - 1) * 14, 52))
+		hatchet:SetLocalAngles(Angle(0, 0, 0))
+		hatchet:SetSolid(SOLID_NONE)
+		hatchet:SetNWBool("DBD_HuntressLockerHatchet", true)
+		hatchet:Spawn()
+		hatchet:Activate()
+		lock:DeleteOnRemove(hatchet)
+		table.insert(lock.DBD_HuntressHatchets, hatchet)
+	end
+end
+
+function ENT:SetLockerSequence(lock, name, playback, cycle)
+	local seq = lock:LookupSequence(name)
+	if not seq or seq < 0 then return 0 end
+
+	local _, duration = lock:LookupSequence(name)
+	lock:ResetSequenceInfo()
+	lock:SetSequence(seq)
+	lock:SetCycle(cycle or 0)
+	lock:SetPlaybackRate(playback or 1)
+	return duration or 0
+end
+
+function ENT:OpenHuntressLocker(lock)
+	if self.SearchingHuntressLocker then return end
+
+	self.SearchingHuntressLocker = true
+	self.IsKicking = true
+	self.MeleeCD = CurTime() + 5
+	self.StunCD = CurTime() + 5
+	self.OpenCD = CurTime() + 5
+	self.LockerCD = CurTime() + 5
+	self.CancelLockerSearchCD = CurTime() - 1
+	self:ClearPatrols()
+	self:MoveToLockerUsePosition(lock)
+	self:SpawnHuntressLockerHatchets(lock)
+
+	lock:EmitSound("dbd/lockerent/openfast.mp3", 90, 100)
+	lock:EmitSound("dbd/lockerent/open" .. math.random(1, 2) .. ".mp3", 90, 100)
+	local enterDuration = self:SetLockerSequence(lock, "closet_k28_locker_enter", 1)
+	local pausedCycle = 0
+	if enterDuration > 0 then pausedCycle = math.Clamp(1 / enterDuration, 0, 0.95) end
+
+	timer.Simple(1,function() if IsValid(self) and IsValid(lock) then
+		lock:SetPlaybackRate(0)
+		lock:SetCycle(pausedCycle)
+		self:SetLockerSequence(lock, "idle_open", 1)
+		self.HatchetCount = self.MaxHatchetCount or self.HatchetCount
+		lock:EmitSound("dbd/huntress/cancel.mp3", 80, math.random(85, 115))
+		if istable(lock.DBD_HuntressHatchets) then
+			local hatchet = table.remove(lock.DBD_HuntressHatchets, 3)
+			if IsValid(hatchet) then hatchet:Remove() end
+		end
+	end end)
+
+	timer.Simple(2.5,function() if IsValid(self) and IsValid(lock) then
+		self:SetLockerSequence(lock, "closet_k28_locker_enter", 1, pausedCycle)
+	end end)
+
+	timer.Simple(3.5,function() if IsValid(self) and IsValid(lock) then
+		lock:EmitSound("dbd/lockerent/squeak" .. math.random(1, 2) .. ".mp3", 90, 100)
+		lock:EmitSound("dbd/lockerent/closefast.mp3", 90, 100)
+	end end)
+
+	timer.Simple(3.5,function() if IsValid(self) then
+		self.IsKicking = false
+		self.SearchingHuntressLocker = false
+		self:SetNWBool("DBD_LockerSearching", false)
+		self.DBD_LockerFreezeAng = nil
+	end end)
+
+	timer.Simple(5,function() if IsValid(self) and IsValid(lock) then
+		self:ClearHuntressLockerHatchets(lock)
+		local seq = lock:LookupSequence("idle")
+		if not seq or seq < 0 then seq = 0 end
+		lock:ResetSequenceInfo()
+		lock:SetSequence(seq)
+		lock:SetPlaybackRate(1)
+	end end)
 end
 
 ------------------------------------------------
@@ -1081,4 +1179,4 @@ end
 end
 -- DO NOT TOUCH --
 AddCSLuaFile()
-DrGBase.AddNextbot(ENT)
+DrGBase.AddNextbot(ENT)
