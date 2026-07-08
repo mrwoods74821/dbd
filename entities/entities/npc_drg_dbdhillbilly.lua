@@ -956,6 +956,7 @@ function ENT:CancelChainsawOnMiss(enemy)
             timer.Simple(1, function()
                 if IsValid(self) and self.Sprinting then
                     self:ChainsawEndCode()
+                    self:FreezeChainsawRecovery(1.6)
                     self:Custom_PlayForcedSequence("ChainsawSwing",0.37)
 					self:DBDFPV_ForcePlayerLook(1.6,true,true)
                     self:DoPropDamage()
@@ -994,6 +995,7 @@ function ENT:CancelChainsawPossessor()
 	timer.Simple(0.1,function() if IsValid(self) then self:Custom_PlaySequence("ChainsawSwing",0.42) self:DBDFPV_ForcePlayerLook(1.6,true,true) end end)
 	timer.Simple(0.15,function() if IsValid(self) then self:Custom_PlaySequence("ChainsawSwing",0.42)  self:DBDFPV_ForcePlayerLook(1.6,true,true) end end)
 	self:ChainsawEndCode()
+	self:FreezeChainsawRecovery(1.6)
 
 	self:DoPropDamage()
 	self.ChainsawCD = CurTime() + 3
@@ -1178,6 +1180,31 @@ function ENT:DetectChainsawCollision()
 
 end
 
+function ENT:FreezeChainsawRecovery(duration)
+	duration = duration or 1.6
+	self:SetVelocity(Vector(0,0,0))
+	if self.loco then self.loco:SetVelocity(Vector(0,0,0)) end
+	self.RunSpeed = 0
+	self.WalkSpeed = 0
+	self.Acceleration = 0
+	self.Deceleration = 8000
+	self:SetAcceleration(self.Acceleration)
+	self:SetDeceleration(self.Deceleration)
+	self:SetDesiredSpeed(0)
+	self:ClearStuck()
+
+	timer.Simple(duration,function() if IsValid(self) and not self.Sprinting and not self.Revving then
+	self.Acceleration = 2500
+	self.Deceleration = 2500
+	self.RunSpeed = self.DefaultRunSpeed
+	self.WalkSpeed = self.DefaultRunSpeed
+	self:SetAcceleration(self.Acceleration)
+	self:SetDeceleration(self.Deceleration)
+	self:SetDesiredSpeed(self.DefaultRunSpeed)
+	self:ClearStuck()
+	end end)
+end
+
 function ENT:CollideCode()
 	self:DoPropDamage()
 	local wasSprinting = self.Sprinting
@@ -1192,6 +1219,7 @@ function ENT:CollideCode()
 	self:ClearStuck()
 	if wasSprinting then
 		self:ChainsawEndCode()
+		self:FreezeChainsawRecovery(1.6)
 	else
 		self.Sprinting = false
 		self.PossessionMovement = POSSESSION_MOVE_8DIR
