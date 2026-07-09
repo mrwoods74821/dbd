@@ -7,6 +7,7 @@ AddCSLuaFile("client/locker_esp.lua")
 
 -- DBD NPC client/shared files
 AddCSLuaFile("client/nb_helpers.lua")
+AddCSLuaFile("client/aura_helper.lua")
 AddCSLuaFile("client/killer/settings.lua")
 AddCSLuaFile("client/killer/convars/abc.lua")
 AddCSLuaFile("client/killer/convars/defg.lua")
