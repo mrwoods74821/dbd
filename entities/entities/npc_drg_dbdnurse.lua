@@ -839,7 +839,12 @@ function ENT:CustomThink_AIEnabled()
 	self:PossessorMeleeCode()
 	self:PrepareMeleeAttack()
 	self:DoMeleeDamage()
-	self:DoMeleeEnvironmentHit()
+	-- DoMeleeEnvironmentHit is defined on the killer base (npc_drg_dbdkiller_base),
+	-- which the other killers inherit from. The Nurse derives directly from
+	-- drgbase_nextbot and has its own duplicated melee system, so it doesn't
+	-- have this method. Guard the call so it runs where defined and is a
+	-- no-op on the Nurse (prop damage is handled via DoPropDamage instead).
+	if self.DoMeleeEnvironmentHit then self:DoMeleeEnvironmentHit() end
 	self:CancelMeleePossessor()
 	self:OpenDoors()
 	self:SearchForLockedDoor()
