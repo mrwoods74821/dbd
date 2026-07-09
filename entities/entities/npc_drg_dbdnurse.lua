@@ -1025,7 +1025,18 @@ function ENT:ForceEndBlink()
 	
 	end
 	
-	if !self:IsMeleeBusy() and self.BlinkState == true and self.IsBlinking == false and self.IsCharging == false and self.CanFatigue == false and CurTime() > self.ForceFatigueCD then
+	if !self:IsMeleeBusy() and self.BlinkState == true and self.IsBlinking == false and self.CanFatigue == false and CurTime() > self.ForceFatigueCD then
+	-- The 2-second chain window applies even while charging the 2nd blink.
+	-- If the player is still holding the charge (hasn't released to perform
+	-- the blink) when the window expires, cancel the charge and force
+	-- fatigue. Without this, holding the charge bypassed the timer entirely.
+	if self.IsCharging then
+		self.IsCharging = false
+		self.CanMelee = true
+		self:RemoveGesture(ACT_SPECIAL_ATTACK1)
+		self.RunSpeed = self.DefaultRunSpeed
+		self.WalkSpeed = self.DefaultRunSpeed
+	end
 	self:StartFatigue(0.1)
 	end
 end
