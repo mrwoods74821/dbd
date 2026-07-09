@@ -886,7 +886,7 @@ end
 function ENT:DoPatrolBlink()
 	if !self:IsPossessed() and !self:HasEnemy() and CurTime() > self.PatrolBlinkCD and self.PatrolBlink == true then
 	
-	if self.IsCharging == false and self.IsBlinking == false and !self:IsMeleeBusy() and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 then
+	if self.IsCharging == false and self.IsBlinking == false and !self:IsMeleeBusy() and self.CanFatigue == false and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 then
 	self.TargetPos = self:RandomPos(self.WanderDist*2,self.WanderDist*3)
 	if isvector(self.TargetPos) then
 	self.TargetDist = self:GetPos():Distance(self.TargetPos)
@@ -902,7 +902,7 @@ function ENT:PossessorBlink()
 	if self:IsPossessed() then
 	local ply = self:GetPossessor()
 	
-	if self.IsCharging == false and self.IsBlinking == false and !self:IsMeleeBusy() and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 and ply:KeyDown(IN_ATTACK2) then
+	if self.IsCharging == false and self.IsBlinking == false and !self:IsMeleeBusy() and self.CanFatigue == false and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 and ply:KeyDown(IN_ATTACK2) then
 	self:ChargeBlink()
 	end
 	
@@ -934,7 +934,7 @@ function ENT:PossessorBlink()
 end
 ------------------------------------------------   
 function ENT:PrepareBlink() 
-	if self.IsCharging == false and self.IsBlinking == false and !self:IsPossessed() and !self:IsMeleeBusy() and self:HasEnemy() and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 then
+	if self.IsCharging == false and self.IsBlinking == false and !self:IsPossessed() and !self:IsMeleeBusy() and self.CanFatigue == false and self:HasEnemy() and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 then
 	local Enemy = self:GetEnemy()
 	
 	if Enemy:GetPos():Distance(self:GetPos()) > 600 and self.BlinkState == false then
