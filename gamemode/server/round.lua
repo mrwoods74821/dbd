@@ -58,15 +58,6 @@ function DBD_Think()
     end
 end
 
-local function resolveConfigPlayer(id)
-    if not id or id == "" then return nil end
-    for _, p in ipairs(getActivePlayers()) do
-        if p:SteamID64() == id or p:SteamID() == id or p:Nick() == id then
-            return p
-        end
-    end
-    return nil
-end
 
 DBD_TRAPPER_WORLD_TRAPS = DBD_TRAPPER_WORLD_TRAPS or {}
 
@@ -283,8 +274,17 @@ function DBD_StartRound()
     DBD_SetupRelationships()
 
     local assignedPlayers = {}
-    local killerVolunteer = resolveConfigPlayer(DBD_CONFIG.KillerSteamID)
-    local killerPly = killerVolunteer or players[1]
+    local role = DBD_CONFIG.FirstPlayerRole or "auto"
+    local killerPly, survivorVolunteer
+
+    if role == "survivor" then
+        -- First player is a survivor; second player (if any) becomes killer.
+        killerPly = players[2]
+        survivorVolunteer = players[1]
+    else
+        -- "killer" or "auto": first player is killer.
+        killerPly = players[1]
+    end
 
     if IsValid(killerNPC) and IsValid(killerPly) then
         killerPly:SetTeam(TEAM_KILLER)
@@ -292,11 +292,6 @@ function DBD_StartRound()
         assignedPlayers[killerPly] = true
     end
 
-    -- Build the survivor queue: the survivor volunteer goes first so they are
-    -- guaranteed a survivor slot (the other slots fill front-to-back). The
-    -- killer player is excluded. If the same player volunteered for both
-    -- roles, killer takes precedence (handled by the assignedPlayers check).
-    local survivorVolunteer = resolveConfigPlayer(DBD_CONFIG.SurvivorSteamID)
     local survivorPlayers = {}
     if survivorVolunteer and not assignedPlayers[survivorVolunteer] then
         table.insert(survivorPlayers, survivorVolunteer)
