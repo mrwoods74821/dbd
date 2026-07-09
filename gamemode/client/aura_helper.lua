@@ -51,7 +51,7 @@ function DBD_AuraAlpha(viewer, target, farDist)
     local key = auraKey(viewer, target)
     local entry = DBD_AuraSmooth[key]
     if not entry then
-        entry = { alpha = desired, t = 0 }
+        entry = { alpha = 0, t = 0 }
         DBD_AuraSmooth[key] = entry
     end
 
