@@ -137,6 +137,41 @@ hook.Add( "PopulateToolMenu", "CustomMenuSettingsDBDKillerGeneral", function()
 	end )
 end )
 
+---------------- Generator Auras (all killers) ----------------
+
+hook.Add("HUDPaint", "DBDAuras_DBDGenerators", function()
+	local ply = LocalPlayer()
+	if not isfunction(ply.DrG_Possessing) then return end
+	local bot = ply:DrG_Possessing()
+	if not IsValid(bot) then return end
+
+	local class = bot:GetClass()
+	if not string.find(class, "npc_drg_dbd") then return end
+	if string.StartWith(class, "npc_drg_dbd_s") then return end
+
+	cam.Start3D()
+	local aura_mat = Material("models/dbd/shared/DBD_AuraWhite")
+
+	for _, v in ipairs(ents.FindByClass("sent_dbd_generator")) do
+		if v:GetVisible() and v:GetProgress() < 100 then
+			local dist = bot:GetPos():Distance(v:GetPos())
+			local dadd = math.Clamp((dist - 450) / 450, 0, 1)
+
+			if dadd > 0 then
+				render.SetColorModulation(1, 0, 0)
+				render.SetBlend(dadd)
+				render.ModelMaterialOverride(aura_mat)
+				v:DrawModel()
+			end
+		end
+	end
+
+	render.SetBlend(1)
+	render.SetColorModulation(1, 1, 1)
+	render.ModelMaterialOverride(nil)
+	cam.End3D()
+end)
+
 
 ---------------- Extra Settings ------------
 
