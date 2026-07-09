@@ -768,12 +768,6 @@ local function DBD_DrawInputPromptNow(prompt, x, y)
 end
 
 function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor, keyTexture, btnSize)
-	local frame = FrameNumber()
-	if DBD_InputPromptFrame ~= frame then
-		DBD_InputPromptFrame = frame
-		DBD_InputPromptQueue = {}
-	end
-
 	text = string.upper(text)
 	textColor = textColor or color_white
 	font = font or "TargetID"
@@ -784,11 +778,9 @@ function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor, key
 	local textW, textH = surface.GetTextSize(text)
 	local totalW = btnSize + gap + textW
 
-	DBD_InputPromptQueue[#DBD_InputPromptQueue + 1] = {
+	local prompt = {
 		binding = binding,
 		text = text,
-		x = x,
-		y = y,
 		textColor = textColor,
 		font = font,
 		btnColor = btnColor,
@@ -799,65 +791,10 @@ function DBD_DrawInputPrompt(binding, text, x, y, textColor, font, btnColor, key
 		w = totalW,
 	}
 
+	DBD_DrawInputPromptNow(prompt, x - totalW / 2, y)
+
 	return totalW
 end
-
-hook.Add("PostDrawHUD", "DBD_DrawInputPromptRows", function()
-	if DBD_InputPromptFrame ~= FrameNumber() or #DBD_InputPromptQueue == 0 then return end
-
-	local rows = {}
-	-- Only group prompts that are essentially on the same horizontal line.
-	-- The old threshold (~60 px) grouped prompts that were meant to sit on
-	-- different rows and averaged their Y, yanking them up/down when other
-	-- prompts appeared or disappeared.
-	local rowThreshold = 5
-	for _, prompt in ipairs(DBD_InputPromptQueue) do
-		local row
-		for _, candidate in ipairs(rows) do
-			if math.abs(candidate.y - prompt.y) <= rowThreshold then
-				row = candidate
-				break
-			end
-		end
-
-		if not row then
-			row = { y = prompt.y, x = prompt.x, prompts = {} }
-			rows[#rows + 1] = row
-		end
-
-		row.prompts[#row.prompts + 1] = prompt
-		row.y = (row.y * (#row.prompts - 1) + prompt.y) / #row.prompts
-		row.x = (row.x * (#row.prompts - 1) + prompt.x) / #row.prompts
-	end
-
-	table.sort(rows, function(a, b) return a.y < b.y end)
-	for _, row in ipairs(rows) do
-		table.sort(row.prompts, function(a, b)
-			if a.x == b.x then return a.text < b.text end
-			return a.x < b.x
-		end)
-
-		local spacing = 28
-		local rowW = -spacing
-		for _, prompt in ipairs(row.prompts) do
-			rowW = rowW + prompt.w + spacing
-		end
-
-		local drawX = 24
-		if rowW <= ScrW() - 48 then
-			drawX = math.Clamp(row.x - rowW / 2, 24, ScrW() - rowW - 24)
-		end
-		for _, prompt in ipairs(row.prompts) do
-			-- Draw each prompt at its own intended Y so adding/removing other
-			-- prompts in the same row group cannot pull it up or down.
-			-- The row still handles horizontal centering/spacing.
-			DBD_DrawInputPromptNow(prompt, drawX, prompt.y)
-			drawX = drawX + prompt.w + spacing
-		end
-	end
-
-	DBD_InputPromptQueue = {}
-end)
 
 local function GetPromptText(key, fallback)
 	local text = language.GetPhrase(key)
