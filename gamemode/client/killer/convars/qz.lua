@@ -4273,27 +4273,32 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 	surface.DrawTexturedRect( scrw * 0.475 + boxW *-1.8, scrh / 1.13 + scrh * 0.04 - boxH / 2, boxW*0.2, boxH*0.8 )
 
 	
-	------------------- Button Binding ----------------------------------------------
-	
 	local cloaking = bot:GetNWBool('DBDWraith_Cloaking',false)
 	local uncloaking = bot:GetNWBool('DBDWraith_Uncloaking',false)
 	local cloaked = bot:GetNWBool('DBDWraith_Cloaked',false)
 
-	-- Only show the Cloak/Uncloak prompt when the power is available and we are
-	-- not currently in the cloak/uncoak transition. This keeps the prompt from
-	-- overlapping the charge bar and matches Spirit/Doctor behavior.
-	if CurTime() > dispcd and bot:GetNWInt('DBDWraith_CloakCD',0) == 0 and not cloaking and not uncloaking then
+	-------------------- Cloak Bar ---------------------------------------------
+	-- Compute bar visibility BEFORE the prompt so we can gate the prompt on
+	-- actual bar visibility. The cloak/uncloak fractions drain slowly via
+	-- math.Approach (DBD_PersonalNV), so the bar stays visible for a while
+	-- AFTER the cloaking/uncloaking booleans flip false. Gating the prompt on
+	-- the booleans left a window where both were on screen = overlap.
+	local cloakvalue, cloakvisible = DBD_ChargeProgress("wraith_cloak", cloaking == true, cloakFraction, cloaked == true)
+	local uncloakvalue, uncloakvisible = DBD_ChargeProgress("wraith_uncloak", uncloaking == true, uncloakFraction, cloaked == false)
+	local showCloakBar = cloakvisible or uncloakvisible
+
+	------------------- Button Binding ----------------------------------------------
+	-- Only show the prompt when the bar is fully hidden. Hillbilly doesn't
+	-- have this issue because its rev fraction is reset to 0 instantly by
+	-- the server, so the bar vanishes within a frame. The wraith's fractions
+	-- drain over several seconds, so we must check the real bar visibility.
+	if CurTime() > dispcd and bot:GetNWInt('DBDWraith_CloakCD',0) == 0 and not showCloakBar then
 		if cloaked == true then
 			DBD_DrawInputPrompt("+attack2", "Uncloak", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 		else
 			DBD_DrawInputPrompt("+attack2", "Cloak", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
 		end
 	end
-
-	-------------------- Cloak Bar ---------------------------------------------
-	local cloakvalue, cloakvisible = DBD_ChargeProgress("wraith_cloak", cloaking == true, cloakFraction, cloaked == true)
-	local uncloakvalue, uncloakvisible = DBD_ChargeProgress("wraith_uncloak", uncloaking == true, uncloakFraction, cloaked == false)
-	local showCloakBar = cloakvisible or uncloakvisible
 
 	if showCloakBar then
 
