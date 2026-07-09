@@ -1269,21 +1269,16 @@ function ENT:OpenLocker(lock)
 		
 		self:MoveToLockerUsePosition(lock)
 
-		self:Custom_PlaySequence("search")
+		self:ReactInCoroutine(function(self)
+			self:PlaySequenceAndWait("search")
+			self.DBD_LockerFreezeAng = nil
+		end)
 
 		if self:IsViableLockerVictim(lock) then 
 		lock:SearchFound(self)		
 		else
 		lock:SearchEmpty(self)
 		end
-
-		-- Release the camera freeze as soon as the search animation finishes
-		-- so the possessor's view unlocks in sync with the visual interaction.
-		local searchDur = self:SequenceDuration(self:LookupSequence("search"))
-		if not searchDur or searchDur <= 0 then searchDur = 1.5 end
-		timer.Simple(searchDur, function() if IsValid(self) then
-			self.DBD_LockerFreezeAng = nil
-		end end)
 
 		timer.Simple(3,function() if IsValid(self) then
 		self.IsKicking = false
