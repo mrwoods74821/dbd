@@ -1515,7 +1515,6 @@ function ENT:MissMeleeAttack()
 	self.MeleeCD = CurTime() + 1.5
 	self.OpenCD = CurTime() + 3
 	self:Custom_PlaySequence("Miss",1)
-	self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self:WeaponSwingEffect()
 	self.RunSpeed = self.DefaultRunSpeed 
 	self.WalkSpeed = self.DefaultRunSpeed
@@ -1549,7 +1548,6 @@ function ENT:CancelMeleePossessor()
 	if self.IsMeleeAttacking == true and !ply:KeyDown(IN_ATTACK) and CurTime() > self.MeleeDamageCD then
 	
 	self:Custom_PlaySequence("Miss",1)
-	self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self:WeaponSwingEffect()
 	self.RunAnimation = ACT_RUN
 	self.WalkAnimation = ACT_RUN
@@ -1599,7 +1597,6 @@ function ENT:DoMeleeDamageCode(v)
 	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
 	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
 	self:EndMeleeAttack()
-	self:DBDFPV_ForcePlayerLook(cds, true, true)
 	self:Custom_PlaySequence("Hit",1)
 	self:PlayFPVGesture(self.WipeGest)
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
