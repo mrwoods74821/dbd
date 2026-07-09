@@ -761,23 +761,10 @@ hook.Add("HUDPaint", "DBDAuras_NemesisCrates", function()
 	local aura_mat = Material("models/dbd/shared/DBD_AuraWhite")
 
 		for k,v in pairs(ents.FindByClass("nemesis_vaccinecratedbd")) do
-			local ppos = ply:GetPos() + ply:GetForward()*-25
-			local dist = ppos:Distance(v:GetPos())
-			local dadd = 0
-			if dist >= 400 then
-			
-			dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-			
-			elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-			
-			else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-				
-			end
-					render.SetColorModulation(255,255,255)
-
-				if dist >= 150 then 
-				
-				render.SetBlend(dadd)
+			local alpha = DBD_AuraAlpha(ply, v, 2000)
+			if alpha > 0 then
+				render.SetColorModulation(255,255,255)
+				render.SetBlend(alpha)
 				render.ModelMaterialOverride(aura_mat)
 				v:DrawModel()
 			end
@@ -796,24 +783,12 @@ hook.Add("HUDPaint", "DBDAuras_NemesisZombies", function()
 	local bot = ply:DrG_Possessing()
 	
 	cam.Start3D()
+	local aura_mat = Material("models/dbd/shared/DBD_AuraWhite")
 		for k,v in pairs(ents.FindByClass("npc_drg_dbdzombie")) do
-			local ppos = ply:GetPos() + ply:GetForward()*-25
-			local dist = ppos:Distance(v:GetPos())
-			local dadd = 0
-			if dist >= 400 then
-			
-			dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-			
-			elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-			
-			else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-				
-			end
-					render.SetColorModulation(255,255,255)
-
-				if dist >= 150 then 
-				
-				render.SetBlend(dadd)
+			local alpha = DBD_AuraAlpha(bot, v, 2000)
+			if alpha > 0 then
+				render.SetColorModulation(255,255,255)
+				render.SetBlend(alpha)
 				render.ModelMaterialOverride(aura_mat)
 				v:DrawModel()
 			end
@@ -1091,25 +1066,10 @@ hook.Add("HUDPaint", "DBDAuras_AlarmClocks", function()
 	cam.Start3D()
 
 		for k,v in pairs(ents.FindByClass("nightmare_alarmclockdbd")) do
-			local ppos = ply:GetPos() + ply:GetForward()*-25
-			local dist = ppos:Distance(v:GetPos())
-			local dadd = 0
-			local activated = v:GetNWBool('DBDDrone_Activated',false)
-
-			if dist >= 450 then
-			
-			dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-			
-			elseif dist >= 250 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-			
-			else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-				
-			end
-					render.SetColorModulation(255,255,255)
-
-				if dist >= 225 then 
-				
-				render.SetBlend(dadd)
+			local alpha = DBD_AuraAlpha(bot, v, 2000)
+			if alpha > 0 then
+				render.SetColorModulation(255,255,255)
+				render.SetBlend(alpha)
 				render.ModelMaterialOverride(aura_mat)
 				v:DrawModel()
 			end
@@ -2429,39 +2389,16 @@ hook.Add("HUDPaint", "DBDAuras_OnryoTVS", function()
 	
 
 		for k,v in pairs(ents.FindByClass("dbdonryo_tv")) do
-			local ppos = ply:GetPos() + ply:GetForward()*-25
-			local dist = ppos:Distance(v:GetPos())
-			local dadd = 0
-			local activated = v:GetNWBool('DBDDrone_Activated',false)
-			local selpod = bot:GetNWEntity('DBDSingu_SelPod',nil)
-			local curpod = bot:GetNWEntity('DBDSingu_CurPod',nil)
-			if dist >= 400 then
-			
-			dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-			
-			elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-			
-			else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-				
-			end
-
-			if IsValid(tv) and tv == v and demanifested and tv:GetNWBool('DBDTV_TurnedOn',false) == true  then
-			
-				render.SetColorModulation(255,255,0)
-
-				
-			elseif v:GetNWBool('DBDTV_TurnedOn',false) == false then 
-
-				render.SetColorModulation(125,0,0)
-
-			else
-
+			local alpha = DBD_AuraAlpha(bot, v, 2000)
+			if alpha > 0 then
+				if IsValid(tv) and tv == v and demanifested and tv:GetNWBool('DBDTV_TurnedOn',false) == true then
+					render.SetColorModulation(255,255,0)
+				elseif v:GetNWBool('DBDTV_TurnedOn',false) == false then
+					render.SetColorModulation(125,0,0)
+				else
 					render.SetColorModulation(255,255,255)
-			end
-
-				if dist >= 150 then 
-				
-				render.SetBlend(dadd)
+				end
+				render.SetBlend(alpha)
 				render.ModelMaterialOverride(aura_mat)
 				v:DrawModel()
 			end
@@ -3224,28 +3161,10 @@ hook.Add("HUDPaint", "DBDAuras_LamentConfig", function()
 	local aura_mat = Material("models/dbd/shared/DBD_AuraWhite")
 
 		for k,v in pairs(ents.FindByClass("cenobite_lamentspawn")) do
-			local ppos = ply:GetPos() + ply:GetForward()*-25
-			local dist = ppos:Distance(v:GetPos())
-			local dadd = 0
-			local activated = v:GetNWBool('DBDDrone_Activated',false)
-			local detectamnt = 1000
-
-			if ply:DrG_IsPossessing() then detectamnt = 2500 end
-
-			if dist >= 400 then
-			
-			dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-			
-			elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-			
-			else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-				
-			end
-					render.SetColorModulation(125,125,0)
-
-				if dist >= 150 and dist <= detectamnt then 
-				
-				render.SetBlend(dadd)
+			local alpha = DBD_AuraAlpha(bot, v, 2000)
+			if alpha > 0 then
+				render.SetColorModulation(125,125,0)
+				render.SetBlend(alpha)
 				render.ModelMaterialOverride(aura_mat)
 				v:DrawModel()
 			end
@@ -3662,34 +3581,14 @@ hook.Add("HUDPaint", "DBDAuras_PlagueFountains", function()
 	local aura_mat = Material("models/dbd/shared/DBD_AuraWhite")
 
 		for k,v in pairs(ents.FindByClass("plague_fountaindbd")) do
-			local ppos = ply:GetPos() + ply:GetForward()*-25
-			local dist = ppos:Distance(v:GetPos())
-			local dadd = 0
-			local activated = v:GetNWBool('DBDDrone_Activated',false)
-			local selpod = bot:GetNWEntity('DBDSingu_SelPod',nil)
-			local curpod = bot:GetNWEntity('DBDSingu_CurPod',nil)
-			if dist >= 400 then
-			
-			dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-			
-			elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-			
-			else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-				
-			end
-
-			if v:GetNWBool('DBDFountain_Corrupted',false) == false  then
-			
-				render.SetColorModulation(255,0,0)
-
-			else
-
+			local alpha = DBD_AuraAlpha(bot, v, 2000)
+			if alpha > 0 then
+				if v:GetNWBool('DBDFountain_Corrupted',false) == false then
+					render.SetColorModulation(255,0,0)
+				else
 					render.SetColorModulation(255,255,255)
-			end
-
-				if dist >= 150 then 
-				
-				render.SetBlend(dadd)
+				end
+				render.SetBlend(alpha)
 				render.ModelMaterialOverride(aura_mat)
 				v:DrawModel()
 			end

@@ -154,12 +154,10 @@ hook.Add("HUDPaint", "DBDAuras_DBDGenerators", function()
 
 	for _, v in ipairs(ents.FindByClass("sent_dbd_generator")) do
 		if v:GetVisible() and v:GetProgress() < 100 then
-			local dist = bot:GetPos():Distance(v:GetPos())
-			local dadd = math.Clamp((dist - 450) / 450, 0, 1)
-
-			if dadd > 0 then
+			local alpha = DBD_AuraAlpha(bot, v, 4000)
+			if alpha > 0 then
 				render.SetColorModulation(1, 0, 0)
-				render.SetBlend(dadd)
+				render.SetBlend(alpha)
 				render.ModelMaterialOverride(aura_mat)
 				v:DrawModel()
 			end

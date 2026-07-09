@@ -2458,13 +2458,10 @@ end )
 
 			for k,v in pairs(ents.FindByClass("dbd_trappertrap")) do
 				if v:GetNWBool('DBDTrapper_InactivePickup',false) then
-					local dist = bot:GetPos():Distance(v:GetPos())
-					local dadd = math.Clamp((dist - 450) / 450, 0, 1)
-		
-					if dadd > 0 then 
-						
+					local alpha = DBD_AuraAlpha(bot, v, 2000)
+					if alpha > 0 then
 						render.SetColorModulation(1,0.45,0)
-						render.SetBlend(dadd)
+						render.SetBlend(alpha)
 						render.ModelMaterialOverride(aura_mat)
 						v:DrawModel()
 					end

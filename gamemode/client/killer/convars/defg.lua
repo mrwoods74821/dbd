@@ -509,24 +509,10 @@ end )
 		
 
 			for k,v in pairs(ents.FindByClass("knight_standard*")) do
-				local ppos = ply:GetPos() + ply:GetForward()*-25
-				local dist = ppos:Distance(v:GetPos())
-				local dadd = 0
-				if dist >= 400 then
-				
-				dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-				
-				elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-				
-				else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-					
-				end
-	
-				render.SetColorModulation(255,255,255)
-	
-					if dist >= 75 then 
-					
-					render.SetBlend(0.01 + dadd)
+				local alpha = DBD_AuraAlpha(ply, v, 2000)
+				if alpha > 0 then
+					render.SetColorModulation(255,255,255)
+					render.SetBlend(alpha)
 					render.ModelMaterialOverride(aura_mat)
 					v:DrawModel()
 				end
@@ -553,24 +539,10 @@ end )
 		
 
 			for k,v in pairs(ents.FindByClass("npc_drg_dbdguard")) do
-				local ppos = ply:GetPos() + ply:GetForward()*-25
-				local dist = ppos:Distance(v:GetPos())
-				local dadd = 0
-				if dist >= 400 then
-				
-				dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-				
-				elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-				
-				else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-					
-				end
-	
-				render.SetColorModulation(255,255,255)
-	
-					if dist >= 75 then 
-					
-					render.SetBlend(dadd)
+				local alpha = DBD_AuraAlpha(bot, v, 2000)
+				if alpha > 0 then
+					render.SetColorModulation(255,255,255)
+					render.SetBlend(alpha)
 					render.ModelMaterialOverride(aura_mat)
 					v:DrawModel()
 				end
@@ -1933,24 +1905,10 @@ local dist = 200^2
 		
 
 			for k,v in pairs(ents.FindByClass("npc_drg_dbdillusion*")) do
-				local ppos = ply:GetPos() + ply:GetForward()*-25
-				local dist = ppos:Distance(v:GetPos())
-				local dadd = 0
-				if dist >= 400 then
-				
-				dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-				
-				elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-				
-				else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-					
-				end
-	
-				render.SetColorModulation(255,255,255)
-	
-					if dist >= 75 then 
-					
-					render.SetBlend(dadd)
+				local alpha = DBD_AuraAlpha(bot, v, 2000)
+				if alpha > 0 then
+					render.SetColorModulation(255,255,255)
+					render.SetBlend(alpha)
 					render.ModelMaterialOverride(aura_mat)
 					v:DrawModel()
 				end
@@ -2427,35 +2385,19 @@ end )
 
 			for k,v in pairs(ents.FindByClass("prop_vehicle_prisoner_pod")) do
 				if v:GetModel() == "models/dbd/dbdnb_entities/dbd_locker.mdl" then
-				
-				local ppos = ply:GetPos() + ply:GetForward()*-25
-				local dist = ppos:Distance(v:GetPos())
-				local dadd = 0
-				if dist >= 400 then
-				
-				dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-				
-				elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-				
-				else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-					
-				end
-	
-				if v == plocker then
-				render.SetColorModulation(255,0,0)
-				else
-				render.SetColorModulation(255,255,255)
-				end
-	
-					if dist >= 75 then 
-					
-					render.SetBlend(dadd)
-					render.ModelMaterialOverride(aura_mat)
-					v:DrawModel()
+					local alpha = DBD_AuraAlpha(bot, v, 2000)
+					if alpha > 0 then
+						if v == plocker then
+							render.SetColorModulation(255,0,0)
+						else
+							render.SetColorModulation(255,255,255)
+						end
+						render.SetBlend(alpha)
+						render.ModelMaterialOverride(aura_mat)
+						v:DrawModel()
+					end
 				end
 			end
-
-		end
 		cam.End3D()
 
 	end

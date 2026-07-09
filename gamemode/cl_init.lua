@@ -7,6 +7,7 @@ include("client/locker_esp.lua")
 -- DBD NPC client UI / HUD / convars / killicons
 -- shared/survivor_setup.lua and shared/lockers.lua are pulled in via shared.lua above.
 include("client/nb_helpers.lua")
+include("client/aura_helper.lua")
 include("client/killer/settings.lua")
 include("client/killer/convars/abc.lua")
 include("client/killer/convars/defg.lua")

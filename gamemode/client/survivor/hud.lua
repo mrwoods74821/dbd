@@ -1133,7 +1133,6 @@ timer.Simple(0.25, function()
 		if not IsValid(bot) or not bot:GetNWBool("DBD_IsNextbot", false) then return end
 		local isSurvivor = bot:GetNWBool("DBD_IsSurvivor", false)
 	
-		local botPos = bot:GetPos()
 		local aura_mat = Material("models/dbd/shared/MI_AuraSurvivor")
 	
 		render.SuppressEngineLighting(true)
@@ -1147,6 +1146,8 @@ timer.Simple(0.25, function()
 			return
 		end
 	
+		local farDist = DBD_RANGE_METER * 16
+
 		for _, teammate in ipairs(ents.FindByClass("npc_drg_dbd_s*")) do
 			if teammate == bot then continue end
 
@@ -1155,31 +1156,20 @@ timer.Simple(0.25, function()
 
 			if teammateAction == "mori" or teammateAction == "killer" then continue end
 
-			local dist = botPos:DistToSqr(teammate:GetPos())
-
-			local minDist = 150 * 150
-			local fadeStart = (DBD_RANGE_METER * 4) ^ 2
-			local fadeEnd = (DBD_RANGE_METER * 16) ^ 2
-
-			local alpha = 0
-			alpha = Lerp((dist - fadeStart) / (fadeEnd - fadeStart), 0, 0.999)
-			render.SetLightingMode(2)
-			render.SetBlend(alpha)
+			local alpha = DBD_AuraAlpha(bot, teammate, farDist)
+			if alpha > 0 then
+				render.SetLightingMode(2)
+				render.SetBlend(alpha)
 			
-			if teammateState == "dying" or teammateState == "trapped" then
-				if dist >= minDist and alpha > 0 then
+				if teammateState == "dying" or teammateState == "trapped" then
 					local color = string.ToColor(DBD_SVR_CVAR_AURA_COLOR_DOWNED:GetString().." 255")
 					render.SetColorModulation(color.r / 255, color.g / 255, color.b / 255)
 					teammate:DrawModel()
-				end
-			elseif DBD_SVR_CVAR_AURA_MODE:GetInt() > 1 and teammateState == "injured" then
-				if dist >= minDist and alpha > 0 then
+				elseif DBD_SVR_CVAR_AURA_MODE:GetInt() > 1 and teammateState == "injured" then
 					local color = string.ToColor(DBD_SVR_CVAR_AURA_COLOR_INJURED:GetString().." 255")
 					render.SetColorModulation(color.r / 255, color.g / 255, color.b / 255)
 					teammate:DrawModel()
-				end
-			elseif DBD_SVR_CVAR_AURA_MODE:GetInt() > 2 and teammateState == "healthy" then
-				if dist >= minDist and alpha > 0 then
+				elseif DBD_SVR_CVAR_AURA_MODE:GetInt() > 2 and teammateState == "healthy" then
 					local color = string.ToColor(DBD_SVR_CVAR_AURA_COLOR_HEALTHY:GetString().." 255")
 					render.SetColorModulation(color.r / 255, color.g / 255, color.b / 255)
 					teammate:DrawModel()

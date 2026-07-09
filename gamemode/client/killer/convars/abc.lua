@@ -817,23 +817,17 @@ hook.Add("HUDPaint", "DBDAuras_ChuckyFootfall", function()
 	local aura_mat2 = Material("models/shadertest/predator")
 	cam.Start3D()
 		for k,v in pairs(ents.FindByClass("prop_dynamic")) do
-			if v:GetModel() == "models/dbd/wepmodels/chucky_foot.mdl" and v:GetNWBool('DBDChucky_footfall',false) == true and ply:GetPos():Distance(v:GetPos()) <= 1500 then
-
-			local ppos = ply:GetPos() + ply:GetForward()*-25
-			local dist = ppos:Distance(v:GetPos())
-			local dadd = 0
-
-			render.SetColorModulation(200,200,200)
-			render.SetBlend(0.5)
-				
-				
-
-				render.ModelMaterialOverride(aura_mat)
-				
-				if ply:DrG_IsPossessing() then
-					v:SetNoDraw(true)
-				else
-					v:DrawModel()
+			if v:GetModel() == "models/dbd/wepmodels/chucky_foot.mdl" and v:GetNWBool('DBDChucky_footfall',false) == true then
+				local alpha = DBD_AuraAlpha(ply, v, 2000)
+				if alpha > 0 then
+					render.SetColorModulation(200,200,200)
+					render.SetBlend(alpha)
+					render.ModelMaterialOverride(aura_mat)
+					if ply:DrG_IsPossessing() then
+						v:SetNoDraw(true)
+					else
+						v:DrawModel()
+					end
 				end
 			end
 
@@ -1944,24 +1938,10 @@ hook.Add("HUDPaint", "DBDAuras_DBDArtistCrows", function()
 		
 
 			for k,v in pairs(ents.FindByClass("artist_crow*")) do
-				local ppos = ply:GetPos() + ply:GetForward()*-25
-				local dist = ppos:Distance(v:GetPos())
-				local dadd = 0
-				if dist >= 400 then
-				
-				dadd = math.max(0.0,math.min(1,(dist*0.0001050)))
-				
-				elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0001550)))
-				
-				else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-					
-				end
-	
-				render.SetColorModulation(200,200,200)
-	
-					if dist >= 150 then 
-					
-					render.SetBlend(dadd)
+				local alpha = DBD_AuraAlpha(bot, v, 2000)
+				if alpha > 0 then
+					render.SetColorModulation(200,200,200)
+					render.SetBlend(alpha)
 					render.ModelMaterialOverride(aura_mat)
 					v:DrawModel()
 				end
@@ -1977,16 +1957,10 @@ hook.Add("HUDPaint", "DBDAuras_DBDArtistCrows", function()
 
         	for k,v in pairs( ents.FindByClass("artist_crowdbd") ) do
                 if v:IsValid() and v:GetNWBool('DBDCrow_Enabled',false) == true then
-				local ppos = ply:GetPos() + ply:GetForward()*-25
-				local dist = ppos:Distance(v:GetPos())
-				local dadd = 0
-
-	
-				render.SetColorModulation(150,150,150)
-	
-					if dist >= 75 then 
-					
-					render.SetBlend(0.1)
+				local alpha = DBD_AuraAlpha(ply, v, 2000)
+				if alpha > 0 then
+					render.SetColorModulation(150,150,150)
+					render.SetBlend(alpha)
 					render.ModelMaterialOverride(aura_mat)
 					v:DrawModel()
 				end
@@ -2010,24 +1984,10 @@ hook.Add("HUDPaint", "DBDAuras_DBDArtistCrowswarm", function()
 		
 
 			for k,v in pairs(ents.FindByClass("artist_crowswarm")) do
-				local ppos = ply:GetPos() + ply:GetForward()*-25
-				local dist = ppos:Distance(v:GetPos())
-				local dadd = 0
-				if dist >= 400 then
-				
-				dadd = math.max(0.0,math.min(1,(dist*0.0002050)))
-				
-				elseif dist >= 200 then dadd = math.max(0.0,math.min(1,(dist*0.0002550)))
-				
-				else dadd = math.max(0.0,math.min(0.5,(dist*0.0001225)))
-					
-				end
-	
-				render.SetColorModulation(255,255,255)
-	
-					if dist >= 75 then 
-					
-					render.SetBlend(dadd)
+				local alpha = DBD_AuraAlpha(bot, v, 2000)
+				if alpha > 0 then
+					render.SetColorModulation(255,255,255)
+					render.SetBlend(alpha)
 					render.ModelMaterialOverride(aura_mat)
 					v:DrawModel()
 				end
@@ -2897,58 +2857,26 @@ DBD_DrawInputPrompt("+attack", "Switch Camera", scrw / 2, scrh / 1.2 - boxH / 2)
 	local aura_mat = Material("models/dbd/shared/DBD_AuraWhite")
 
 		for k,v in pairs(ents.FindByClass("dbd_securitydoor")) do
-
-			local ppos = ply:GetPos()
-			local dist = ppos:Distance(v:GetPos())
-			local dadd = 0
-
-			if dist <= 2000 then
-
-			if dist >= 165 then
-			
-			dadd = math.max(0.0,math.min(0.75,(dist*0.0005550)))
-			
-			elseif dist >= 400 then dadd = math.max(0.0,math.min(1,(dist*0.00002050)))
-			
-			else dadd = math.max(0.0,math.min(0.5,(dist*0.00008)))
-				
+			local alpha = DBD_AuraAlpha(ply, v, 2000)
+			if alpha > 0 then
+				render.SetColorModulation(255,255,255)
+				render.SetBlend(alpha)
+				render.ModelMaterialOverride(aura_mat)
+				v:DrawModel()
 			end
-
-			render.SetColorModulation(255,255,255)
-			render.SetBlend(dadd)
-			render.ModelMaterialOverride(aura_mat)
-			v:DrawModel()
-	end
-
-end 
+		end
 
 		for k,v in pairs(ents.FindByClass("prop_dynamic")) do
 			if v:GetModel() == "models/dbd/structures/securitydoor_body.mdl" then
-
-			local ppos = ply:GetPos()
-			local dist = ppos:Distance(v:GetPos())
-			local dadd = 0
-
-			if dist >= 100 and dist <= 2000 then
-
-			if dist <= 2000 then
-
-			if dist >= 75 then
-			
-			dadd = math.max(0.0,math.min(0.5,(dist*0.0000250)))
-			
-			elseif dist >= 800 then dadd = math.max(0.0,math.min(1,(dist*0.00000050)))
-			
-			else dadd = math.max(0.0,math.min(0.5,(dist*0.00058)))
-				
+				local alpha = DBD_AuraAlpha(ply, v, 2000)
+				if alpha > 0 then
+					render.SetColorModulation(255,255,255)
+					render.SetBlend(alpha)
+					render.ModelMaterialOverride(aura_mat)
+					v:DrawModel()
+				end
 			end
 		end
-			v:DrawModel()
-				
-		end	
-	end
-
-end 
 	render.ModelMaterialOverride()	
 	cam.End3D()
 
@@ -3064,7 +2992,6 @@ hook.Add("HUDPaint", "DBDAuras_DBDAnimatronic_Reveal", function()
 
 	cam.Start3D()
 	local dbdmat = Material("effects/dbd/dbdanimatronic_static")
-			local ppos = ply:GetPos()
 
 			render.ModelMaterialOverride(dbdmat)
 			render.SetColorModulation(255,255,255)
