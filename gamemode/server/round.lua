@@ -58,11 +58,10 @@ function DBD_Think()
     end
 end
 
-local function resolveVolunteer(cvar)
-    local val = cvar:GetString()
-    if val == "" then return nil end
+local function resolveConfigPlayer(id)
+    if not id or id == "" then return nil end
     for _, p in ipairs(getActivePlayers()) do
-        if p:SteamID64() == val or p:SteamID() == val or p:Nick() == val then
+        if p:SteamID64() == id or p:SteamID() == id or p:Nick() == id then
             return p
         end
     end
@@ -284,7 +283,7 @@ function DBD_StartRound()
     DBD_SetupRelationships()
 
     local assignedPlayers = {}
-    local killerVolunteer = resolveVolunteer(DBD_CV_VOLUNTEER_KILLER)
+    local killerVolunteer = resolveConfigPlayer(DBD_CONFIG.KillerSteamID)
     local killerPly = killerVolunteer or players[1]
 
     if IsValid(killerNPC) and IsValid(killerPly) then
@@ -297,7 +296,7 @@ function DBD_StartRound()
     -- guaranteed a survivor slot (the other slots fill front-to-back). The
     -- killer player is excluded. If the same player volunteered for both
     -- roles, killer takes precedence (handled by the assignedPlayers check).
-    local survivorVolunteer = resolveVolunteer(DBD_CV_VOLUNTEER_SURVIVOR)
+    local survivorVolunteer = resolveConfigPlayer(DBD_CONFIG.SurvivorSteamID)
     local survivorPlayers = {}
     if survivorVolunteer and not assignedPlayers[survivorVolunteer] then
         table.insert(survivorPlayers, survivorVolunteer)

@@ -69,28 +69,7 @@ DBD_NPC_PLAYER = {}
 DBD_NPC_ROLE = {}
 DBD_ESCAPED = {}
 
-DBD_CV_VOLUNTEER_KILLER = CreateConVar("dbd_volunteer_killer", "", {FCVAR_ARCHIVE, FCVAR_NOTIFY}, "SteamID64, SteamID, or name of the player to force as killer every round. Empty = first available player.")
-DBD_CV_VOLUNTEER_SURVIVOR = CreateConVar("dbd_volunteer_survivor", "", {FCVAR_ARCHIVE, FCVAR_NOTIFY}, "SteamID64, SteamID, or name of the player to force as survivor every round. Empty = no preference.")
-
--- Convenience commands: sets the convar to the caller's SteamID64.
-concommand.Add("dbd_volunteer_killer_me", function(ply)
-    if not IsValid(ply) then return end
-    DBD_CV_VOLUNTEER_KILLER:SetString(ply:SteamID64())
-    DBD_BroadcastMsg(ply:Nick() .. " set themselves as killer volunteer")
-end)
-
-concommand.Add("dbd_volunteer_survivor_me", function(ply)
-    if not IsValid(ply) then return end
-    DBD_CV_VOLUNTEER_SURVIVOR:SetString(ply:SteamID64())
-    DBD_BroadcastMsg(ply:Nick() .. " set themselves as survivor volunteer")
-end)
-
-concommand.Add("dbd_volunteer_clear", function(ply)
-    if IsValid(ply) and not ply:IsAdmin() then return end
-    DBD_CV_VOLUNTEER_KILLER:SetString("")
-    DBD_CV_VOLUNTEER_SURVIVOR:SetString("")
-    DBD_BroadcastMsg("Volunteer assignments cleared")
-end)
+include("config.lua")
 
 concommand.Add("dbd_print_dynamic_props", function(ply)
     if IsValid(ply) and not ply:IsAdmin() then return end
