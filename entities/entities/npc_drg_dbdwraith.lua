@@ -257,11 +257,28 @@ function ENT:GetPossessorPos(tr)
 	return pcam:GetPos(),pcam:GetAngles()
 	end
 
-	-- When a forced-look anchor is active, use the FPV model's camera
-	-- attachment position directly instead of tracing from the main model.
-	-- This avoids the main model's jittery head bone during hit/wipe.
+	-- When a forced-look anchor is active, read the FPV viewmodel's camera
+	-- attachment DIRECTLY here. GetPossessorPos runs client-side from
+	-- DrGBase's CalcView hook, where self.FPVBase's bones are properly
+	-- animated. Reading the attachment in a single realm is smooth.
+	--
+	-- The old code returned cusview:GetPos(), but cusview is a server-spawned
+	-- entity whose position was written by BOTH the server (CustomThinkFuncs)
+	-- and the client (PreRender) and then network-interpolated between them.
+	-- That server/client tug-of-war is what produced the rapid up/down jitter
+	-- during hits. Bypassing the networked entity removes the conflict.
 	if IsValid(cusview) then
-	return cusview:GetPos(), self:GetPossessor():EyeAngles()
+		local base = self:GetNW2Entity('DBDNB_FPVBase_Fnd')
+		if IsValid(base) then
+			local attn = base:LookupAttachment("CamDetails")
+			local att = (attn ~= 0) and base:GetAttachment(attn) or nil
+			if att then
+				-- Return the attachment's angle too, so the camera rides the
+				-- wipe animation instead of fighting the server's frozen eye
+				-- angle (another source of the jitter).
+				return att.Pos, att.Ang
+			end
+		end
 	end
 
 	if !IsValid(pcam) then ------- if not then do regular view
@@ -1244,7 +1261,12 @@ end
 ------------------------------------------------   
 function ENT:CustomThinkFuncs()
 	self:DBDFPV_HandlePlayerFOV()
-	self:DBDFPV_CusViewPos()
+	-- NOTE: DBDFPV_CusViewPos is intentionally NOT called here anymore.
+	-- Positioning the cusview entity server-side fought with the client-side
+	-- PreRender positioning + network interpolation and caused the melee
+	-- hit camera jitter. The camera now reads the FPV attachment directly
+	-- in GetPossessorPos (client realm), so server-side positioning is both
+	-- unnecessary and harmful.
 end
 ------------------------------------------------   
 function ENT:DBDFPV_HandlePlayerFOV()

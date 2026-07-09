@@ -308,7 +308,13 @@ hook.Add("PreRender","DBDNB_SetupFPV", function()
 		local att = fpvbase:GetAttachment(attn)
 		cusview:SetPos(att.Pos)
 		cusview:SetAngles(att.Ang)
-		ply:SetEyeAngles(att.Ang)
+		-- Do NOT call ply:SetEyeAngles(att.Ang) here. The server's
+		-- DBD_InputFilter (StartCommand) already freezes the possessor's eye
+		-- angles during melee, so forcing the animated attachment angle here
+		-- made the eye angle snap between two different values every frame =
+		-- the rapid up/down jitter. The camera angle during forced-look now
+		-- comes from the FPV attachment via GetPossessorPos instead, so the
+		-- player's eye angles and the render angle no longer conflict.
 		end
 
         ------- if the fpv model belongs to the possessed bot then unhide -------
