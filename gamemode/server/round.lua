@@ -66,6 +66,14 @@ local function volunteerStillValid()
     return false
 end
 
+local function volunteerSurvivorStillValid()
+    if not IsValid(DBD_VOLUNTEER_SURVIVOR) then return false end
+    for _, p in ipairs(getActivePlayers()) do
+        if p == DBD_VOLUNTEER_SURVIVOR then return true end
+    end
+    return false
+end
+
 DBD_TRAPPER_WORLD_TRAPS = DBD_TRAPPER_WORLD_TRAPS or {}
 
 local function isUsableTrapperTrapArea(area)
@@ -289,9 +297,16 @@ function DBD_StartRound()
         assignedPlayers[killerPly] = true
     end
 
+    -- Build the survivor queue: the survivor volunteer goes first so they are
+    -- guaranteed a survivor slot (the other slots fill front-to-back). The
+    -- killer player is excluded. If the same player volunteered for both
+    -- roles, killer takes precedence (handled by the assignedPlayers check).
     local survivorPlayers = {}
+    if volunteerSurvivorStillValid() and not assignedPlayers[DBD_VOLUNTEER_SURVIVOR] then
+        table.insert(survivorPlayers, DBD_VOLUNTEER_SURVIVOR)
+    end
     for _, p in ipairs(players) do
-        if p ~= killerPly then table.insert(survivorPlayers, p) end
+        if p ~= killerPly and p ~= DBD_VOLUNTEER_SURVIVOR then table.insert(survivorPlayers, p) end
     end
 
     for i, npc in ipairs(DBD_NPCS.survivors) do
@@ -319,6 +334,7 @@ function DBD_StartRound()
     DBD_STATE_DEADLINE = CurTime() + DBD_CONVARS.round_time:GetInt()
 
     DBD_VOLUNTEER_KILLER = nil
+    DBD_VOLUNTEER_SURVIVOR = nil
 end
 
 function DBD_EndRound(winner)

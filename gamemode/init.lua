@@ -70,11 +70,18 @@ DBD_NPC_ROLE = {}
 DBD_ESCAPED = {}
 
 DBD_VOLUNTEER_KILLER = nil
+DBD_VOLUNTEER_SURVIVOR = nil
 
 concommand.Add("dbd_volunteer_killer", function(ply)
     if not IsValid(ply) then return end
     DBD_VOLUNTEER_KILLER = ply
     DBD_BroadcastMsg(ply:Nick() .. " volunteered as killer next round")
+end)
+
+concommand.Add("dbd_volunteer_survivor", function(ply)
+    if not IsValid(ply) then return end
+    DBD_VOLUNTEER_SURVIVOR = ply
+    DBD_BroadcastMsg(ply:Nick() .. " volunteered as survivor next round")
 end)
 
 concommand.Add("dbd_print_dynamic_props", function(ply)
