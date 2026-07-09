@@ -4288,15 +4288,20 @@ hook.Add( "HUDPaint", "DBDWraith_PossessorPowerStuff", function()
 	local showCloakBar = cloakvisible or uncloakvisible
 
 	------------------- Button Binding ----------------------------------------------
-	-- Only show the prompt when the bar is fully hidden. Hillbilly doesn't
-	-- have this issue because its rev fraction is reset to 0 instantly by
-	-- the server, so the bar vanishes within a frame. The wraith's fractions
-	-- drain over several seconds, so we must check the real bar visibility.
-	if CurTime() > dispcd and bot:GetNWInt('DBDWraith_CloakCD',0) == 0 and not showCloakBar then
+	-- The prompt should stay visible while the bar is visible. They used to
+	-- overlap because both render near scrh/1.2; when the bar is up we drop
+	-- the prompt below the bar so they sit on separate rows. Hillbilly's bar
+	-- vanishes instantly so its prompt never clashes, but the wraith's bar
+	-- lingers (slow drain), so the positional offset is required here.
+	local promptY = scrh / 1.2 - boxH / 2
+	if showCloakBar then
+		promptY = scrh / 1.16 - boxH / 2
+	end
+	if CurTime() > dispcd and bot:GetNWInt('DBDWraith_CloakCD',0) == 0 then
 		if cloaked == true then
-			DBD_DrawInputPrompt("+attack2", "Uncloak", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
+			DBD_DrawInputPrompt("+attack2", "Uncloak", scrw / 2, promptY, color_white, "TargetID", color_white)
 		else
-			DBD_DrawInputPrompt("+attack2", "Cloak", scrw / 2, scrh / 1.2 - boxH / 2, color_white, "TargetID", color_white)
+			DBD_DrawInputPrompt("+attack2", "Cloak", scrw / 2, promptY, color_white, "TargetID", color_white)
 		end
 	end
 
