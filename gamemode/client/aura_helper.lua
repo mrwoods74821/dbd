@@ -12,7 +12,7 @@ function DBD_AuraAlpha(viewer, target, farDist)
 
     local eyePos = viewer:EyePos()
     local tPos = target:WorldSpaceCenter()
-    local dist = eyePos:DistTo(tPos)
+    local dist = eyePos:Distance(tPos)
 
     if dist >= farDist then return 1 end
 
