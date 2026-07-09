@@ -2458,7 +2458,7 @@ end )
 
 			for k,v in pairs(ents.FindByClass("dbd_trappertrap")) do
 				if v:GetNWBool('DBDTrapper_InactivePickup',false) then
-					local alpha = DBD_AuraAlpha(bot, v, 2000)
+					local alpha = DBD_AuraAlpha(bot, v, 900)
 					if alpha > 0 then
 						render.SetColorModulation(1,0.45,0)
 						render.SetBlend(alpha)

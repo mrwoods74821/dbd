@@ -14,7 +14,8 @@ end
 -- viewer:  the entity whose eyes we trace from (possessed NPC or LocalPlayer)
 -- target:  the entity whose aura we're drawing
 -- farDist: beyond this distance the aura is always full regardless of LOS
-function DBD_AuraAlpha(viewer, target, farDist)
+-- nearDist: (optional) within this distance the aura is always invisible
+function DBD_AuraAlpha(viewer, target, farDist, nearDist)
     farDist = farDist or 3000
     if not IsValid(viewer) or not IsValid(target) then return 0 end
 
@@ -24,7 +25,9 @@ function DBD_AuraAlpha(viewer, target, farDist)
 
     local desired = 0
 
-    if dist >= farDist then
+    if nearDist and dist <= nearDist then
+        desired = 0
+    elseif dist >= farDist then
         desired = 1
     else
         local tr = util.TraceLine({
@@ -41,7 +44,7 @@ function DBD_AuraAlpha(viewer, target, farDist)
         if tr.Hit then
             desired = 1
         else
-            local fadeStart = farDist * 0.85
+            local fadeStart = farDist * 0.4
             if dist >= fadeStart then
                 desired = (dist - fadeStart) / (farDist - fadeStart)
             end

@@ -193,7 +193,7 @@ function DBD_SpawnTrapperWorldTraps(killer)
 
     local placed = {}
     for _ = 1, 1200 do
-        if #placed >= 20 or #candidates == 0 then break end
+        if #placed >= 30 or #candidates == 0 then break end
         local base = candidates[math.random(#candidates)]
         local pos = base + Vector(math.random(-192, 192), math.random(-192, 192), 0)
         local trapPos = isValidTrapperTrapSpawn(pos, placed, playableAreas, groundLevelZ)
@@ -217,6 +217,15 @@ function DBD_SpawnTrapperWorldTraps(killer)
     end
 end
 
+local MAP_SPEED_MULTIPLIERS = {
+    ["dbd_autoavenwreckers"] = 1.1,
+    ["dbd_macmillanestates"] = 1.1,
+}
+
+function DBD_GetMapSpeedMultiplier()
+    return MAP_SPEED_MULTIPLIERS[game.GetMap()] or 1
+end
+
 function DBD_StartRound()
     if DBD_IsEditorActive() then
         DBD_SetState(ROUND_WAITING)
@@ -228,6 +237,8 @@ function DBD_StartRound()
         DBD_SetState(ROUND_WAITING)
         return
     end
+
+    local mapSpeedMult = DBD_GetMapSpeedMultiplier()
 
     DBD_NPCS = { killer = NULL, survivors = {} }
     DBD_PLAYER_NPCS = {}
@@ -316,6 +327,28 @@ function DBD_StartRound()
 
     DBD_SpawnGenerators()
     DBD_SpawnEscapeZones()
+
+    -- Apply map-specific speed multiplier after SetCustomStats has run.
+    if mapSpeedMult ~= 1 then
+        timer.Simple(0.1, function()
+            if IsValid(DBD_NPCS.killer) then
+                local k = DBD_NPCS.killer
+                k.DefaultRunSpeed = (k.DefaultRunSpeed or 322) * mapSpeedMult
+                k.RunSpeed = k.DefaultRunSpeed
+                k.WalkSpeed = k.DefaultRunSpeed
+            end
+            for _, surv in ipairs(DBD_NPCS.survivors) do
+                if IsValid(surv) then
+                    surv.DefaultRunSpeed = (surv.DefaultRunSpeed or 280) * mapSpeedMult
+                    surv.DefaultWalkSpeed = surv.DefaultRunSpeed * 0.565
+                    surv.DefaultCrouchSpeed = surv.DefaultRunSpeed * 0.2825
+                    surv.DefaultCrawlSpeed = surv.DefaultRunSpeed * 0.175
+                    surv.RunSpeed = surv.DefaultRunSpeed
+                    surv.WalkSpeed = surv.DefaultWalkSpeed
+                end
+            end
+        end)
+    end
 
     -- Hatch spawns at round start, closed. It only opens when one survivor remains.
     DBD_SpawnHatch()
