@@ -123,7 +123,7 @@ ENT.FinishedBlink = false
 ENT.PatrolBlink = true
 
 ENT.Blinks = 0
-ENT.MaxBlinks = 3
+ENT.MaxBlinks = 2
 ENT.PatrolBlinkCD = 0
 ENT.DisplayCD = 0
 
@@ -135,7 +135,7 @@ ENT.ChargeTime = 0
 ENT.ChargeTimeAdd = 0.5
 ENT.HardBlinkCD = 0
 ENT.ForceFatigueCD = 0
-ENT.ForceFatigueCDAdd = 1.5
+ENT.ForceFatigueCDAdd = 2
 ENT.FatigueRate = 1
 ENT.TargetDist = 0
 ENT.TargetPos = 0
@@ -242,8 +242,8 @@ function ENT:CustomInitialize()
 	self:ReactInCoroutine(function(self)
 	self:AddPatrolPos(self:GetPos())
 	end)
-	self.Blinks = 3
-	
+	self.Blinks = self.MaxBlinks
+
 	self.WeaponEnt = ents.Create("prop_physics")
 	
 	self.WeaponEnt:SetModel("models/dbd/wepmodels/nurse_wep1.mdl")

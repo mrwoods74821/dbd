@@ -1127,7 +1127,7 @@ CreateConVar( "dbd_nurse_speed", 308,{FCVAR_ARCHIVE, FCVAR_USERINFO })
 
 CreateConVar( "dbd_nurse_damage", 50, {FCVAR_ARCHIVE, FCVAR_USERINFO }) 
 
-CreateConVar( "dbd_nurse_blinks", 3, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
+CreateConVar( "dbd_nurse_blinks", 2, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
 CreateConVar( "dbd_nurse_chargemovemulti", 0.5, {FCVAR_ARCHIVE, FCVAR_USERINFO} )
 
