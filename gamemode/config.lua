@@ -3,4 +3,4 @@
 -- Options: "killer", "survivor", or "auto" (first player = killer).
 
 DBD_CONFIG = DBD_CONFIG or {}
-DBD_CONFIG.FirstPlayerRole = "killer"
+DBD_CONFIG.FirstPlayerRole = "survivor"

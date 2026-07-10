@@ -1234,9 +1234,12 @@ function ENT:IsViableLockerVictim(lock)
 	
 	if IsValid(lock:GetDriver()) and GetConVarNumber("ai_ignoreplayers") == 0 then
 	return true
-	else
-	return false
 	end
+
+	local hidden = lock:GetNWEntity("DBDLocker_HiddenSurvivor", NULL)
+	if IsValid(hidden) then return true end
+
+	return false
 
 end
 function ENT:MoveToLockerUsePosition(lock)

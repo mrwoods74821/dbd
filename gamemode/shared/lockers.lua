@@ -137,9 +137,17 @@ function vmeta:SearchFound(bot)
 		self:SetPlaybackRate(1)
 	end
 
-	timer.Create( "DBD_LockerJMFOUND_"..self:EntIndex(),2, 1, function() if IsValid(self:GetDriver()) and IsValid(bot) then
-	self:GetDriver():Kill()
-	end end )
+	timer.Create( "DBD_LockerJMFOUND_"..self:EntIndex(),2, 1, function()
+		if not IsValid(self) or not IsValid(bot) then return end
+		if IsValid(self:GetDriver()) then
+			self:GetDriver():Kill()
+		else
+			local hidden = self:GetNWEntity("DBDLocker_HiddenSurvivor", NULL)
+			if IsValid(hidden) and isfunction(hidden.DBD_OnKillerLockerSearch) then
+				hidden:DBD_OnKillerLockerSearch(bot)
+			end
+		end
+	end )
 
 	timer.Simple(1, function()
 		if not IsValid(self) then return end

@@ -4,11 +4,13 @@ if SERVER then -- [[ SERVER SECTION ]] --
     AddCSLuaFile()
     AddCSLuaFile("actions.lua")
     AddCSLuaFile("ai.lua")
+    AddCSLuaFile("locker.lua")
     AddCSLuaFile("shared.lua")
     AddCSLuaFile("sounds.lua")
     AddCSLuaFile("status.lua")
     include("actions.lua")
     include("ai.lua")
+    include("locker.lua")
     include("shared.lua")
     include("sounds.lua")
     include("status.lua")
@@ -100,7 +102,9 @@ if SERVER then -- [[ SERVER SECTION ]] --
         self:PossessorControls()
         self:UpdateCrouching()
         self:UpdateInteractableObject()
+        self:DBD_UpdateLockerPrompt()
         self:HandlePossessorInteraction()
+        self:DBD_UpdateHiding()
         self:UpdateHealProgress()
         self:UpdateCurrentAction(self.CurrentAction)
         self:UpdateAfterVaultFall()
@@ -371,6 +375,9 @@ if SERVER then -- [[ SERVER SECTION ]] --
 
         if self.HealthState == "dying" then return true end
 
+        -- Cancel locker hiding
+        if self.DBD_HidingState then self:DBD_ForceUnhide() end
+
         -- Cancel Objectives
         self.FindObjectiveCD = CurTime() + math.random(5, 10)
         self:InterruptHealing(true, true)
@@ -534,6 +541,7 @@ if SERVER then -- [[ SERVER SECTION ]] --
     end
 
     function ENT:HandleStuck()
+        if self.DBD_HidingState then return end
         local phys = self:GetPhysicsObject()
         if self:IsStuck() and phys:IsValid() and phys:IsPenetrating() then
             local nav = navmesh.GetNearestNavArea(self:GetPos(), true)
@@ -960,6 +968,15 @@ if SERVER then -- [[ SERVER SECTION ]] --
     end
 
     function ENT:UpdateMovementAnimations()
+
+        -- Locker hiding: force closetidle while hidden
+        if self.DBD_HidingState == "hiding" then
+            self.GesturePrefix = nil
+            self.IdleAnimation = "closetidle"
+            self.WalkAnimation = "closetidle"
+            self.RunAnimation = "closetidle"
+            return
+        end
 
         -- Hatch escape: force the fall animation so DrGBase doesn't override it.
         if self.DBD_EscapingHatch then

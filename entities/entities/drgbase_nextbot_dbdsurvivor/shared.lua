@@ -211,6 +211,8 @@ ENT.PossessionBinds = {
             coroutine = true,
             onbuttondown = function(self) self:DoGesture("PointTo") end,
             onkeydown = function(self)
+                -- Locker interaction takes priority over jump/vault
+                if self:DBD_TryLockerInteraction() then return end
                 if self.CanJump then
                     self:JumpCustom()
                 else
@@ -292,6 +294,11 @@ ENT.RecoverCap = 95
 ENT.Thrown = false
 ENT.ThrowDamaged = false
 ENT.ThrowInflictor = NULL
+
+-- Locker hiding
+ENT.HidingInLocker = nil       -- the locker entity currently hiding in
+ENT.DBD_HidingState = nil      -- nil | "entering" | "hiding" | "exiting"
+ENT.HideCD = 0
 
 ENT.Moriable = true -- Memento Mori
 ENT.MoriTreshold = 0

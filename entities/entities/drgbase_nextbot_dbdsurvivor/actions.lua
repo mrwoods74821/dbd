@@ -1,6 +1,7 @@
 -- List of manually updated actions. They are being managed in specific code sections
 ENT.ManualActions = {
     ["mori"] = true,
+    ["hiding"] = true,
 }
 
 -- Sequences representing some actions
@@ -69,6 +70,7 @@ if SERVER then -- [[ SERVER SECTION ]] --
     function ENT:InterruptActions()
         -- Reset current actions
         if self.Healing then self:InterruptHealing() end
+        if self.DBD_HidingState then self:DBD_ForceUnhide() end
     end
 
     -- Gestures

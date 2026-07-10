@@ -1019,7 +1019,7 @@ function ENT:ForceEndBlink()
 	self:EndBlink()
 	end
  
-	if !self:IsPossessed() and !self:HasEnemy() and self:GetPos():Distance(self.TargetPos) < 45 then
+	if !self:IsPossessed() and !self:HasEnemy() and isvector(self.TargetPos) and self:GetPos():Distance(self.TargetPos) < 45 then
 	self:EndBlink()
 	end
 	
