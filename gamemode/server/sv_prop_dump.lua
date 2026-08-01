@@ -1,90 +1,143 @@
-local DYNAMIC_PROP_CLASSES = {
-    prop_dynamic = true,
-    prop_dynamic_override = true,
-}
+DBD = DBD or {}
 
-local function FormatVector(vec)
-    return string.format("Vector(%.6f, %.6f, %.6f)", vec.x, vec.y, vec.z)
+local PREFIX = "[DBD Prop Dump]"
+
+local function FormatVector(value)
+    value = isvector(value) and value or Vector(0, 0, 0)
+
+    return string.format(
+        "Vector(%.9f, %.9f, %.9f)",
+        value.x,
+        value.y,
+        value.z
+    )
 end
 
-local function FormatAngle(ang)
-    return string.format("Angle(%.6f, %.6f, %.6f)", ang.p, ang.y, ang.r)
+local function FormatAngle(value)
+    value = isangle(value) and value or Angle(0, 0, 0)
+
+    return string.format(
+        "Angle(%.9f, %.9f, %.9f)",
+        value.p,
+        value.y,
+        value.r
+    )
 end
 
-local function PrintPropList()
-    local bsp = NikNaks and NikNaks.CurrentMap
-    if not bsp then
-        ErrorNoHalt("[DBD Prop Dump] NikNaks.CurrentMap is unavailable; prop list was not generated.\n")
-        return
-    end
+local function SortByBSPIndex(left, right)
+    return left.bspIndex < right.bspIndex
+end
 
+local function ReadDynamicProps(map)
     local dynamicProps = {}
-    for index, entityData in pairs(bsp:GetEntities() or {}) do
-        if DYNAMIC_PROP_CLASSES[entityData.classname] then
+
+    for bspIndex, data in pairs(map:GetEntities()) do
+        local class = tostring(data.classname or "")
+
+        if string.StartWith(class, "prop_dynamic") then
             dynamicProps[#dynamicProps + 1] = {
-                index = index,
-                class = entityData.classname,
-                model = entityData.model or "",
-                origin = entityData.origin or vector_origin,
-                angles = entityData.angles or angle_zero,
+                bspIndex = tonumber(bspIndex) or -1,
+                class = class,
+                model = tostring(data.model or ""),
+                targetname = tostring(data.targetname or ""),
+                position = data.origin,
+                angles = data.angles,
             }
         end
     end
 
-    table.sort(dynamicProps, function(a, b)
-        return a.index < b.index
-    end)
+    table.sort(dynamicProps, SortByBSPIndex)
 
+    return dynamicProps
+end
+
+local function ReadStaticProps(map)
     local staticProps = {}
-    for index, prop in pairs(bsp:GetStaticProps() or {}) do
+
+    for fallbackIndex, data in pairs(map:GetStaticProps()) do
         staticProps[#staticProps + 1] = {
-            index = prop.Index or index,
-            model = prop.PropType or "",
-            origin = prop.Origin or vector_origin,
-            angles = prop.Angles or angle_zero,
+            bspIndex = tonumber(data.Index) or tonumber(fallbackIndex) or -1,
+            class = "prop_static",
+            model = tostring(data.PropType or ""),
+            targetname = "",
+            position = data.Origin,
+            angles = data.Angles,
         }
     end
 
-    table.sort(staticProps, function(a, b)
-        return a.index < b.index
-    end)
+    table.sort(staticProps, SortByBSPIndex)
 
-    MsgC(Color(220, 40, 40), "\n[DBD Prop Dump] Map: ", color_white, game.GetMap(), "\n")
-    MsgC(Color(255, 180, 60), string.format("[DBD Prop Dump] Dynamic props (%d)\n", #dynamicProps))
+    return staticProps
+end
 
-    for listIndex, prop in ipairs(dynamicProps) do
-        MsgC(color_white, string.format(
-            "[DYNAMIC %04d | BSP %d] class=%s model=%s pos=%s ang=%s\n",
+local function PrintPropGroup(label, props)
+    print(string.format("%s %s (%d)", PREFIX, label, #props))
+
+    for listIndex, prop in ipairs(props) do
+        print(string.format(
+            "%s %s[%d] bsp_index=%d class=%q model=%q targetname=%q position=%s angles=%s",
+            PREFIX,
+            label,
             listIndex,
-            prop.index,
+            prop.bspIndex,
             prop.class,
             prop.model,
-            FormatVector(prop.origin),
+            prop.targetname,
+            FormatVector(prop.position),
             FormatAngle(prop.angles)
         ))
     end
+end
 
-    MsgC(Color(100, 190, 255), string.format("[DBD Prop Dump] Static props (%d)\n", #staticProps))
+function DBD.PrintMapProps()
+    local map = NikNaks and NikNaks.CurrentMap
 
-    for listIndex, prop in ipairs(staticProps) do
-        MsgC(color_white, string.format(
-            "[STATIC %04d | BSP %d] model=%s pos=%s ang=%s\n",
-            listIndex,
-            prop.index,
-            prop.model,
-            FormatVector(prop.origin),
-            FormatAngle(prop.angles)
+    if not map then
+        ErrorNoHalt(string.format(
+            "%s NikNaks could not open the BSP for %s.\n",
+            PREFIX,
+            game.GetMap()
         ))
+        return false
     end
 
-    MsgC(Color(120, 220, 120), string.format(
-        "[DBD Prop Dump] Complete: %d dynamic, %d static, %d total.\n\n",
+    local dynamicOK, dynamicProps = pcall(ReadDynamicProps, map)
+    local staticOK, staticProps = pcall(ReadStaticProps, map)
+
+    if not dynamicOK then
+        ErrorNoHalt(string.format("%s Failed to read dynamic props: %s\n", PREFIX, dynamicProps))
+        dynamicProps = {}
+    end
+
+    if not staticOK then
+        ErrorNoHalt(string.format("%s Failed to read static props: %s\n", PREFIX, staticProps))
+        staticProps = {}
+    end
+
+    print(string.rep("=", 96))
+    print(string.format("%s Map: %s", PREFIX, game.GetMap()))
+    PrintPropGroup("DYNAMIC", dynamicProps)
+    PrintPropGroup("STATIC", staticProps)
+    print(string.format(
+        "%s Complete: %d dynamic props, %d static props, %d total props.",
+        PREFIX,
         #dynamicProps,
         #staticProps,
         #dynamicProps + #staticProps
     ))
+    print(string.rep("=", 96))
+
+    return dynamicOK and staticOK
 end
 
-hook.Add("InitPostEntity", "DBD_PrintNikNaksPropList", function()
-    timer.Simple(0, PrintPropList)
+hook.Add("InitPostEntity", "DBD.PrintMapPropsOnLoad", function()
+    timer.Simple(0, function()
+        DBD.PrintMapProps()
+    end)
+end)
+
+concommand.Add("dbd_print_map_props", function(ply)
+    if IsValid(ply) and not ply:IsSuperAdmin() then return end
+
+    DBD.PrintMapProps()
 end)
