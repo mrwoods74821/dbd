@@ -1,0 +1,14 @@
+"LightMappedGeneric"
+{
+	"$basetexture" "dbd_terrorradius/T_Light_Stain"
+	"$surfaceprop" "default"
+	"Proxies"
+	{
+		"AnimatedTexture"
+		{
+			"animatedTextureVar" "$basetexture"
+			"animatedTextureFrameNumVar" "$frame"
+			"animatedTextureFrameRate" "30"
+		}
+	}
+}

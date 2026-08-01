@@ -34,9 +34,9 @@ ENT.HearingCoefficient = 1
 
 -- Movements --
 ENT.UseWalkframes = false
-ENT.WalkSpeed = 322
-ENT.RunSpeed = 322
-ENT.DefaultRunSpeed = 322
+ENT.WalkSpeed = 300
+ENT.RunSpeed = 300
+ENT.DefaultRunSpeed = 300
 
 -- Animations --
 ENT.WalkAnimation = ACT_RUN
@@ -52,11 +52,11 @@ ENT.JumpAnimRate = 1
 ENT.IsMeleeAttacking = false
 ENT.CanMelee = true
 ENT.IsWiping = false 
-ENT.MeleeDist = 315
-ENT.MeleeAttackRange = 85
+ENT.MeleeDist = 200
+ENT.MeleeAttackRange = 75
 ENT.MeleeHitSpeedDecrease = 250
-ENT.LungeTime = 0.8
-ENT.LungeSpeedAdd = 300
+ENT.LungeTime = 1
+ENT.LungeSpeedAdd = 250
 ENT.MeleeDamage = 50
 ENT.MeleeCD = 0
 ENT.MeleeDamageCD = 0
@@ -115,10 +115,10 @@ ENT.IsKicking = false
 ENT.HasPower = true
 ENT.CanKickDoors = true
 ENT.CanBloodLust = true
-ENT.BloodlustTime = 10
+ENT.BloodlustTime = 15
 ENT.MaxBloodlustCharges = 3
 ENT.BloodlustCharges = 0
-ENT.BloodlustSpeedAdd = 14
+ENT.BloodlustSpeedAdd = 25
 ENT.WeaponModel = nil
 ENT.WeaponEnt = nil
 ENT.DeathDropHeight = 10000
@@ -131,7 +131,6 @@ ENT.BloodLustLevel = 0
 ENT.LockerEnt = nil
 ENT.UseLockers = true
 ENT.SearchingLocker = false
-ENT.SearchingHuntressLocker = false
 ENT.GiveUpPlayerLockerCD = 0
 ENT.CancelLockerSearchCD = 0
 ENT.OpenCD = 0
@@ -181,10 +180,9 @@ function ENT:DBDDoorPopup()
 	if self:IsPossessed() and !self:UsingPower() then
 		local ply = self:GetPossessor()
 		local door = self:GetNWEntity('DBDNB_DoorEntity',nil)
-		local jumpDown = self.DBD_PossessorJumpDown or ply:KeyDown(IN_JUMP)
 		
 		if IsValid(door) then
-			if  door:GetClass() != "prop_vehicle_prisoner_pod" and jumpDown and CurTime() > self.OpenCD and CurTime() > self.DoorCheckCD and self.IsKicking == false then
+			if  door:GetClass() != "prop_vehicle_prisoner_pod" and ply:KeyDown(IN_JUMP) and CurTime() > self.OpenCD and CurTime() > self.DoorCheckCD and self.IsKicking == false then
 				if self:IsDoorLocked(door) == false then
 				self.DoorCheckCD = CurTime() + 1.5
 				
@@ -203,7 +201,7 @@ function ENT:DBDDoorPopup()
 				end
 			end
 			
-			if door:GetClass() == "prop_vehicle_prisoner_pod" and jumpDown and CurTime() > self.OpenCD and CurTime() > self.LockerCD and !self:IsMeleeBusy() then
+			if door:GetClass() == "prop_vehicle_prisoner_pod" and ply:KeyDown(IN_JUMP) and CurTime() > self.OpenCD and CurTime() > self.LockerCD and !self:IsMeleeBusy() then
 			self:OpenLocker(door)
 			
 			end
@@ -212,7 +210,7 @@ function ENT:DBDDoorPopup()
 		end
 		
 		local startpos = self:GetShootPos() + self:GetUp()*10
-		local endpos2 = startpos + ply:GetAimVector()*80
+		local endpos2 = startpos + ply:GetAimVector()*75
 		local doortbl = {
 		prop_door_rotating = true,
 		prop_door = true,
@@ -228,9 +226,9 @@ function ENT:DBDDoorPopup()
 				
 				local ent = tr.Entity
 				if IsValid(ent) and self:IsViableDoor(ent,doortbl) then
-				self:SetNWEntity('DBDNB_DoorEntity',ent)
+				self:SetNWBool('DBDNB_DoorEntity',ent)
 				else
-				self:SetNWEntity('DBDNB_DoorEntity',NULL)
+				self:SetNWBool('DBDNB_DoorEntity',"NONE")
 				end
 		end
 		
@@ -291,6 +289,23 @@ function ENT:Custom_FaceNearestNav()
 end
 ------------------------------------------------   
 function ENT:DBDNetworkValues()
+	
+	-------------- Door Button Pop up ---------
+	-- Doors now open automatically via OpenDoors() function
+	-- Keep locker handling for possession mode
+	if self:IsPossessed() then
+        local ply = self:GetPossessor()
+        
+        -- Handle lockers when ZOOM key is pressed
+        if ply:KeyDown(IN_JUMP) and CurTime() > self.LockerCD and !self:IsMeleeBusy() then
+            for k,v in pairs(ents.FindInSphere(self:GetPos() + self:GetForward()*12, 111)) do
+                if v:GetClass() == "prop_vehicle_prisoner_pod" then
+                    self:OpenLocker(v)
+                    break
+                end
+            end
+        end
+    end
 end
 ------------------------------------------------
 function ENT:IsViableDoor(door,doortbl)
@@ -308,7 +323,6 @@ function ENT:CustomThink_AIEnabled()
 	self:PossessorMeleeCode()
 	self:PrepareMeleeAttack()
 	self:DoMeleeDamage()
-	self:DoMeleeEnvironmentHit()
 	self:CancelMeleePossessor()
 	self:OpenDoors()
 	self:SearchForLockedDoor()
@@ -528,17 +542,6 @@ function ENT:ShouldStun(dmg, hitgroup)
 	if dmg:GetDamageType() == DMG_CRUSH || (dmg:GetDamageType() == DMG_BLAST and self.AllowBlastStun) || self:AllowGenericDmgStun(dmg) == true then return true end
 	end
 end
-------------------------------------------------
-function ENT:CancelWipe()
-	if self.IsWiping then
-		self.IsWiping = false
-		self.RunAnimRate = 1
-		self.WalkAnimRate = 1
-		if self.WipeGest then
-			self:RemoveGesture(self.WipeGest)
-		end
-	end
-end
 ------------------------------------------------  
 function ENT:OnTookDamage(dmg, hitgroup) 
 	if dmg:GetDamage() >= 10 and self:ShouldStun(dmg, hitgroup) and CurTime() > self.StunCD and self.IsKicking == false then
@@ -547,7 +550,6 @@ function ENT:OnTookDamage(dmg, hitgroup)
 	self.StunCD = CurTime() + 6
 	self:Custom_PlaySequence("Stun",1)
 	self:EndMeleeAttack()
-	self:CancelWipe()
 	self:RemoveAllGestures()
 	self.RunSpeed = self.DefaultRunSpeed
 	self.WalkSpeed = self.DefaultRunSpeed
@@ -716,203 +718,15 @@ function ENT:MeleeFaceEnemy()
 	end end
 	end)
 end
-------------------------------------------------
--- Surface material helpers for melee/hatchet impact sounds.
-local MELEE_SURFACE_MATERIALS = {
-    dirt = {"dirt", "grass", "sand", "mud", "snow", "foliage", "leaves",
-            "gravel", "pebbles"},
-    wood = {"wood", "tree", "plank", "board", "timber"},
-    metal = {"metal", "metalgrate", "metalbox", "chainlink", "barrel",
-             "solidmetal", "canister", "vent"},
-    rock = {"rock", "stone", "concrete", "boulder", "brick", "tile",
-            "ceramic", "cinderblock", "plaster", "drywall"},
-    glass = {"glass", "plastic", "rubber", "cardboard", "paper", "carpet",
-             "upholstery", "plexiglass"}
-}
-
-local MELEE_MATERIAL_SOUNDS = {
-    dirt = {
-        "dbd/shared/projdirt1.mp3",
-        "dbd/shared/projdirt2.mp3",
-        "dbd/shared/projdirt3.mp3",
-        "dbd/impact/imp_sur_dirt_bounce_01.ogg",
-        "dbd/impact/imp_sur_dirt_bounce_02.ogg",
-        "dbd/impact/imp_sur_dirt_bounce_03.ogg",
-        "dbd/impact/imp_sur_dirt_bounce_04.ogg",
-        "dbd/impact/imp_sur_dirt_bounce_05.ogg",
-        "dbd/impact/imp_sur_dirt_bounce_06.ogg",
-        "dbd/impact/imp_sur_dirt_bounce_07.ogg",
-        "dbd/impact/imp_sur_mud_bounce_01.ogg",
-        "dbd/impact/imp_sur_mud_bounce_02.ogg",
-        "dbd/impact/imp_sur_mud_bounce_03.ogg",
-        "dbd/impact/imp_sur_mud_bounce_04.ogg",
-        "dbd/impact/imp_sur_mud_bounce_05.ogg",
-        "dbd/impact/imp_sur_mud_bounce_07.ogg",
-        "dbd/impact/imp_sur_sand_01.ogg",
-        "dbd/impact/imp_sur_sand_02.ogg",
-        "dbd/impact/imp_sur_sand_03.ogg",
-        "dbd/impact/imp_sur_sand_04.ogg",
-        "dbd/impact/imp_sur_sand_05.ogg",
-        "dbd/impact/imp_sur_sand_06.ogg",
-        "dbd/impact/imp_sur_sand_07.ogg",
-        "dbd/impact/sfx_weapon_impact_gravel_hit_01.ogg",
-        "dbd/impact/sfx_weapon_impact_gravel_hit_02.ogg",
-        "dbd/impact/sfx_weapon_impact_gravel_hit_03.ogg",
-        "dbd/impact/sfx_weapon_impact_snow_01.ogg",
-        "dbd/impact/sfx_weapon_impact_snow_02.ogg",
-        "dbd/impact/sfx_weapon_impact_snow_03.ogg"
-    },
-    rock = {
-        "dbd/shared/projrock1.mp3",
-        "dbd/shared/projrock2.mp3",
-        "dbd/shared/projrock3.mp3",
-        "dbd/impact/imp_sur_brick_bounce_01.ogg",
-        "dbd/impact/imp_sur_brick_bounce_02.ogg",
-        "dbd/impact/imp_sur_brick_bounce_03.ogg",
-        "dbd/impact/imp_sur_brick_bounce_04.ogg",
-        "dbd/impact/imp_sur_brick_bounce_05.ogg",
-        "dbd/impact/imp_sur_concrete_bounce_01.ogg",
-        "dbd/impact/imp_sur_concrete_bounce_02.ogg",
-        "dbd/impact/imp_sur_concrete_bounce_03.ogg",
-        "dbd/impact/imp_sur_concrete_bounce_04.ogg",
-        "dbd/impact/imp_sur_rock_bounce_01.ogg",
-        "dbd/impact/imp_sur_rock_bounce_02.ogg",
-        "dbd/impact/imp_sur_rock_bounce_03.ogg",
-        "dbd/impact/imp_sur_rock_bounce_04.ogg",
-        "dbd/impact/imp_sur_rock_bounce_05.ogg",
-        "dbd/impact/imp_sur_rock_bounce_08.ogg",
-        "dbd/impact/imp_sur_rock_bounce_09.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_rock_01.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_rock_02.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_rock_03.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_rock_04.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_rock_05.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_drywall_01.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_drywall_02.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_drywall_03.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_drywall_05.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_drywall_06.ogg",
-        "dbd/impact/sfx_weapon_impact_debris_drywall_07.ogg"
-    },
-    metal = {
-        "dbd/shared/projmetal1.mp3",
-        "dbd/shared/projmetal2.mp3",
-        "dbd/shared/projmetal3.mp3",
-        "dbd/impact/imp_sur_chainlinkfence_bounce_01.ogg",
-        "dbd/impact/imp_sur_chainlinkfence_bounce_02.ogg",
-        "dbd/impact/imp_sur_chainlinkfence_bounce_03.ogg",
-        "dbd/impact/imp_sur_chainlinkfence_bounce_04.ogg",
-        "dbd/impact/imp_sur_chainlinkfence_bounce_05.ogg",
-        "dbd/impact/sfx_impact_barrel_metal_07.ogg",
-        "dbd/impact/sfx_impact_barrel_metal_08.ogg",
-        "dbd/impact/sfx_impact_barrel_metal_09.ogg",
-        "dbd/impact/sfx_impact_barrel_metal_10.ogg",
-        "dbd/impact/sfx_impact_barrel_metal_11.ogg",
-        "dbd/impact/sfx_impact_barrel_metal_12.ogg",
-        "dbd/impact/sfx_weapon_impact_metal_hard_hit_01.ogg",
-        "dbd/impact/sfx_weapon_impact_metal_hard_hit_02.ogg",
-        "dbd/impact/sfx_weapon_impact_metal_hard_hit_03.ogg",
-        "dbd/impact/sfx_weapon_impact_metal_soft_hit_01.ogg",
-        "dbd/impact/sfx_weapon_impact_metal_soft_hit_02.ogg",
-        "dbd/impact/sfx_weapon_impact_metal_soft_hit_03.ogg",
-        "dbd/impact/sfx_weapon_impact_metal_soft_hit_04.ogg"
-    },
-    wood = {
-        "dbd/shared/projwood1.mp3",
-        "dbd/shared/projwood2.mp3",
-        "dbd/shared/projwood3.mp3",
-        "dbd/impact/imp_sur_tree_bounce_01.ogg",
-        "dbd/impact/imp_sur_tree_bounce_02.ogg",
-        "dbd/impact/imp_sur_tree_bounce_03.ogg",
-        "dbd/impact/imp_sur_tree_bounce_04.ogg",
-        "dbd/impact/imp_sur_tree_bounce_05.ogg",
-        "dbd/impact/imp_sur_tree_bounce_06.ogg",
-        "dbd/impact/imp_sur_tree_bounce_07.ogg",
-        "dbd/impact/imp_sur_tree_bounce_09.ogg",
-        "dbd/impact/imp_sur_tree_bounce_10.ogg",
-        "dbd/impact/imp_sur_wood_bounce_01.ogg",
-        "dbd/impact/imp_sur_wood_bounce_02.ogg",
-        "dbd/impact/imp_sur_wood_bounce_03.ogg",
-        "dbd/impact/imp_sur_wood_bounce_04.ogg",
-        "dbd/impact/imp_sur_wood_bounce_05.ogg",
-        "dbd/impact/imp_sur_wood_bounce_06.ogg",
-        "dbd/impact/imp_sur_wood_bounce_07.ogg",
-        "dbd/impact/imp_sur_wood_bounce_09.ogg"
-    },
-    glass = {
-        "dbd/shared/projglass1.mp3",
-        "dbd/shared/projglass2.mp3",
-        "dbd/shared/projglass3.mp3",
-        "dbd/impact/imp_sur_glass_bounce_01.ogg",
-        "dbd/impact/imp_sur_glass_bounce_04.ogg",
-        "dbd/impact/imp_sur_glass_bounce_05.ogg",
-        "dbd/impact/imp_sur_glass_bounce_06.ogg",
-        "dbd/impact/sfx_impact_plexiglass_01.ogg",
-        "dbd/impact/sfx_impact_plexiglass_02.ogg",
-        "dbd/impact/sfx_impact_plexiglass_03.ogg",
-        "dbd/impact/sfx_impact_plexiglass_04.ogg",
-        "dbd/impact/sfx_impact_plexiglass_05.ogg",
-        "dbd/impact/sfx_impact_plexiglass_06.ogg",
-        "dbd/impact/sfx_impact_ceramic_01.ogg",
-        "dbd/impact/sfx_impact_ceramic_02.ogg",
-        "dbd/impact/sfx_impact_ceramic_03.ogg",
-        "dbd/impact/sfx_impact_ceramic_04.ogg",
-        "dbd/impact/sfx_impact_ceramic_05.ogg",
-        "dbd/impact/sfx_impact_ceramic_06.ogg",
-        "dbd/impact/sfx_impact_cardboard_07.ogg",
-        "dbd/impact/sfx_impact_cardboard_08.ogg",
-        "dbd/impact/sfx_impact_cardboard_09.ogg"
-    }
-}
-
-local MELEE_SURFACE_ID_FALLBACK = {
-    [12] = "dirt",
-    [19] = "wood",
-    [3]  = "metal",
-    [28] = "glass",
-    [30] = "rock",
-    [35] = "rock",
-    [47] = "rock"
-}
-
-local function MeleeSurfacePropToMaterial(surfaceProp)
-    surfaceProp = surfaceProp or 0
-    if surfaceProp == 0 then return "rock" end
-
-    if util.GetSurfacePropName then
-        local name = util.GetSurfacePropName(surfaceProp)
-        if name then
-            name = string.lower(name)
-            for mat, patterns in pairs(MELEE_SURFACE_MATERIALS) do
-                for _, pat in ipairs(patterns) do
-                    if string.find(name, pat, 1, true) then
-                        return mat
-                    end
-                end
-            end
-        end
-    end
-
-    return MELEE_SURFACE_ID_FALLBACK[surfaceProp] or "rock"
-end
-
-function ENT:PlayMeleeMaterialSound(material)
-    material = material or "rock"
-    local sounds = MELEE_MATERIAL_SOUNDS[material]
-
-    if sounds and #sounds > 0 then
-        self:EmitSound(sounds[math.random(1, #sounds)], 80, math.random(95, 105))
-    end
-end
-------------------------------------------------
+------------------------------------------------   
 function ENT:DoPropDamage()
 	for k,v in pairs(ents.FindInSphere(self:GetPos() + self:GetAimVector()*20,self.MeleeAttackRange*1.5)) do
 	local proptbl = {
-		func_glass = true,
-		prop_physics = true,
-		prop_dynamic = true,
-		func_breakable = true,
-		func_breakable_surf = true
+	func_glass = true,
+	prop_physics = true,
+	prop_dynamic = true,
+	func_breakable = true,
+	func_breakable_surf = true
 	}
 	
 	if proptbl[v:GetClass()] and v:Health() > 0 then
@@ -928,76 +742,7 @@ function ENT:DoPropDamage()
 	end
 end
 ------------------------------------------------
-function ENT:DoMeleeEnvironmentHit()
-    if not self.IsMeleeAttacking then return false end
-    if CurTime() <= self.MeleeDamageCD then return false end
-    if self.IsWiping then return false end
-
-    local startPos = self:GetPos() + self:GetUp() * 25
-    local endPos = startPos + self:GetAimVector() * (self.MeleeAttackRange * 1.5)
-
-    local trace = util.TraceHull({
-        start = startPos,
-        endpos = endPos,
-        filter = self,
-        mins = Vector(-8, -8, -8),
-        maxs = Vector(8, 8, 8),
-        mask = MASK_SOLID
-    })
-
-    if not trace.Hit then return false end
-
-    local ent = trace.Entity
-    local isWorld = not IsValid(ent)
-    local class = IsValid(ent) and ent:GetClass() or ""
-    local model = IsValid(ent) and ent:GetModel() or ""
-
-    local propClasses = {
-        prop_physics = true,
-        prop_physics_multiplayer = true,
-        prop_dynamic = true,
-        func_breakable = true,
-        func_breakable_surf = true,
-        func_glass = true
-    }
-
-    local isProp = propClasses[class] or false
-    local isLocker = class == "prop_vehicle_prisoner_pod"
-        and model == "models/dbd/dbdnb_entities/dbd_locker.mdl"
-
-    if not (isWorld or isProp or isLocker) then return false end
-
-    local material = "rock"
-    if isLocker then
-        material = "wood"
-    else
-        material = MeleeSurfacePropToMaterial(trace.SurfaceProps)
-    end
-
-    self:PlayMeleeMaterialSound(material)
-
-    if isProp and IsValid(ent) and ent:Health() > 0 then
-        local dmg = DamageInfo()
-        dmg:SetDamage(self.MeleeDamage)
-        dmg:SetAttacker(self)
-        dmg:SetDamageType(DMG_SLASH)
-        dmg:SetInflictor(self)
-        ent:TakeDamageInfo(dmg)
-    end
-
-    -- End the attack cleanly without playing the hit/miss wipe animation.
-    -- The existing swing gesture is left to finish.
-    self.IsMeleeAttacking = false
-    self.RunSpeed = self.CurrentRunSpeed or self.DefaultRunSpeed
-    self.WalkSpeed = self.CurrentWalkSpeed or self.DefaultWalkSpeed
-    self.MeleeCD = CurTime() + 1.0
-    self.MeleeDamageCD = CurTime() + 1.0
-    self.EndMeleeCD = CurTime()
-
-    return true
-end
-------------------------------------------------
-function ENT:NoWipeLimit(v)
+function ENT:NoWipeLimit(v) 
 	if self.WipeLimit and  v:Health() > self.MeleeDamage then return true
 	else return false
 	end
@@ -1222,7 +967,7 @@ end
 function ENT:OpenTargetedLocker()
 	if self.IsKicking == false and self.SearchingLocker == true and IsValid(self.Locker) and CurTime() > self.OpenCD then
 		
-		if self.Locker:GetPos():Distance(self:GetPos()) < 60 and self.Locker:Visible(self) then
+		if self.Locker:GetPos():Distance(self:GetPos()) < 80 and self.Locker:Visible(self) then
 			self:CancelLockerSearch()
 			self:OpenLocker(self.Locker)
 			self.Locker = nil
@@ -1234,178 +979,41 @@ function ENT:IsViableLockerVictim(lock)
 	
 	if IsValid(lock:GetDriver()) and GetConVarNumber("ai_ignoreplayers") == 0 then
 	return true
+	else
+	return false
 	end
 
-	local hidden = lock:GetNWEntity("DBDLocker_HiddenSurvivor", NULL)
-	if IsValid(hidden) then return true end
-
-	return false
-
-end
-function ENT:MoveToLockerUsePosition(lock)
-	if self:IsPossessed() then return end
-	local pos = lock:GetPos() - lock:GetForward() * 65
-
-	self:SetPos(pos)
 end
 ------------------------------------------------------------------------------------------------
 function ENT:OpenLocker(lock)
 		if lock:GetModel() == "models/dbd/dbdnb_entities/dbd_locker.mdl" then
-		self:SetNWBool("DBD_LockerSearching", true)
-		if self:IsPossessed() then
-			local ply = self:GetPossessor()
-			if IsValid(ply) then self.DBD_LockerFreezeAng = ply:EyeAngles() end
-		end
-		if self:GetClass() == "npc_drg_dbdhuntress" then
-			if self.HatchetCount < self.MaxHatchetCount then
-				self:OpenHuntressLocker(lock)
-				return
-			end
-			self:SpawnHuntressLockerHatchets(lock)
-		end
-
 		self:Custom_LockerOpen()
 		self.IsKicking = true
 		self.MeleeCD = CurTime() + 3
 		self.StunCD = CurTime() + 3
 		self.OpenCD = CurTime() + 3
+		self:FaceInstant(lock)
+		local attach = lock:GetAttachment(6)
 		
-		self:MoveToLockerUsePosition(lock)
+		timer.Simple(0.25,function() if IsValid(self) then
+		self:SetPos(attach.Pos)
+		self:SetAngles(attach.Ang)
+		end end)
 
-		self:ReactInCoroutine(function(self)
-			self:PlaySequenceAndWait("search")
-			self.DBD_LockerFreezeAng = nil
-		end)
 
 		if self:IsViableLockerVictim(lock) then 
+		self:Custom_PlaySequence("SearchAttack")
 		lock:SearchFound(self)		
 		else
+		self:Custom_PlaySequence("Search")
 		lock:SearchEmpty(self)
 		end
-
+		
 		timer.Simple(3,function() if IsValid(self) then
 		self.IsKicking = false
-		self:SetNWBool("DBD_LockerSearching", false)
-		self.DBD_LockerFreezeAng = nil
-		if self:GetClass() == "npc_drg_dbdhuntress" then
-			self:ClearHuntressLockerHatchets(lock)
-		end
 		end end)
 
 		end
-end
-
-function ENT:ClearHuntressLockerHatchets(lock)
-	if not istable(lock.DBD_HuntressHatchets) then return end
-
-	for _, hatchet in ipairs(lock.DBD_HuntressHatchets) do
-		if IsValid(hatchet) then hatchet:Remove() end
-	end
-	lock.DBD_HuntressHatchets = nil
-end
-
-function ENT:SpawnHuntressLockerHatchets(lock)
-	self:ClearHuntressLockerHatchets(lock)
-	lock.DBD_HuntressHatchets = {}
-
-	for i = 1, 3 do
-		local hatchet = ents.Create("prop_dynamic")
-		if not IsValid(hatchet) then continue end
-
-		hatchet:SetModel("models/dbd/wepmodels/huntress_hatchet1.mdl")
-		hatchet:SetParent(lock)
-		hatchet:SetLocalPos(Vector(-10, -14 + (i - 1) * 14, 52))
-		hatchet:SetLocalAngles(Angle(0, 0, 0))
-		hatchet:SetSolid(SOLID_NONE)
-		hatchet:SetNWBool("DBD_HuntressLockerHatchet", true)
-		hatchet:Spawn()
-		hatchet:Activate()
-		lock:DeleteOnRemove(hatchet)
-		table.insert(lock.DBD_HuntressHatchets, hatchet)
-	end
-end
-
-function ENT:SetLockerSequence(lock, name, playback, cycle)
-	local seq = lock:LookupSequence(name)
-	if not seq or seq < 0 then return 0 end
-
-	local _, duration = lock:LookupSequence(name)
-	lock:ResetSequenceInfo()
-	lock:SetSequence(seq)
-	lock:SetCycle(cycle or 0)
-	lock:SetPlaybackRate(playback or 1)
-	return duration or 0
-end
-
-function ENT:OpenHuntressLocker(lock)
-	if self.SearchingHuntressLocker then return end
-
-	self.SearchingHuntressLocker = true
-	self.IsKicking = true
-	self.MeleeCD = CurTime() + 5
-	self.StunCD = CurTime() + 5
-	self.OpenCD = CurTime() + 5
-	self.LockerCD = CurTime() + 5
-	self.CancelLockerSearchCD = CurTime() - 1
-	self:ClearPatrols()
-	self:MoveToLockerUsePosition(lock)
-	self:SpawnHuntressLockerHatchets(lock)
-
-	-- Mirror the normal locker-search camera lock.
-	-- The generic OpenLocker path calls Custom_LockerOpen() and freezes the
-	-- possessor's camera/movement; this specialized hatchet-refill path
-	-- skipped both, leaving the camera free while the FPV body animated.
-	self:SetNWBool("DBD_LockerSearching", true)
-	if self:IsPossessed() then
-		local ply = self:GetPossessor()
-		if IsValid(ply) then self.DBD_LockerFreezeAng = ply:EyeAngles() end
-	end
-	self:DBDFPV_ForcePlayerLook(5, true, true)
-
-	self:Custom_PlaySequence("search")
-
-	lock:EmitSound("dbd/lockerent/openfast.mp3", 90, 100)
-	lock:EmitSound("dbd/lockerent/open" .. math.random(1, 2) .. ".mp3", 90, 100)
-	local enterDuration = self:SetLockerSequence(lock, "closet_k28_locker_enter", 1)
-	local pausedCycle = 0
-	if enterDuration > 0 then pausedCycle = math.Clamp(1 / enterDuration, 0, 0.95) end
-
-	timer.Simple(1,function() if IsValid(self) and IsValid(lock) then
-		lock:SetPlaybackRate(0)
-		lock:SetCycle(pausedCycle)
-		self:SetLockerSequence(lock, "idle_open", 1)
-		self.HatchetCount = self.MaxHatchetCount or self.HatchetCount
-		lock:EmitSound("dbd/huntress/cancel.mp3", 80, math.random(85, 115))
-		if istable(lock.DBD_HuntressHatchets) then
-			local hatchet = table.remove(lock.DBD_HuntressHatchets, 3)
-			if IsValid(hatchet) then hatchet:Remove() end
-		end
-	end end)
-
-	timer.Simple(2.5,function() if IsValid(self) and IsValid(lock) then
-		self:SetLockerSequence(lock, "closet_k28_locker_enter", 1, pausedCycle)
-	end end)
-
-	timer.Simple(3.5,function() if IsValid(self) and IsValid(lock) then
-		lock:EmitSound("dbd/lockerent/squeak" .. math.random(1, 2) .. ".mp3", 90, 100)
-		lock:EmitSound("dbd/lockerent/closefast.mp3", 90, 100)
-	end end)
-
-	timer.Simple(3.5,function() if IsValid(self) then
-		self.IsKicking = false
-		self.SearchingHuntressLocker = false
-		self:SetNWBool("DBD_LockerSearching", false)
-		self.DBD_LockerFreezeAng = nil
-	end end)
-
-	timer.Simple(5,function() if IsValid(self) and IsValid(lock) then
-		self:ClearHuntressLockerHatchets(lock)
-		local seq = lock:LookupSequence("idle")
-		if not seq or seq < 0 then seq = 0 end
-		lock:ResetSequenceInfo()
-		lock:SetSequence(seq)
-		lock:SetPlaybackRate(1)
-	end end)
 end
 
 ------------------------------------------------

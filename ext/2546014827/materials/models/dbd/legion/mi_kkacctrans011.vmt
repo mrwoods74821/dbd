@@ -1,6 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/legion/mi_kkacctrans011"
-	$nocull 1
-	$alphatest 1
-}

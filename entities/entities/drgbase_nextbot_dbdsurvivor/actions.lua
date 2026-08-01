@@ -1,7 +1,6 @@
 -- List of manually updated actions. They are being managed in specific code sections
 ENT.ManualActions = {
     ["mori"] = true,
-    ["hiding"] = true,
 }
 
 -- Sequences representing some actions
@@ -70,7 +69,6 @@ if SERVER then -- [[ SERVER SECTION ]] --
     function ENT:InterruptActions()
         -- Reset current actions
         if self.Healing then self:InterruptHealing() end
-        if self.DBD_HidingState then self:DBD_ForceUnhide() end
     end
 
     -- Gestures
@@ -163,51 +161,31 @@ if SERVER then -- [[ SERVER SECTION ]] --
     -- Vaulting
     function ENT:Vault()
         if self:IsInFallStagger() or not self:IsOnGround() or self.VaultCD > CurTime() or self:IsInAction() then return end
-        for seqName, _ in pairs(self.VaultingSeqs) do
-            if self:IsPlayingSequence(seqName) then return end
-        end
-
-        local possessor = self:GetPossessor()
-        local fwd, right
-        if IsValid(possessor) then
-            local ang = Angle(0, possessor:EyeAngles().y, 0)
-            fwd = ang:Forward()
-            right = ang:Right()
-        else
-            fwd = self:GetForward()
-            right = self:GetRight()
-        end
-
-        if self:IsRunning() and not self:IsCrouching() then
-            local fastSpeed = self.DefaultRunSpeed * self.DefaultRunSpeed - self.DefaultRunSpeed * self.DefaultRunSpeed * 0.05
-            if self:GetVelocity():DistToSqr(vector_origin) >= fastSpeed then
-                if self:CheckVault("VaultFast", fwd, right) then
-                    self.VaultCD = CurTime() + 1
-                    self:FaceInstant(self:GetPos() + fwd * 100)
-                    self.VaultMomentum = true
-                    self:EffortLightSound()
-                    self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
-                    self:DBD_RevealKillerAura("fastvault", 2)
-                    self:RemoveAllGestures()
-                    self:Custom_PlaySequence("VaultFast", 1, 2)
+        if not (self:IsPlayingSequence("VaultFast") or self:IsPlayingSequence("VaultMid") or self:IsPlayingSequence("VaultSlow")) then
+            if self:IsRunning() and not self:IsCrouching() then
+                local fastSpeed = self.DefaultRunSpeed * self.DefaultRunSpeed * 0.75
+                if self:GetVelocity():DistToSqr(vector_origin) >= fastSpeed then
+                    if self:CheckVault("VaultFast") then
+                        self.VaultMomentum = true
+                        self:EffortLightSound()
+                        self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
+                        self:RemoveAllGestures()
+                        self:Custom_PlaySequence("VaultFast", 1, 2)
+                    end
+                else
+                    if self:CheckVault("VaultMid") then
+                        self:EffortLightSound()
+                        self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
+                        self:RemoveAllGestures()
+                        self:Custom_PlaySequence("VaultMid", 1, 2)
+                    end
                 end
             else
-                if self:CheckVault("VaultMid", fwd, right) then
-                    self.VaultCD = CurTime() + 1
-                    self:FaceInstant(self:GetPos() + fwd * 100)
+                if self:CheckVault("VaultSlow") then
                     self:EffortLightSound()
-                    self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
                     self:RemoveAllGestures()
-                    self:Custom_PlaySequence("VaultMid", 1, 2)
+                    self:Custom_PlaySequence("VaultSlow", 1, 2)
                 end
-            end
-        else
-            if self:CheckVault("VaultSlow", fwd, right) then
-                self.VaultCD = CurTime() + 1
-                self:FaceInstant(self:GetPos() + fwd * 100)
-                self:EffortLightSound()
-                self:RemoveAllGestures()
-                self:Custom_PlaySequence("VaultSlow", 1, 2)
             end
         end
     end
@@ -229,65 +207,107 @@ if SERVER then -- [[ SERVER SECTION ]] --
         end
     end
 
-    function ENT:CheckVault(vaultType, fwd, right)
+    function ENT:CheckVault(vaultType)
         local dist = self:GetSequenceMoveDist(self:LookupSequence(vaultType))
-        if dist <= 0 then return false end
+        if not dist or dist <= 0 then return false end
+
         local filter = {self}
-        for k, ent in ipairs(ents.FindInSphere(self:GetPos(), dist * 1.5)) do
+        for k, ent in ipairs(ents.FindInSphere(self:GetPos(), dist * 2)) do
             if ent:IsPlayer() or ent:IsNPC() or ent:IsNextBot() or not ent:GetVelocity():IsZero() then table.insert(filter, #filter, ent) end
         end
 
-        -- Is there an obstacle?
-        local min = self:OBBMins() * Vector(0.3, 0.3, 1)
-        local max = self:OBBMaxs() * Vector(0.3, 0.3, 0.5)
-        local offset = vector_origin
-        if vaultType ~= "VaultFast" then -- Other vault animations have a slight offset to the left in the movement
-            offset = right * 5
+        local obbMins = self:OBBMins()
+        local obbMaxs = self:OBBMaxs()
+
+        -- Try multiple directions: straight forward, and swept +/- 35 degrees
+        -- This fixes vaulting when looking at windows at an angle
+        local forward = self:GetForward()
+        forward.z = 0
+        forward:Normalize()
+
+        local testDirs = {
+            {dir = forward, offset = vector_origin},
+            {dir = forward:Angle():Right() and Vector(forward.x, forward.y, 0):Angle():RotateAroundAxis(Vector(0,0,1), 20) or forward, offset = vector_origin},
+        }
+
+        -- Build angle-based test directions
+        local dirAngles = {0, 15, -15, 25, -25, 35, -35}
+        local foundVault = false
+
+        for _, deg in ipairs(dirAngles) do
+            local testDir = Vector(forward.x, forward.y, 0)
+            testDir:Rotate(Angle(0, deg, 0))
+            testDir:Normalize()
+
+            -- Non-VaultFast animations have a slight left offset
+            local offset = vector_origin
+            if vaultType ~= "VaultFast" then
+                local right = testDir:Angle():Right()
+                right.z = 0
+                right:Normalize()
+                offset = right * 5
+            end
+
+            -- 1. Is there an obstacle in front? (thin hull at waist height)
+            local min1 = obbMins * Vector(0.01, 0.01, 1)
+            local max1 = obbMaxs * Vector(0.01, 0.01, 0.5)
+            local obstacle = util.TraceHull({
+                mins = min1,
+                maxs = max1,
+                start = self:GetPos() + self:GetUp() * (self.StepHeight + 5),
+                endpos = self:GetPos() + self:GetUp() * (self.StepHeight + 5) + testDir * dist - offset,
+                filter = filter,
+                mask = MASK_NPCSOLID
+            })
+
+            if not obstacle.Hit then continue end
+
+            -- 2. Is there space behind the obstacle to land? (generous margin)
+            local margin = 1.15
+            local min2 = obbMins * Vector(margin, margin, 1)
+            local max2 = obbMaxs * Vector(margin, margin, margin - 0.1)
+            local space = util.TraceHull({
+                mins = min2,
+                maxs = max2,
+                start = self:GetPos() + self:GetUp() * self.StepHeight + testDir * dist - offset,
+                endpos = self:GetPos() + self:GetUp() * self.StepHeight + testDir * dist - offset,
+                filter = self,
+                mask = MASK_NPCSOLID
+            })
+
+            if space.Hit then continue end
+
+            -- 3. Is there clearance above the obstacle? (check at multiple heights for angled windows)
+            local vaultClear = false
+            for _, checkHeight in ipairs({45, 55, 60, 65, 70}) do
+                local checkMargin = 5
+                local min3 = Vector(-checkMargin, -checkMargin, -checkMargin)
+                local max3 = Vector(checkMargin, checkMargin, checkMargin)
+                local vaultSpace = util.TraceHull({
+                    mins = min3,
+                    maxs = max3,
+                    start = self:GetPos() + self:GetUp() * checkHeight,
+                    endpos = self:GetPos() + self:GetUp() * checkHeight + testDir * dist - offset,
+                    filter = self,
+                    mask = MASK_NPCSOLID
+                })
+                if not vaultSpace.Hit then
+                    vaultClear = true
+                    break
+                end
+            end
+
+            if vaultClear then
+                -- Snap facing to the detected vault direction
+                if deg ~= 0 then
+                    self.loco:FaceTowards(self:GetPos() + testDir * 100)
+                end
+                foundVault = true
+                break
+            end
         end
 
-        local obstacle = util.TraceHull({
-            mins = min,
-            maxs = max,
-            start = self:GetPos() + self:GetUp() * (self.StepHeight + 5),
-            endpos = self:GetPos() + self:GetUp() * (self.StepHeight + 5) + fwd * dist - offset,
-            filter = filter,
-            mask = MASK_NPCSOLID
-        })
-
-        if obstacle.Hit then debugoverlay.Box(self:GetPos() + self:GetUp() * (self.StepHeight + 5) + fwd * dist - offset, min, max, 0.5, Color(255, 255, 0, 0)) end
-        -- Is there a space behind the obstacle?
-        local margin = 1.2
-        min = self:OBBMins() * Vector(margin, margin, 1)
-        max = self:OBBMaxs() * Vector(margin, margin, margin - 0.1)
-        local space = util.TraceHull({
-            mins = min,
-            maxs = max,
-            start = self:GetPos() + self:GetUp() * self.StepHeight + fwd * dist - offset,
-            endpos = self:GetPos() + self:GetUp() * self.StepHeight + fwd * dist - offset,
-            filter = self,
-            mask = MASK_NPCSOLID
-        })
-
-        if not space.Hit then debugoverlay.Box(self:GetPos() + self:GetUp() * self.StepHeight + fwd * dist - offset, min, max, 0.5, Color(0, 255, 0, 0)) end
-        -- Is there a space to vault over an obstacle?
-        margin = 5
-        min = Vector(-margin, -margin, -margin)
-        max = Vector(margin, margin, margin)
-        local vaultSpace = util.TraceHull({
-            mins = min,
-            maxs = max,
-            start = self:GetPos() + self:GetUp() * 60,
-            endpos = self:GetPos() + self:GetUp() * 60 + fwd * dist - offset,
-            filter = self,
-            mask = MASK_NPCSOLID
-        })
-
-        if not vaultSpace.Hit then debugoverlay.Box(self:GetPos() + self:GetUp() * 60 + fwd * dist - offset, min, max, 0.5, Color(255, 0, 0, 0)) end
-        if obstacle.Hit and not space.Hit and not vaultSpace.Hit then
-            return true
-        else
-            return false
-        end
+        return foundVault
     end
 
     -- Jumping
@@ -431,11 +451,12 @@ if SERVER then -- [[ SERVER SECTION ]] --
                     self:EmitSound(self.SoundsHealingFail[math.random(#self.SoundsHealingFail)], 75, 100, 1, CHAN_BODY, SND_SHOULDPAUSE, 0, filter)
                 end
 
-				-- Play the corresponding animation on the target that is being healed
-				if IsValid(self.ObjectiveEnt) and self.ObjectiveEnt.BeingHealed and #self.ObjectiveEnt.Healers > 0 then
-					self.ObjectiveEnt.HealPenalty = CurTime() + 1.5
-					if self.ObjectiveEnt.HealthState == "injured" then
-						self.ObjectiveEnt:HurtHardSound()
+                -- Play the corresponding animation on the target that is being healed
+                if IsValid(self.ObjectiveEnt) and self.ObjectiveEnt.BeingHealed and #self.ObjectiveEnt.Healers > 0 then
+                    self.ObjectiveEnt.HealPenalty = CurTime() + 1.5
+                    self.ObjectiveEnt.HealProgress = math.max(0, self.ObjectiveEnt.HealProgress - 10 / math.max(1, #self.ObjectiveEnt.Healers))
+                    if self.ObjectiveEnt.HealthState == "injured" then
+                        self.ObjectiveEnt:HurtHardSound()
                         self.ObjectiveEnt:PlayGesture("BeingHealedFailGesture", true)
                     end
                 end

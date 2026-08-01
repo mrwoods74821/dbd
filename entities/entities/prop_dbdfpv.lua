@@ -35,47 +35,36 @@ function ENT:Think()
         local seq = parent:GetSequenceName(parent:GetSequence())
         local childSeq = child:LookupSequence(seq)
 
-        -- Sync main sequence only if the FPV model has it.
-        -- Do NOT return early — gesture and pose sync below must still run
-        -- even when the main sequence is missing from the FPV model.
-        if childSeq != -1 then
-            if child:GetSequence() != childSeq then
-                child:ResetSequence(childSeq)
-            end
-            child:SetCycle(parent:GetCycle())
-            child:SetPlaybackRate(parent:GetPlaybackRate())
+        -- If child doesn't have the sequence, skip
+        if childSeq == -1 then return end
+
+        -- Sync main sequence
+        if child:GetSequence() != childSeq then
+            child:ResetSequence(childSeq)
         end
+        -- Sync cycle (frame progress)
+        child:SetCycle(parent:GetCycle())
+        child:SetPlaybackRate(parent:GetPlaybackRate())
     end
 
     local parent = self:GetParent()
     if not IsValid(parent) then return end
 
-    -- Sync gesture/overlay layers from parent to child.
-    -- Use NAME-based lookup (not raw sequence IDs) because the bot and FPV
-    -- model have different sequence tables. If the FPV model lacks the
-    -- sequence, skip that layer instead of clobbering it — PlayFPVGesture
-    -- may have added a valid activity-based gesture there.
-    --
-    -- Only zero out layers that were PREVIOUSLY synced from the parent.
-    -- Layers set by PlayFPVGesture directly must be left alone so they
-    -- can play to completion without being killed by the sync loop.
-    if not self._SyncedLayers then self._SyncedLayers = {} end
+    -- Most entities support up to 15-16 animation layers
     for i = 0, 15 do
+        -- Get the sequence playing in the parent's current layer
         local parentSeq = parent:GetLayerSequence(i)
         
+        -- If a valid sequence is playing (-1 means no sequence)
         if parentSeq != -1 then
-            local seqName = parent:GetSequenceName(parentSeq)
-            local childSeq = self:LookupSequence(seqName)
-            if childSeq != -1 then
-                self:SetLayerSequence(i, childSeq)
-                self:SetLayerCycle(i, parent:GetLayerCycle(i))
-                self:SetLayerWeight(i, parent:GetLayerWeight(i))
-                self:SetLayerPlaybackRate(i, parent:GetLayerPlaybackRate(i))
-                self._SyncedLayers[i] = true
-            end
-        elseif self._SyncedLayers[i] then
+            -- Sync the sequence and its progress (cycle)
+            self:SetLayerSequence(i, parentSeq)
+            self:SetLayerCycle(i, parent:GetLayerCycle(i))
+            self:SetLayerWeight(i, parent:GetLayerWeight(i))
+            self:SetLayerPlaybackRate(i, parent:GetLayerPlaybackRate(i))
+        else
+            -- If the parent stopped a gesture, stop it on the child too
             self:SetLayerWeight(i, 0)
-            self._SyncedLayers[i] = nil
         end
     end
 

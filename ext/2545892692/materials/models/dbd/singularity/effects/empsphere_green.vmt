@@ -1,6 +1,0 @@
-"UnlitGeneric"
-{
-	"$basetexture" "models/dbd/singularity/effects/empsphere_green"
-	"$nocull" 1
-	"$translucent" 1
-}

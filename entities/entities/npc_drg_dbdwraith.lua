@@ -48,9 +48,6 @@ ENT.CloakDistance = 1000
 
 ENT.CloakTime = 0
 ENT.UnCloakTime = 0
-ENT.CloakFraction = 0
-ENT.UncloakFraction = 0
-ENT.CloakDrainMultiplier = 0.4
 
 -- Wipe Options --
 ENT.WipeLimit = true
@@ -166,10 +163,6 @@ function ENT:DBDFPV_ForcePlayerLook(dur,useview,usepos,cusang)
 		cusv:SetOwner(self) 
 		cusv:SetModelScale(0,0)
 		self:SetNWEntity('DBDNB_CusViewEnt',cusv)
-		-- Snap the anchor to the FPV model's CamDetails attachment so the
-		-- camera rides the first-person viewmodel instead of the main model's
-		-- jittery head bone during forced-look animations.
-		self:DBDFPV_CusViewPos()
 		end
 
 		if useview then
@@ -225,13 +218,12 @@ function ENT:SetupFPVBase()
 	
 	--- FPV Wep ---
 	self.FPVWep = ents.Create("prop_dbdfpv")
-	self.FPVBase:DeleteOnRemove(self.FPVWep)
-	self:DeleteOnRemove(self.FPVWep)
+	self.FPVBase:DeleteOnRemove(self.FPVMerge)
+	self:DeleteOnRemove(self.FPVMerge)
 	self.FPVWep:SetParent(self.FPVBase)
 	self.FPVWep:AddEffects( EF_BONEMERGE )
 	self.FPVWep:SetAngles(self.FPVBase:GetAngles())
 	self.FPVWep:SetPos(self.FPVBase:GetPos())
-	self.FPVWep:SetModel("models/dbd/wepmodels/wraith_wep1.mdl")
 
 	--- FPV Object ---
 	self.FPVObject = ents.Create("prop_dbdfpv")
@@ -251,34 +243,9 @@ end
 function ENT:GetPossessorPos(tr) 
 	local pcam = self:GetNWEntity('DBDKiller_ViewCam',nil)
 	local viewent = self:GetNW2Entity('DBDOffice_ViewEnt',nil)
-	local cusview = self:GetNWEntity('DBDNB_CusViewEnt',nil)
 
 	if IsValid(pcam) then ----- if the killers Viewcam is active then use the viewcam
 	return pcam:GetPos(),pcam:GetAngles()
-	end
-
-	-- When a forced-look anchor is active, read the FPV viewmodel's camera
-	-- attachment DIRECTLY here. GetPossessorPos runs client-side from
-	-- DrGBase's CalcView hook, where self.FPVBase's bones are properly
-	-- animated. Reading the attachment in a single realm is smooth.
-	--
-	-- The old code returned cusview:GetPos(), but cusview is a server-spawned
-	-- entity whose position was written by BOTH the server (CustomThinkFuncs)
-	-- and the client (PreRender) and then network-interpolated between them.
-	-- That server/client tug-of-war is what produced the rapid up/down jitter
-	-- during hits. Bypassing the networked entity removes the conflict.
-	if IsValid(cusview) then
-		local base = self:GetNW2Entity('DBDNB_FPVBase_Fnd')
-		if IsValid(base) then
-			local attn = base:LookupAttachment("CamDetails")
-			local att = (attn ~= 0) and base:GetAttachment(attn) or nil
-			if att then
-				-- Return the attachment's angle too, so the camera rides the
-				-- wipe animation instead of fighting the server's frozen eye
-				-- angle (another source of the jitter).
-				return att.Pos, att.Ang
-			end
-		end
 	end
 
 	if !IsValid(pcam) then ------- if not then do regular view
@@ -328,10 +295,9 @@ function ENT:SetCustomStats()
 	self:SetMaxHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 	self:SetHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 
-	self.RunSpeed = Creator:GetInfoNum( "dbd_wraith_speed", 322 )
-	self.WalkSpeed = self.RunSpeed
-	self.DefaultRunSpeed = self.RunSpeed
-
+	self.WalkSpeed = Creator:GetInfoNum( "dbd_wraith_speed", 1 )
+	self.RunSpeed = Creator:GetInfoNum( "dbd_wraith_speed", 1 )
+	self.DefaultRunSpeed = Creator:GetInfoNum( "dbd_wraith_speed", 1 )
 	self.MeleeHitSpeedDecrease = Creator:GetInfoNum( "dbd_killer_wipespeed_decrease", 1 )
 	self.LungeSpeedAdd = Creator:GetInfoNum( "dbd_killer_lungespeedadd", 1 )
 	self.LungeTime = Creator:GetInfoNum( "dbd_killer_lungetime", 1 )
@@ -399,10 +365,10 @@ function ENT:SetCustomStats()
 
 	if Creator:GetInfoNum( "dbd_wraith_silentbell", 1 ) == 1 then self.SilentBell = true else self.SilentBell = false end
 
-	local lungespeed = self.LungeSpeedAdd*0.5
-	local meleedist = math.min(350,100+lungespeed)
-	meleedist = math.max(100,meleedist*self.LungeTime)
-	self.MeleeDist = math.min(350,meleedist)
+	local lungespeed = self.LungeSpeedAdd*0.1
+	local meleedist = math.min(220,100+lungespeed)
+	meleedist = math.max(45,meleedist*self.LungeTime)
+	self.MeleeDist = math.min(225,meleedist)
 	end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -703,30 +669,12 @@ function ENT:DBD_PersonalNV()
 	self:SetNWBool('DBDWraith_Cloaked',self.Cloaked)
 
 	--------------- cloak bar values ------------------------
-	local cloakFraction = self.CloakFraction or 0
-	if self.IsCloaking then
-		local cloakRemaining = math.max(0, self.CloakTime - CurTime())
-		cloakFraction = (self.CloakTime > 0) and math.Clamp(1 - cloakRemaining / 1.3, 0, 1) or 0
-		self.CloakFraction = cloakFraction
-	elseif not self.Cloaked then
-		self.CloakFraction = math.Approach(self.CloakFraction or 0, 0, FrameTime() * self.CloakDrainMultiplier / 1.3)
-		cloakFraction = self.CloakFraction
-	end
-
-	local uncloakFraction = self.UncloakFraction or 0
-	if self.IsUnCloaking then
-		local uncloakRemaining = math.max(0, self.UnCloakTime - CurTime())
-		uncloakFraction = (self.UnCloakTime > 0) and math.Clamp(1 - uncloakRemaining / 2.5, 0, 1) or 0
-		self.UncloakFraction = uncloakFraction
-	elseif self.Cloaked then
-		self.UncloakFraction = math.Approach(self.UncloakFraction or 0, 0, FrameTime() * self.CloakDrainMultiplier / 2.5)
-		uncloakFraction = self.UncloakFraction
-	end
-
+	local cloaktime =  math.Round(self.CloakTime-CurTime(),1)
+	local uncloaktime = math.Round(self.UnCloakTime-CurTime(),1)
 	self:SetNWBool('DBDWraith_Cloaking',self.IsCloaking)
-	self:SetNWFloat('DBDWraith_CloakFraction',cloakFraction)
+	self:SetNWInt('DBDWraith_CloakTime',cloaktime)
 	self:SetNWBool('DBDWraith_Uncloaking',self.IsUnCloaking)
-	self:SetNWFloat('DBDWraith_UncloakFraction',uncloakFraction)
+	self:SetNWInt('DBDWraith_UncloakTime',uncloaktime)
 	self:SetNWInt('DBDKiller_DispCD',self.DisplayCD)
 
 	--------------------- cloak cooldown ------------------------------
@@ -787,10 +735,6 @@ function ENT:PossessorCloakCode()
 end
 ------------------------------------------------   
 function ENT:SetFPVMaterials(mat)
-
-	if IsValid(self.FPVBase) then
-	self.FPVBase:SetMaterial(mat)
-	end
 
 	if IsValid(self.FPVMerge) then
 	self.FPVMerge:SetMaterial(mat)
@@ -922,7 +866,7 @@ function ENT:StartCloakCode()
 	self:SetBodygroup(2,1)
 	self:AddGesture(ACT_SPECIAL_ATTACK1)
 	self:PlayFPVGesture(ACT_SPECIAL_ATTACK1)
-	self.CloakTime = CurTime() + 1.3 * (1 - math.Clamp(self.CloakFraction or 0, 0, 1))
+	self.CloakTime = CurTime() + 1.3
 	self.DoorCheckCD = CurTime() + 6
 	end
 end
@@ -932,13 +876,11 @@ function ENT:FinishCloakCode()
 	self:SetNWBool('DBD_Undetectable',true)
 	self.Cloaked = true
 	self.IsCloaking = false
-	self.CloakFraction = 0
 	self:DrawShadow(false)
 	self.WeaponEnt:DrawShadow(false)
 	self:EmitSound("dbd/wraith/whoosh"..math.random(1,3)..".mp3",100,100)
 	self:SetMaterial("models/dbd/wraith/cloak")
 	self.WeaponEnt:SetMaterial("models/dbd/wraith/cloak")
-	self:SetFPVMaterials("models/dbd/wraith/cloak")
 	self:RemoveGesture(ACT_SPECIAL_ATTACK1)
 	self:RemoveFPVGesture(ACT_SPECIAL_ATTACK1)
 	self.CanMelee = false
@@ -965,7 +907,7 @@ function ENT:StartUnCloakCode()
 	self.RunAnimRate = 0.35
 	self.RunSpeed = self.DefaultRunSpeed*self.UncloakSpeedDecreaseMulti
 	self.WalkSpeed = self.DefaultRunSpeed*self.UncloakSpeedDecreaseMulti
-	self.UnCloakTime = CurTime() + 2.5 * (1 - math.Clamp(self.UncloakFraction or 0, 0, 1))
+	self.UnCloakTime = CurTime() + 2.5
 end
 ------------------------------------------------   
 function ENT:FinishUnCloakCode()
@@ -975,7 +917,6 @@ function ENT:FinishUnCloakCode()
 	self:RemoveFPVGesture(ACT_SPECIAL_ATTACK2)
 	self.Cloaked = false
 	self.IsUnCloaking = false
-	self.UncloakFraction = 0
 	self.CanMelee = true
 	self.IsBoosted = true
 	self.CanBloodLust = true
@@ -1090,10 +1031,11 @@ end
 ------------------------------------------------   
 function ENT:MissMeleeAttack()
 	if CurTime() > self.EndMeleeCD and self.IsMeleeAttacking == true then
+	self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self:EndMeleeAttack()
 	self:WeaponSwingEffect()
 	self.OpenCD = CurTime() + 3
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2
 	self:Custom_PlaySequence("Miss",1)
 	self.RunSpeed = self.CurrentRunSpeed
 	self.WalkSpeed = self.CurrentWalkSpeed
@@ -1127,10 +1069,11 @@ function ENT:CancelMeleePossessor()
 	local ply = self:GetPossessor()
 	
 	if self.IsMeleeAttacking == true and !ply:KeyDown(IN_ATTACK) and CurTime() > self.MeleeDamageCD then
+		self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self:EndMeleeAttack()
 	self:WeaponSwingEffect()
 	self.OpenCD = CurTime() + 3
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2
 	self:Custom_PlaySequence("Miss",1)
 	self.RunSpeed = self.CurrentRunSpeed
 	self.WalkSpeed = self.CurrentWalkSpeed
@@ -1151,11 +1094,11 @@ end
 ------------------------------------------------
 function ENT:DoMeleeDamageCode(v)
 	if self:NoWipeLimit(v) then
-	self.WipeTime = 2.55
+	self.WipeTime = 1.25
 	self.WipeGest = ACT_RELOAD_LOW
 
 	else
-	self.WipeTime = 2.55
+	self.WipeTime = 3
 	self.WipeGest = ACT_MELEE_ATTACK2
 	end
 	
@@ -1171,13 +1114,13 @@ function ENT:DoMeleeDamageCode(v)
 	
 	self:ResetBloodLust()
 	self:EmitSound("dbd/wraith/weapon_swing"..math.random(1,3)..".mp3",85,math.random(90,110))
-	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
-	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
-	self:EndMeleeAttack()
-	self:Custom_PlaySequence("Hit",1)
+	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self:AddGesture(self.WipeGest,false)
 	self:PlayFPVGesture(self.WipeGest)
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
 	self.WalkAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
+	self:EndMeleeAttack()
 	self.MeleeCD = CurTime() + cds
 	self:DoImpactSound()
 
@@ -1258,12 +1201,6 @@ end
 ------------------------------------------------   
 function ENT:CustomThinkFuncs()
 	self:DBDFPV_HandlePlayerFOV()
-	-- NOTE: DBDFPV_CusViewPos is intentionally NOT called here anymore.
-	-- Positioning the cusview entity server-side fought with the client-side
-	-- PreRender positioning + network interpolation and caused the melee
-	-- hit camera jitter. The camera now reads the FPV attachment directly
-	-- in GetPossessorPos (client realm), so server-side positioning is both
-	-- unnecessary and harmful.
 end
 ------------------------------------------------   
 function ENT:DBDFPV_HandlePlayerFOV()

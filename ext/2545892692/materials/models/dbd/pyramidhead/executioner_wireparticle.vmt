@@ -1,7 +1,0 @@
-"UnlitGeneric"
-{
-	"$basetexture" "models/dbd/pyramidhead/executioner_wireparticle"
-	"$translucent" "1"
-	"$nocull" "1"
-
-}

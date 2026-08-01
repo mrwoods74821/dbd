@@ -42,8 +42,6 @@ ENT.AimCharges = 0
 
 ENT.HatchetCD = 0
 ENT.HatchetCDAdd = 2
-ENT.HatchetCount = 7
-ENT.MaxHatchetCount = 7
 ENT.CancelCD = 0
 ENT.ThrowCD = 0
 ENT.DisplayCD = 0
@@ -252,13 +250,12 @@ function ENT:SetupFPVBase()
 
 	--- FPV Wep ---
 	self.FPVWep = ents.Create("prop_dbdfpv")
-	self.FPVBase:DeleteOnRemove(self.FPVWep)
-	self:DeleteOnRemove(self.FPVWep)
+	self.FPVBase:DeleteOnRemove(self.FPVMerge)
+	self:DeleteOnRemove(self.FPVMerge)
 	self.FPVWep:SetParent(self.FPVBase)
 	self.FPVWep:AddEffects( EF_BONEMERGE )
 	self.FPVWep:SetAngles(self.FPVBase:GetAngles())
 	self.FPVWep:SetPos(self.FPVBase:GetPos())
-	self.FPVWep:SetModel("models/dbd/wepmodels/huntress_wep1.mdl")
 
 	--- FPV Object ---
 	self.FPVObject = ents.Create("prop_dbdfpv")
@@ -295,7 +292,6 @@ end
 
 if SERVER then
 
-util.PrecacheSound("dbd/huntress/mu_k08_lullaby.wav")
 
 ------- Basic Setup -------
 
@@ -354,10 +350,9 @@ function ENT:SetCustomStats()
 	self:SetMaxHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 	self:SetHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 
-	self.RunSpeed = Creator:GetInfoNum( "dbd_huntress_speed", 308 )
-	self.WalkSpeed = self.RunSpeed
-	self.DefaultRunSpeed = self.RunSpeed
-
+	self.WalkSpeed = Creator:GetInfoNum( "dbd_huntress_speed", 1 )
+	self.RunSpeed = Creator:GetInfoNum( "dbd_huntress_speed", 1 )
+	self.DefaultRunSpeed = Creator:GetInfoNum( "dbd_huntress_speed", 1 )
 	self.MeleeHitSpeedDecrease = Creator:GetInfoNum( "dbd_killer_wipespeed_decrease", 1 )
 	self.LungeSpeedAdd = Creator:GetInfoNum( "dbd_killer_lungespeedadd", 1 )
 	self.LungeTime = Creator:GetInfoNum( "dbd_killer_lungetime", 1 )
@@ -415,21 +410,20 @@ function ENT:SetCustomStats()
 	self.LullabyeVolume = Creator:GetInfoNum( "dbd_huntress_lullabyevol", 1 )
 	
 	self.HatchetCD = CurTime() + self.HatchetCDAdd
-	self.HatchetCount = self.MaxHatchetCount
 	
 	self:SetCosmeticsCreator(Creator)
 	if Creator:GetInfoNum( "dbd_huntress_power", 1 ) == 0 then self.HasPower = false else self.HasPower = true  end
 
 	if Creator:GetInfoNum( "dbd_huntress_team", 1 ) == 1 then self:JoinFaction("FACTION_DBD") end
 
-	self.HasLullabye = true
+	if Creator:GetInfoNum( "dbd_huntress_haslullabye", 1 ) == 0 then self.HasLullabye = false else self.HasLullabye = true end
 
 	if Creator:GetInfoNum( "dbd_huntress_instakillhatchets", 1 ) == 0 then self.InstaKillHatchets = false else self.InstaKillHatchets = true end
 	
-	local lungespeed = self.LungeSpeedAdd*0.5
-	local meleedist = math.min(350,100+lungespeed)
-	meleedist = math.max(100,meleedist*self.LungeTime)
-	self.MeleeDist = math.min(350,meleedist)
+	local lungespeed = self.LungeSpeedAdd*0.1
+	local meleedist = math.min(220,100+lungespeed)
+	meleedist = math.max(45,meleedist*self.LungeTime)
+	self.MeleeDist = math.min(225,meleedist)
 	end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -527,8 +521,6 @@ function ENT:OnAnimEvent(event, data, cycle)
 end
 ------------------------------------------------    
 function ENT:OnIdle()
-	if self.SearchingHuntressLocker then return end
-
 	if IsValid(self.Locker) then
 	local attach = self.Locker:GetAttachment(6)
 	self.SearchingLocker = true
@@ -735,7 +727,6 @@ function ENT:DBD_PersonalNV()
 	self:SetNWBool('DBDHuntress_HasLullabye',self.LullabyeOn)
 	self:SetNWInt('DBDHuntr_DispCD',self.DisplayCD)
 	self:SetNWInt('DBDKiller_DispCD',self.DisplayCD)
-	self:SetNWInt('DBDHuntress_HatchetCount',self.HatchetCount)
 	----------- Hatchet Cooldown --------------
 	if CurTime() < self.HatchetCD then
 	local cd = math.Round(self.HatchetCD-CurTime(),0)
@@ -755,6 +746,7 @@ function ENT:CustomAIEnabledFuncs()
 	self:DrainAimChargesNoEnemy()
 	self:PossessorHatchetCode()
 	self:ToggleLullabye()
+	self:PossessorToggleLullabye()
 
 	---------- PCam Positioning -------------
 	if IsValid(self.PCam) and self.PerformingMori then
@@ -804,21 +796,39 @@ function ENT:UnmuteLullabye()
 	end
 end
 ------------------------------------------------   
-function ENT:PossessorHatchetCode()
-	if self:IsPossessed() and self.HasPower == true then
-
+function ENT:PossessorToggleLullabye() 
+	if self:IsPossessed() then
 	local ply = self:GetPossessor()
+	
+	
+	if self.LullabyeOn == true and self.HasLullabye == true and ply:KeyDown(IN_RELOAD) and CurTime() > self.LullabyeButtonCD then
+	self.LullabyeButtonCD = CurTime() + 1
+	self.HasLullabye = false
+	self:MuteLullabye()
+	
+	end
+	
+	if self.LullabyeOn == false and self.HasLullabye == false and ply:KeyDown(IN_RELOAD) and CurTime() > self.LullabyeButtonCD then
+	self.LullabyeButtonCD = CurTime() + 1
+	self.HasLullabye = true
 
+	
+	end
+	
+
+	end
+end
+------------------------------------------------   
+function ENT:PossessorHatchetCode() 
+	if self:IsPossessed() and self.HasPower == true then
+	
+	local ply = self:GetPossessor()
+	
 	if self.Aiming == true then
 	self.LullabyeToggleCD = CurTime() + 1
 	end
-
-	if self.IsKicking then
-		if self.Aiming then self:CancelHatchet() end
-		return
-	end
-
-	if self.Aiming == false and CurTime() > self.HatchetCD and !self:IsMeleeBusy() and ply:KeyDown(IN_ATTACK2) and self.HatchetCount > 0 then
+	
+	if self.IsKicking == false and self.Aiming == false and CurTime() > self.HatchetCD and !self:IsMeleeBusy() and ply:KeyDown(IN_ATTACK2) then
 	self:AimHatchet()
 	end
 	
@@ -845,7 +855,7 @@ function ENT:IsInRangeHunt(Enemy)
 end
 ------------------------------------------------   
 function ENT:PrepareHatchetCode() 
-	if !self:IsPossessed() and !self:IsMeleeBusy() and self.HasPower == true and self.Aiming == false and self:HasEnemy() and CurTime() > self.HatchetCD  and CurTime() > self.AIHatchetCD and self.HatchetCount > 0 then
+	if !self:IsPossessed() and !self:IsMeleeBusy() and self.HasPower == true and self.Aiming == false and self:HasEnemy() and CurTime() > self.HatchetCD  and CurTime() > self.AIHatchetCD then
 	
 	local Enemy = self:GetEnemy()
 	
@@ -962,8 +972,7 @@ function ENT:DrainAimCharges()
 	end
 end
 ------------------------------------------------   
-function ENT:AIThrowHatchet()
-	if self.IsKicking then return end
+function ENT:AIThrowHatchet() 
 	if self.Aiming == true and self:HasEnemy() and CurTime() > self.AIAimCD then
 
 	local Enemy = self:GetEnemy()
@@ -979,7 +988,6 @@ function ENT:AIThrowHatchet()
 end
 ------------------------------------------------   
 function ENT:ThrowHatchet() 
-    self.HatchetCount = math.max(0, self.HatchetCount - 1)
     self.LullabyeToggleCD = CurTime() + 2
     self.DisplayCD = CurTime() + 2
     self.OpenCD = CurTime() + 2
@@ -1298,16 +1306,18 @@ function ENT:DoAttackSound()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:StartLullabye()
-	if self.HasLullabye ~= true then return end
-	if self.LullabyeSound then return end
-
-	self.LullabyeSound = CreateSound(self, "dbd/huntress/mu_k08_lullaby.wav")
-	if not self.LullabyeSound then return end
-
+	
+	if self.HasLullabye == true then
 	self.LullabyeOn = true
+	self.LullabyeSound = CreateSound(self,"dbd/huntress/mu_k08_lullaby.wav")
 	self.LullabyeSound:SetSoundLevel(100)
-	self.LullabyeSound:PlayEx(self.LullabyeVolume, 92)
+	self.LullabyeSound:PlayEx(self.LullabyeVolume,92)
+	self.LullabyeSound:SetSoundLevel(100)
+	end
+
+
 end
+
 local FootstepMaterials = {
     [85] = { sounds = "dirt",     volume = 0.25 },
     [68] = { sounds = "dirt",     volume = 0.25 },
@@ -1386,7 +1396,6 @@ function ENT:Custom_StartMeleeAttack()
 	self:MuteLullabye()
 	self.LullabyeToggleCD = CurTime() + self.LungeTime
 	self:UnmuteLullabye()
-	self:PlayFPVGesture(ACT_MELEE_ATTACK1)
 end
 ------------------------------------------------   
 function ENT:EndMeleeAttack()
@@ -1400,8 +1409,9 @@ function ENT:MissMeleeAttack()
 	if CurTime() > self.EndMeleeCD and self.IsMeleeAttacking == true then
 	self:EndMeleeAttack()
 	self:WeaponSwingEffect()
+	self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self.OpenCD = CurTime() + 3
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2
 	self:Custom_PlaySequence("Miss",1)
 	self.RunSpeed = self.CurrentRunSpeed
 	self.WalkSpeed = self.CurrentWalkSpeed
@@ -1432,6 +1442,7 @@ function ENT:CancelMeleePossessor()
 	local ply = self:GetPossessor()
 	
 	if self.IsMeleeAttacking == true and !ply:KeyDown(IN_ATTACK) and CurTime() > self.MeleeDamageCD then
+	self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self:Custom_PlaySequence("Miss",1)
 	self:WeaponSwingEffect()
 	self:EndMeleeAttack()
@@ -1439,7 +1450,7 @@ function ENT:CancelMeleePossessor()
 	self.WalkSpeed = self.CurrentWalkSpeed
 	self:EmitSound("dbd/huntress/swing"..math.random(1,3)..".mp3",80,100)
 	self:DoAttackSound()
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2.25
 	self:DoPropDamage()
 	self.IsWiping = true
 	timer.Simple(2,function() if IsValid(self) then self.IsWiping = false end end)
@@ -1456,11 +1467,11 @@ end
 ------------------------------------------------
 function ENT:DoMeleeDamageCode(v)
 	if self:NoWipeLimit(v) then
-		self.WipeTime = 2.55
+		self.WipeTime = 1.25
 		self.WipeGest = ACT_RELOAD_LOW
 
 	else
-		self.WipeTime = 2.55
+		self.WipeTime = 3
 		self.WipeGest = ACT_MELEE_ATTACK2
 	end
 
@@ -1478,17 +1489,21 @@ function ENT:DoMeleeDamageCode(v)
 	self:ResetBloodLust()
 	self:EmitSound("dbd/huntress/swing"..math.random(1,3)..".mp3",80,100)
 	self:DoAttackSound()
-	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
-	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
-	self:EndMeleeAttack()
-	self:Custom_PlaySequence("Hit",1)
-	self:PlayFPVGesture(self.WipeGest)
+	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	if self.StopWhileAttacking == true then
+		self:PlaySequence("hit",0.9)
+	else
+		self:AddGesture(self.WipeGest,false)
+		self:PlayFPVGesture(self.WipeGest)
+	end
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
 	self.WalkAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
+	self:EndMeleeAttack()
 	self.MeleeCD = CurTime() + cds
 	self:DoImpactSound()
 	
-	timer.Simple(1.8,function() if IsValid(self) and self.IsWiping then
+	timer.Simple(1.8,function() if IsValid(self) and self.IsWiping and self.WipeGest == ACT_MELEE_ATTACK2 then
 	self:EmitSound("dbd/huntress/clean"..math.random(1,2)..".mp3",70,100)
 	end end)
 
@@ -1594,20 +1609,6 @@ end
 ------------------------------------------------   
 function ENT:CustomThinkFuncs()
 	self:DBDFPV_HandlePlayerFOV()
-
-	-- Recover lullaby if CreateSound failed or the sound channel died.
-	if self.HasLullabye and CurTime() > (self.DBD_LullabyeRetryCD or 0) then
-		local needsRestart = not self.LullabyeSound
-		if self.LullabyeSound and self.LullabyeOn and isfunction(self.LullabyeSound.IsPlaying) and not self.LullabyeSound:IsPlaying() then
-			needsRestart = true
-		end
-		if needsRestart then
-			self.DBD_LullabyeRetryCD = CurTime() + 3
-			if self.LullabyeSound then self.LullabyeSound:Stop() end
-			self.LullabyeSound = nil
-			self:StartLullabye()
-		end
-	end
 
 	if self.Aiming and CurTime() > self.PowerAddT then
 	local max = 5000

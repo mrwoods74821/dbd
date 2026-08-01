@@ -1,6 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/animatronic/yellowrabbit/mi_k40beard007"
-	"$alphatest" 1
-	"$nocull" 1
-}

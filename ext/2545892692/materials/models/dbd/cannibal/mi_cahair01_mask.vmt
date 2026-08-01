@@ -1,7 +1,0 @@
-VertexLitGeneric
-{
-   	 $basetexture "models/dbd/cannibal/mi_cahair01_mask"
-	$alphatest 1
-	$nocull 1
-"$ambientocclusion" "0"
-}

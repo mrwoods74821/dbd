@@ -1,5 +1,0 @@
-ENT.Base 			= "base_gmodentity"
-ENT.Type 			= "anim"
-ENT.PrintName 		= "The Reference"
-ENT.Author 			= "Jmar"
-ENT.Purpose 		= "Used for grab animation with Wesker"

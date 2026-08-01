@@ -1,0 +1,8 @@
+"VertexLitGeneric"
+{
+	"$baseTexture" "models/mj_dbd/hooks/dbd_hookhillbilly"
+	
+                 $halflambert "1"
+               
+}
+

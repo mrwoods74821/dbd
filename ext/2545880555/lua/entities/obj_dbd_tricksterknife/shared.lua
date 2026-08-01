@@ -1,5 +1,0 @@
-ENT.Base 			= "base_gmodentity"
-ENT.Type 			= "anim"
-ENT.PrintName 		= "The Glowing Knife"
-ENT.Author 			= "Jmar"
-ENT.Purpose 		= "Harm people" 

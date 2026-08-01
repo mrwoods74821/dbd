@@ -1,7 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/legion/mergedlol/mi_kkhair018"
-
-	"$alphatest" 1
-      	  $alphatestreference 0.3
-}

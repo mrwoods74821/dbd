@@ -1,5 +1,0 @@
-ENT.Base 			= "base_gmodentity"
-ENT.Type 			= "ai"
-ENT.PrintName 		= "The Drone"
-ENT.Author 			= "Jmar"
-ENT.Purpose 		= "Drone things"

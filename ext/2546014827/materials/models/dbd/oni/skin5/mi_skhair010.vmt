@@ -1,8 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/oni/skin5/mi_skhair010"
-	$alphatest 1
-        	$alphatestreference 0
-       	$allowalphatocoverage 1
-	$nocull 1
-}

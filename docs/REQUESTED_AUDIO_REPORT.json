@@ -1,0 +1,377 @@
+{
+  "sample_rate_hz": 44100,
+  "codec": "pcm_s16le",
+  "channels": 2,
+  "sources": [
+    {
+      "video_id": "vBkWWHdMmmU",
+      "url": "https://www.youtube.com/watch?v=vBkWWHdMmmU",
+      "title": "Dead By Daylight: Unreleased OST - On the Killer's Grasp",
+      "source_file": "vBkWWHdMmmU.webm",
+      "source_bytes": 472692,
+      "source_sha256": "59e0b296e527457dcf658490b0a2ddb36de46eb6996c78fe2579a5b626e7a1d7",
+      "outputs": [
+        {
+          "file": "vBkWWHdMmmU.wav",
+          "start_seconds": 0,
+          "end_seconds": null,
+          "expected_duration_seconds": null,
+          "bytes": 5320786,
+          "sha256": "8c5f19730b411a26915279698fe2537907b085ef81dfe9804412cfb6be22c7fb",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 30.162744
+        }
+      ]
+    },
+    {
+      "video_id": "wFpbrtjtrPI",
+      "url": "https://www.youtube.com/watch?v=wFpbrtjtrPI",
+      "title": "Dead By Daylight: Unreleased OST - Survivor Ambient #1",
+      "source_file": "wFpbrtjtrPI.webm",
+      "source_bytes": 1922597,
+      "source_sha256": "88337a7d12527d6e2eb8d4c90fa1f1894bdea76e7acdfa1523e5a8be25193bb1",
+      "outputs": [
+        {
+          "file": "wFpbrtjtrPI.wav",
+          "start_seconds": 0,
+          "end_seconds": null,
+          "expected_duration_seconds": null,
+          "bytes": 21200978,
+          "sha256": "c70e82d456cdf53c8e001e2c27937af4e05deb0b4088529bb5b2422f866ffd1b",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 120.186508
+        }
+      ]
+    },
+    {
+      "video_id": "TaVJaF2Mt7c",
+      "url": "https://www.youtube.com/watch?v=TaVJaF2Mt7c",
+      "title": "Dead By Daylight: Unreleased OST - Survivor Ambient #2",
+      "source_file": "TaVJaF2Mt7c.webm",
+      "source_bytes": 1897762,
+      "source_sha256": "28170f683774e962c056e6a3db6d5d5a78685fb806eccd4048b5a6caf74a1f83",
+      "outputs": [
+        {
+          "file": "TaVJaF2Mt7c.wav",
+          "start_seconds": 0,
+          "end_seconds": null,
+          "expected_duration_seconds": null,
+          "bytes": 21194834,
+          "sha256": "18be07ece4db901f5c8c50db13897c827c1c14ab4f54605cf76960665f80b880",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 120.151678
+        }
+      ]
+    },
+    {
+      "video_id": "IjD-H1zUo5I",
+      "url": "https://www.youtube.com/watch?v=IjD-H1zUo5I",
+      "title": "Dead By Daylight - Original Game Soundtrack - No Will",
+      "source_file": "IjD-H1zUo5I.webm",
+      "source_bytes": 1876669,
+      "source_sha256": "3ba1529cd22b298803c8abc210d1db02831505546b3077413e5f53470dc670c7",
+      "outputs": [
+        {
+          "file": "IjD-H1zUo5I.wav",
+          "start_seconds": 0,
+          "end_seconds": null,
+          "expected_duration_seconds": null,
+          "bytes": 21155922,
+          "sha256": "f2d72f26dc59071686b598077788f619df770eb7871933505157ea405fe3fb8d",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 119.931088
+        }
+      ]
+    },
+    {
+      "video_id": "oV6afm-jhZ4",
+      "url": "https://www.youtube.com/watch?v=oV6afm-jhZ4",
+      "title": "Dead By Daylight: Unreleased OST - Survivor Ambient #3",
+      "source_file": "oV6afm-jhZ4.webm",
+      "source_bytes": 2008382,
+      "source_sha256": "774a96d677a0427cfe283c456d638815b1778fb4ffb09474bda97acd04b3e377",
+      "outputs": [
+        {
+          "file": "oV6afm-jhZ4.wav",
+          "start_seconds": 0,
+          "end_seconds": null,
+          "expected_duration_seconds": null,
+          "bytes": 21737550,
+          "sha256": "01279e11fe79cb93b8efe0f27136baa5f4a6f8536123d7cc894c09a9b94a9827",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 123.228299
+        }
+      ]
+    },
+    {
+      "video_id": "03THFoaITvI",
+      "url": "https://www.youtube.com/watch?v=03THFoaITvI",
+      "title": "Dead By Daylight: Unreleased OST - Hook Struggle",
+      "source_file": "03THFoaITvI.webm",
+      "source_bytes": 615193,
+      "source_sha256": "48adc278fd89ec5a50392fce0b92b2c00d31776021edbf56b6f925da1f44379d",
+      "outputs": [
+        {
+          "file": "03THFoaITvI.wav",
+          "start_seconds": 0,
+          "end_seconds": null,
+          "expected_duration_seconds": null,
+          "bytes": 6746194,
+          "sha256": "a312a3634854fc05d3b6381389a5e090eb62da29073ec61720cd9b27c37ea21c",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 38.243288
+        }
+      ]
+    },
+    {
+      "video_id": "mHZu0KBzAkc",
+      "url": "https://www.youtube.com/watch?v=mHZu0KBzAkc",
+      "title": "Dead By Daylight: Unreleased OST - (One Track Mind) Part 2",
+      "source_file": "mHZu0KBzAkc.m4a",
+      "source_bytes": 1558149,
+      "source_sha256": "a6ab1baff8ff45d2addafb836e227d5f524693ca14394c52ee8ba1aa221c08bf",
+      "outputs": [
+        {
+          "file": "mHZu0KBzAkc.wav",
+          "start_seconds": 0,
+          "end_seconds": null,
+          "expected_duration_seconds": null,
+          "bytes": 16986190,
+          "sha256": "033c1e5567b2812355b6ad64adb9989aafca15cfaa5e234136d81fb536608f4a",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 96.293152
+        }
+      ]
+    },
+    {
+      "video_id": "LSNNzk8r3dU",
+      "url": "https://www.youtube.com/watch?v=LSNNzk8r3dU",
+      "title": "Dead By Daylight Hillbilly Menu Theme",
+      "source_file": "LSNNzk8r3dU.webm",
+      "source_bytes": 11820476,
+      "source_sha256": "0180d3a8be0b755b15dd326a659dab0769f04100f4ffaa7b13a9b82100b828ef",
+      "outputs": [
+        {
+          "file": "LSNNzk8r3dU.wav",
+          "start_seconds": 0,
+          "end_seconds": null,
+          "expected_duration_seconds": null,
+          "bytes": 130349138,
+          "sha256": "2cbad935760347edf38c8f0887aaa7678d3069b088a977f3d8e2b8bdc7746b67",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 738.940249
+        }
+      ]
+    },
+    {
+      "video_id": "p0px6Rx5Hys",
+      "url": "https://www.youtube.com/watch?v=p0px6Rx5Hys",
+      "title": "Dead by Daylight The Huntress Menu Music",
+      "source_file": "p0px6Rx5Hys.webm",
+      "source_bytes": 4003830,
+      "source_sha256": "104ae4bef69fcb2c5211be14c4250095137174a5a10b0992c894a72aa86f03c9",
+      "outputs": [
+        {
+          "file": "p0px6Rx5Hys.wav",
+          "start_seconds": 0,
+          "end_seconds": null,
+          "expected_duration_seconds": null,
+          "bytes": 42336078,
+          "sha256": "d26f326eba08a614be5b9791dcd12183e8badc868f5df8b1b27efe3c9a1eabb6",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 240.0
+        }
+      ]
+    },
+    {
+      "video_id": "w-XwmLQAw-c",
+      "url": "https://www.youtube.com/watch?v=w-XwmLQAw-c",
+      "title": "Dead by Daylight The Nurse Menu Music",
+      "source_file": "w-XwmLQAw-c.webm",
+      "source_bytes": 7646082,
+      "source_sha256": "ac8eb34cb9bc854beeecf80fe6c31d4288917a8ef43c34a6ab685263e23f0ca3",
+      "outputs": [
+        {
+          "file": "w-XwmLQAw-c.wav",
+          "start_seconds": 0,
+          "end_seconds": null,
+          "expected_duration_seconds": null,
+          "bytes": 81285198,
+          "sha256": "8081977c5453b63ccfdb009f655e448c12e083c0c81db0177cf8f1da8764753e",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 460.8
+        }
+      ]
+    },
+    {
+      "video_id": "XyPRdCi2UiM",
+      "url": "https://www.youtube.com/watch?v=XyPRdCi2UiM",
+      "title": "Dead by Daylight: The Wraith - Lobby & Chase Music [Fan-Made]",
+      "source_file": "XyPRdCi2UiM.webm",
+      "source_bytes": 6955252,
+      "source_sha256": "69e327bbf0bebd5c8f9e45d9ba4308455c096dec21c8ba41719f1a0fd615402f",
+      "outputs": [
+        {
+          "file": "XyPRdCi2UiM_03m10s-07m13s.wav",
+          "start_seconds": 190,
+          "end_seconds": 433,
+          "expected_duration_seconds": 243.0,
+          "bytes": 42865278,
+          "sha256": "c5b9d15e71693d776c76582b7e6c5006fc58d4107a392995b32835f05ad74fec",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 243.0
+        }
+      ]
+    },
+    {
+      "video_id": "MeN6jrWtJ88",
+      "url": "https://www.youtube.com/watch?v=MeN6jrWtJ88",
+      "title": "Dead By Daylight | Chase Music (Wraith) | Fan made",
+      "source_file": "MeN6jrWtJ88.webm",
+      "source_bytes": 1742090,
+      "source_sha256": "15b0bb96fe1d90c26f455a5c229b800f70c8b35848f09e5e3a318799c4a8b1b8",
+      "outputs": [
+        {
+          "file": "MeN6jrWtJ88_chunk_01.wav",
+          "start_seconds": 0,
+          "end_seconds": 14,
+          "expected_duration_seconds": 14.0,
+          "bytes": 2468466,
+          "sha256": "5c996a61c38a0b9da6b4b376d204e9d66393ec9fb111bcbc9410674eaf4ffc18",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 13.993129
+        },
+        {
+          "file": "MeN6jrWtJ88_chunk_02.wav",
+          "start_seconds": 15,
+          "end_seconds": 28,
+          "expected_duration_seconds": 13.0,
+          "bytes": 2293278,
+          "sha256": "222bbbd74ee99e54e81257af5a309220998261cfdce1f7d437bda704bdb756a0",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 13.0
+        },
+        {
+          "file": "MeN6jrWtJ88_chunk_03.wav",
+          "start_seconds": 29,
+          "end_seconds": 42,
+          "expected_duration_seconds": 13.0,
+          "bytes": 2293278,
+          "sha256": "38253b283a6eafde12933ca6354a7dddabd0233cfa04f673cd206ed80739cf1b",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 13.0
+        },
+        {
+          "file": "MeN6jrWtJ88_chunk_04.wav",
+          "start_seconds": 43,
+          "end_seconds": 56,
+          "expected_duration_seconds": 13.0,
+          "bytes": 2293278,
+          "sha256": "89fff7e6ee898d7c0f6fb7809d68778b2ad2847b918f7f638cede65dd0689e82",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 13.0
+        },
+        {
+          "file": "MeN6jrWtJ88_chunk_05.wav",
+          "start_seconds": 57,
+          "end_seconds": 103,
+          "expected_duration_seconds": 46.0,
+          "bytes": 8114478,
+          "sha256": "45961482a55cb921c17598dab9da500c9ae22eb7188c1881181bb49ef3df2bff",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 46.0
+        }
+      ]
+    },
+    {
+      "video_id": "bPImgQBGVQk",
+      "url": "https://www.youtube.com/watch?v=bPImgQBGVQk",
+      "title": "Dead by Daylight - The Huntress: Chase Theme (Fan Made)",
+      "source_file": "bPImgQBGVQk.webm",
+      "source_bytes": 3111337,
+      "source_sha256": "82f2cd5830164b01a47717244605858962a3670d43bd0760d2516235e9ad85d9",
+      "outputs": [
+        {
+          "file": "bPImgQBGVQk_chunk_01.wav",
+          "start_seconds": 0,
+          "end_seconds": 30,
+          "expected_duration_seconds": 30.0,
+          "bytes": 5290866,
+          "sha256": "2b188965d39c5b3109a28be5d2cb0510fd4d4fd6fdae8c771f14c494e8c6e6a1",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 29.993129
+        },
+        {
+          "file": "bPImgQBGVQk_chunk_02.wav",
+          "start_seconds": 31,
+          "end_seconds": 61,
+          "expected_duration_seconds": 30.0,
+          "bytes": 5292078,
+          "sha256": "b18830411589708c76759330e7cf6bfc61ccec3f40048d9ca2d4ece8766297d2",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 30.0
+        },
+        {
+          "file": "bPImgQBGVQk_chunk_03.wav",
+          "start_seconds": 62,
+          "end_seconds": 92,
+          "expected_duration_seconds": 30.0,
+          "bytes": 5292078,
+          "sha256": "fc9d2fa1b194ca7641c1cb8a238b41e54f88a2753f1359d208423d821214ed72",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 30.0
+        },
+        {
+          "file": "bPImgQBGVQk_chunk_04.wav",
+          "start_seconds": 93,
+          "end_seconds": 201,
+          "expected_duration_seconds": 108.0,
+          "bytes": 19051278,
+          "sha256": "110f02558194ec9d41995239ffe01a8ff2be4999041264df14a20522432f19f8",
+          "codec_name": "pcm_s16le",
+          "sample_rate": 44100,
+          "channels": 2,
+          "duration": 108.0
+        }
+      ]
+    }
+  ]
+}

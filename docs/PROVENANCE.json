@@ -1,0 +1,78 @@
+{
+  "gamemode": "dbd",
+  "title": "Dead By Daylight",
+  "workshop_sources": [
+    {
+      "id": "3507657185",
+      "role": "classic survivors and interactable objects"
+    },
+    {
+      "id": "2545880555",
+      "role": "selected killer Lua"
+    },
+    {
+      "id": "2545892692",
+      "role": "selected killer content"
+    },
+    {
+      "id": "2546014827",
+      "role": "selected alternate/shared content; main content wins conflicts"
+    },
+    {
+      "id": "3114407246",
+      "role": "trimmed terror radius code and selected music"
+    },
+    {
+      "id": "1560118657",
+      "role": "embedded DrGBase runtime dependency"
+    },
+    {
+      "id": "2861839844",
+      "role": "embedded NikNaks runtime dependency; corrected from the duplicate DrGBase URL"
+    },
+    {
+      "id": "2181623720",
+      "role": "prop content with requested model families and companions excluded"
+    },
+    {
+      "id": "2881637900",
+      "role": "materials only"
+    },
+    {
+      "id": "3657591749",
+      "role": "materials only"
+    }
+  ],
+  "selected_killers": [
+    "trapper",
+    "hillbilly",
+    "wraith",
+    "nurse",
+    "huntress"
+  ],
+  "excluded": [
+    "all other killer classes",
+    "all other killer music",
+    "DrGBase examples",
+    "DrGBase toolgun utilities",
+    "Workshop-ID vendor directories",
+    "non-material content from 2881637900 and 3657591749"
+  ],
+  "excluded_prop_models": [
+    "models/props/mj_dbd/functional_props/mj_dbd_axe.mdl",
+    "models/props/mj_dbd/functional_props/mj_dbd_beartrap.mdl",
+    "models/props/mj_dbd/functional_props/mj_dbd_firecracker.mdl",
+    "models/props/mj_dbd/functional_props/mj_dbd_firecracker_winter.mdl",
+    "models/props/mj_dbd/functional_props/mj_dbd_generator0.mdl",
+    "models/props/mj_dbd/functional_props/mj_dbd_generator1.mdl",
+    "models/props/mj_dbd/functional_props/mj_dbd_puzzlebox.mdl",
+    "models/props/mj_dbd/functional_props/mj_dbd_rbt.mdl",
+    "models/props/mj_dbd/hooks/mj_dbd_hookdoctor.mdl",
+    "models/props/mj_dbd/hooks/mj_dbd_hookmmyers.mdl",
+    "models/props/mj_dbd/hooks/mj_dbd_hookpig.mdl",
+    "models/props/mj_dbd/hooks/mj_dbd_hooksandman.mdl",
+    "models/props/mj_dbd/hooks/mj_dbd_hookwitch.mdl"
+  ],
+  "redistribution_notice": "NikNaks source states that reuploading is not allowed. Keep this integrated build local/private unless the rightsholder grants permission.",
+  "archive_hash_file": ".dbd_build/metadata/archive_hashes.sha256"
+}

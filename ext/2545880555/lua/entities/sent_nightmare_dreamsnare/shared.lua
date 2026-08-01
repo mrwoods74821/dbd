@@ -1,5 +1,0 @@
-ENT.Base 			= "base_gmodentity"
-ENT.Type 			= "ai"
-ENT.PrintName 		= "Dream Snare"
-ENT.Author 			= "Jmar"
-ENT.Purpose 		= "Area Control"

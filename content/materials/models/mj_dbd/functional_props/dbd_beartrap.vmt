@@ -1,0 +1,7 @@
+"VertexLitGeneric"
+{
+	"$baseTexture" "models/mj_dbd/functional_props/dbd_beartrap"	
+	
+                 $halflambert "1"
+}
+

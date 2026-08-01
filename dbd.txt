@@ -1,7 +1,8 @@
 "dbd"
 {
-    "base"       "base"
-    "title"      "Dead By Daylight"
-    "author"     "elijah"
-    "menusystem" "1"
+	"base"		"sandbox"
+	"title"		"Dead By Daylight"
+	"category"	"other"
+	"maps"		"^gm_|^gmod_|^phys_"
+	"menusystem"	"1"
 }

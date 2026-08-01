@@ -1,8 +1,0 @@
-"UnlitGeneric"
-{
-	"$basetexture" "particle/dbdartist/artist_feather"
-	$translucent 1
-	$overbrightfactor 1
-	$vertexalpha 1
-	$vertexcolor 1
-}

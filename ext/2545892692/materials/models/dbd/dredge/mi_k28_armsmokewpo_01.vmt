@@ -1,7 +1,0 @@
-"UnlitGeneric"
-{
-	"$basetexture" "models/dbd/dredge/dredge_smoke"
-	"$translucent" 1
-	$nodecal 1
-
-}

@@ -1,5 +1,0 @@
-ENT.Base 			= "base_gmodentity"
-ENT.Type 			= "anim"
-ENT.PrintName 		= "The Bottle"
-ENT.Author 			= "Jmar"
-ENT.Purpose 		= "Gas people" 

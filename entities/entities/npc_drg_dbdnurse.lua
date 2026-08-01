@@ -99,9 +99,9 @@ ENT.JumpAnimRate = 1
 
 -- Movements --
 ENT.UseWalkframes = false
-ENT.WalkSpeed = 308
-ENT.RunSpeed = 308
-ENT.DefaultRunSpeed = 308
+ENT.WalkSpeed = 300
+ENT.RunSpeed = 300
+ENT.DefaultRunSpeed = 300
 
 -- Detection --
 ENT.EyeBone = "joint_Head_01"
@@ -123,7 +123,7 @@ ENT.FinishedBlink = false
 ENT.PatrolBlink = true
 
 ENT.Blinks = 0
-ENT.MaxBlinks = 2
+ENT.MaxBlinks = 3
 ENT.PatrolBlinkCD = 0
 ENT.DisplayCD = 0
 
@@ -135,7 +135,7 @@ ENT.ChargeTime = 0
 ENT.ChargeTimeAdd = 0.5
 ENT.HardBlinkCD = 0
 ENT.ForceFatigueCD = 0
-ENT.ForceFatigueCDAdd = 2
+ENT.ForceFatigueCDAdd = 1.5
 ENT.FatigueRate = 1
 ENT.TargetDist = 0
 ENT.TargetPos = 0
@@ -155,11 +155,11 @@ ENT.BotBlinkSpeed = 350
 ENT.IsMeleeAttacking = false
 ENT.CanMelee = true
 ENT.IsWiping = false 
-ENT.MeleeDist = 315
-ENT.MeleeAttackRange = 85
+ENT.MeleeDist = 180
+ENT.MeleeAttackRange = 70
 ENT.MeleeHitSpeedDecrease = 250
-ENT.LungeTime = 0.8
-ENT.LungeSpeedAdd = 300
+ENT.LungeTime = 1
+ENT.LungeSpeedAdd = 250
 ENT.MeleeDamage = 50
 ENT.MeleeCD = 0
 ENT.MeleeDamageCD = 0
@@ -242,8 +242,8 @@ function ENT:CustomInitialize()
 	self:ReactInCoroutine(function(self)
 	self:AddPatrolPos(self:GetPos())
 	end)
-	self.Blinks = self.MaxBlinks
-
+	self.Blinks = 3
+	
 	self.WeaponEnt = ents.Create("prop_physics")
 	
 	self.WeaponEnt:SetModel("models/dbd/wepmodels/nurse_wep1.mdl")
@@ -267,15 +267,14 @@ function ENT:SetCustomStats()
         end
     end
 
- 	self.MeleeDamage = Creator:GetInfoNum( "dbd_nurse_damage", 1 )
- 	self:SetMaxHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
- 	self:SetHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
+	self.MeleeDamage = Creator:GetInfoNum( "dbd_nurse_damage", 1 )
+	self:SetMaxHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
+	self:SetHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 
-	self.RunSpeed = Creator:GetInfoNum( "dbd_nurse_speed", 308 )
-	self.WalkSpeed = self.RunSpeed
-	self.DefaultRunSpeed = self.RunSpeed
-
- 	self.MeleeHitSpeedDecrease = Creator:GetInfoNum( "dbd_killer_wipespeed_decrease", 1 )
+	self.WalkSpeed = Creator:GetInfoNum( "dbd_nurse_speed", 1 )
+	self.RunSpeed = Creator:GetInfoNum( "dbd_nurse_speed", 1 )
+	self.DefaultRunSpeed = Creator:GetInfoNum( "dbd_nurse_speed", 1 )
+	self.MeleeHitSpeedDecrease = Creator:GetInfoNum( "dbd_killer_wipespeed_decrease", 1 )
 	self.LungeSpeedAdd = Creator:GetInfoNum( "dbd_killer_lungespeedadd", 1 )
 	self.LungeTime = Creator:GetInfoNum( "dbd_killer_lungetime", 1 )
 	
@@ -326,11 +325,6 @@ function ENT:SetCustomStats()
 	if Creator:GetInfoNum( "dbd_nurse_team", 1 ) == 1 then self:JoinFaction("FACTION_DBD") end
 	
 	if Creator:GetInfoNum( "dbd_nurse_bloodlust", 1 ) == 0 then self.CanBloodLust = false else self.CanBloodLust = true end
-
-	local lungespeed = self.LungeSpeedAdd*0.5
-	local meleedist = math.min(350,100+lungespeed)
-	meleedist = math.max(100,meleedist*self.LungeTime)
-	self.MeleeDist = math.min(350,meleedist)
 
 	end
 end
@@ -521,10 +515,10 @@ function ENT:OpenLocker(lock)
 
 
 		if self:IsViableLockerVictim(lock) then 
-		self:Custom_PlaySequence("search")
+		self:Custom_PlaySequence("SearchAttack")
 		lock:SearchFound(self)		
 		else
-		self:Custom_PlaySequence("search")
+		self:Custom_PlaySequence("Search")
 		lock:SearchEmpty(self)
 		end
 		
@@ -839,12 +833,6 @@ function ENT:CustomThink_AIEnabled()
 	self:PossessorMeleeCode()
 	self:PrepareMeleeAttack()
 	self:DoMeleeDamage()
-	-- DoMeleeEnvironmentHit is defined on the killer base (npc_drg_dbdkiller_base),
-	-- which the other killers inherit from. The Nurse derives directly from
-	-- drgbase_nextbot and has its own duplicated melee system, so it doesn't
-	-- have this method. Guard the call so it runs where defined and is a
-	-- no-op on the Nurse (prop damage is handled via DoPropDamage instead).
-	if self.DoMeleeEnvironmentHit then self:DoMeleeEnvironmentHit() end
 	self:CancelMeleePossessor()
 	self:OpenDoors()
 	self:SearchForLockedDoor()
@@ -886,7 +874,7 @@ end
 function ENT:DoPatrolBlink()
 	if !self:IsPossessed() and !self:HasEnemy() and CurTime() > self.PatrolBlinkCD and self.PatrolBlink == true then
 	
-	if self.IsCharging == false and self.IsBlinking == false and !self:IsMeleeBusy() and self.CanFatigue == false and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 then
+	if self.IsCharging == false and self.IsBlinking == false and !self:IsMeleeBusy() and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 then
 	self.TargetPos = self:RandomPos(self.WanderDist*2,self.WanderDist*3)
 	if isvector(self.TargetPos) then
 	self.TargetDist = self:GetPos():Distance(self.TargetPos)
@@ -902,7 +890,7 @@ function ENT:PossessorBlink()
 	if self:IsPossessed() then
 	local ply = self:GetPossessor()
 	
-	if self.IsCharging == false and self.IsBlinking == false and !self:IsMeleeBusy() and self.CanFatigue == false and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 and ply:KeyDown(IN_ATTACK2) then
+	if self.IsCharging == false and self.IsBlinking == false and !self:IsMeleeBusy() and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 and ply:KeyDown(IN_ATTACK2) then
 	self:ChargeBlink()
 	end
 	
@@ -934,7 +922,7 @@ function ENT:PossessorBlink()
 end
 ------------------------------------------------   
 function ENT:PrepareBlink() 
-	if self.IsCharging == false and self.IsBlinking == false and !self:IsPossessed() and !self:IsMeleeBusy() and self.CanFatigue == false and self:HasEnemy() and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 then
+	if self.IsCharging == false and self.IsBlinking == false and !self:IsPossessed() and !self:IsMeleeBusy() and self:HasEnemy() and CurTime() > self.PowerCD and CurTime() > self.BlinkCD and self.Blinks != 0 then
 	local Enemy = self:GetEnemy()
 	
 	if Enemy:GetPos():Distance(self:GetPos()) > 600 and self.BlinkState == false then
@@ -1019,24 +1007,13 @@ function ENT:ForceEndBlink()
 	self:EndBlink()
 	end
  
-	if !self:IsPossessed() and !self:HasEnemy() and isvector(self.TargetPos) and self:GetPos():Distance(self.TargetPos) < 45 then
+	if !self:IsPossessed() and !self:HasEnemy() and self:GetPos():Distance(self.TargetPos) < 45 then
 	self:EndBlink()
 	end
 	
 	end
 	
-	if !self:IsMeleeBusy() and self.BlinkState == true and self.IsBlinking == false and self.CanFatigue == false and CurTime() > self.ForceFatigueCD then
-	-- The 2-second chain window applies even while charging the 2nd blink.
-	-- If the player is still holding the charge (hasn't released to perform
-	-- the blink) when the window expires, cancel the charge and force
-	-- fatigue. Without this, holding the charge bypassed the timer entirely.
-	if self.IsCharging then
-		self.IsCharging = false
-		self.CanMelee = true
-		self:RemoveGesture(ACT_SPECIAL_ATTACK1)
-		self.RunSpeed = self.DefaultRunSpeed
-		self.WalkSpeed = self.DefaultRunSpeed
-	end
+	if !self:IsMeleeBusy() and self.BlinkState == true and self.IsBlinking == false and self.IsCharging == false and self.CanFatigue == false and CurTime() > self.ForceFatigueCD then
 	self:StartFatigue(0.1)
 	end
 end
@@ -1367,7 +1344,7 @@ function ENT:CancelMeleePossessor()
 	self.RunSpeed = self.DefaultRunSpeed 
 	self.WalkSpeed = self.DefaultRunSpeed
 	self:EmitSound("dbd/nurse/swing"..math.random(1,3)..".mp3",80,100)
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2.25
 	self:DoPropDamage()
 	timer.Simple(2,function() if IsValid(self) then self.IsWiping = false end end)
 	end
@@ -1422,7 +1399,7 @@ function ENT:MissMeleeAttack()
 	
 	self.IsWiping = true
 	self:EndMeleeAttack()
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2
 	self.DisplayCD = CurTime() + 2
 	self:Custom_PlaySequence("Miss",1)
 	self:WeaponSwingEffect()
@@ -1468,11 +1445,11 @@ end
 ------------------------------------------------
 function ENT:DoMeleeDamageCode(v)
 	if self:NoWipeLimit(v) then
-	self.WipeTime = 2.55
+	self.WipeTime = 1.25
 	self.WipeGest = ACT_RELOAD_LOW
 
 	else
-	self.WipeTime = 2.55
+	self.WipeTime = 3
 	self.WipeGest = ACT_MELEE_ATTACK2
 	end
 	
@@ -1488,12 +1465,12 @@ function ENT:DoMeleeDamageCode(v)
 	
 	self:ResetBloodLust()
 	self:EmitSound("dbd/nurse/swing"..math.random(1,3)..".mp3",80,100)
-	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
-	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
-	self:EndMeleeAttack()
-	self:Custom_PlaySequence("Hit",1)
+	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self:AddGesture(self.WipeGest,false)
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
 	self.WalkAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
+	self:EndMeleeAttack()
 	self.MeleeCD = CurTime() + cds
 	self:DoImpactSound()
 
@@ -1572,10 +1549,7 @@ function ENT:OnTookDamage(dmg, hitgroup)
 	self.DisplayCD = CurTime() + 3
 	self:Custom_PlaySequence("Stun",1)
 	self:EndMeleeAttack()
-	self:CancelWipe()
 	self:RemoveGesture(ACT_MELEE_ATTACK2)
-	self.RunAnimRate = 1
-	self.WalkAnimRate = 1
 	self.RunSpeed = self.DefaultRunSpeed
 	self.WalkSpeed = self.DefaultRunSpeed
 	self:ResetBloodLust()

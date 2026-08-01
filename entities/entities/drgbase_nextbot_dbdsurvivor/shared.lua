@@ -129,7 +129,7 @@ ENT.DeathDropHeight = 420
 ENT.JumpHeight = 68
 
 -- Movement --
-ENT.DefaultRunSpeed = 280 -- Slower than all killers (308-322); was 350 which made survivors faster than killers
+ENT.DefaultRunSpeed = 280 -- Was 210 as 4.0 m/s (280 by request, cause Jmar's DBD killers in Gmod are faster by default)
 ENT.DefaultWalkSpeed = ENT.DefaultRunSpeed * 0.565
 ENT.DefaultCrouchSpeed = ENT.DefaultRunSpeed * 0.2825
 ENT.DefaultCrawlSpeed = ENT.DefaultRunSpeed * 0.175
@@ -183,11 +183,6 @@ ENT.PossessionViews = {
     {
         offset = Vector(0, 0, 20),
         distance = DBD_RANGE_METER
-    },
-    {
-        offset = Vector(7, 0, 1),
-        distance = 0,
-        eyepos = true
     }
 }
 
@@ -209,15 +204,8 @@ ENT.PossessionBinds = {
     [IN_JUMP] = {
         {
             coroutine = true,
-            onbuttondown = function(self) self:DoGesture("PointTo") end,
             onkeydown = function(self)
-                -- Locker interaction takes priority over jump/vault
-                if self:DBD_TryLockerInteraction() then return end
-                if self.CanJump then
-                    self:JumpCustom()
-                else
-                    self:Vault()
-                end
+                -- Nothing right now (Will it work, tho?)
             end
         }
     },
@@ -226,6 +214,21 @@ ENT.PossessionBinds = {
             coroutine = true,
             onkeydown = function(self)
                 -- Nothing right now
+            end
+        }
+    },
+    [KEY_1] = {
+        {
+            coroutine = true,
+            -- KEY_1
+            onbuttondown = function(self) self:DoGesture("PointTo") end,
+            -- IN_JUMP
+            onkeydown = function(self)
+                if self.CanJump then
+                    self:JumpCustom()
+                else
+                    self:Vault()
+                end
             end
         }
     },
@@ -294,11 +297,6 @@ ENT.RecoverCap = 95
 ENT.Thrown = false
 ENT.ThrowDamaged = false
 ENT.ThrowInflictor = NULL
-
--- Locker hiding
-ENT.HidingInLocker = nil       -- the locker entity currently hiding in
-ENT.DBD_HidingState = nil      -- nil | "entering" | "hiding" | "exiting"
-ENT.HideCD = 0
 
 ENT.Moriable = true -- Memento Mori
 ENT.MoriTreshold = 0

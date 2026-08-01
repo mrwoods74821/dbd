@@ -1,7 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/legion/julie/MI_KKOutfit10Acc"
-	"$bumpmap" "models/dbd/legion/julie/normacc10"
-	"$alphatest" 1
-	"$nocull" 1
-}

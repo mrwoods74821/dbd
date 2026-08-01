@@ -137,11 +137,9 @@ function ENT:InfluenceEntities(inflictor)
 	local sideLT = pos + self:GetRight() * -20
 	local victims = ents.FindInBox(mins, maxs)
 
-	debugoverlay.Text(sideRT, "Right Side!", 5, false)
-	debugoverlay.Text(sideLT, "Left Side!", 5, false)
-	debugoverlay.Text(mins, "mins", 5, false)
-	debugoverlay.Text(maxs, "maxs", 5, false)
-	debugoverlay.Box(vector_origin, mins, maxs, 3, Color(255, 128, 0, 128))
+
+
+
 
 	local hit = false
 	local dispositions = {

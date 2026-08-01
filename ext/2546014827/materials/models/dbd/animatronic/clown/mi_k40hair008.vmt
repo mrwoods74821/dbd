@@ -1,7 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/animatronic/clown/mi_k40hair008"
-	$alphatest 1
-	$nocull 1
-	"$ambientocclusion" "0"
-}

@@ -4,13 +4,11 @@ if SERVER then -- [[ SERVER SECTION ]] --
     AddCSLuaFile()
     AddCSLuaFile("actions.lua")
     AddCSLuaFile("ai.lua")
-    AddCSLuaFile("locker.lua")
     AddCSLuaFile("shared.lua")
     AddCSLuaFile("sounds.lua")
     AddCSLuaFile("status.lua")
     include("actions.lua")
     include("ai.lua")
-    include("locker.lua")
     include("shared.lua")
     include("sounds.lua")
     include("status.lua")
@@ -102,9 +100,7 @@ if SERVER then -- [[ SERVER SECTION ]] --
         self:PossessorControls()
         self:UpdateCrouching()
         self:UpdateInteractableObject()
-        self:DBD_UpdateLockerPrompt()
         self:HandlePossessorInteraction()
-        self:DBD_UpdateHiding()
         self:UpdateHealProgress()
         self:UpdateCurrentAction(self.CurrentAction)
         self:UpdateAfterVaultFall()
@@ -166,7 +162,6 @@ if SERVER then -- [[ SERVER SECTION ]] --
         end
 
         if event == "DBD.SurvivorScream" then
-            self:DBD_RevealKillerAura("scream", 2)
             local screamTable = self.SoundsScreamDown
             local pitchCorrection = 0
             if math.random(0, 1) == 1 then screamTable = self.SoundsScreamShort end
@@ -191,16 +186,6 @@ if SERVER then -- [[ SERVER SECTION ]] --
             end
             return
         end
-    end
-
-    function ENT:DBD_RevealKillerAura(auraType, duration)
-        duration = duration or 5
-        local endTime = CurTime() + duration
-        local currentEnd = self:GetNWFloat("DBD_KillerAuraEnd", 0)
-
-        if currentEnd > endTime then endTime = currentEnd end
-        self:SetNWString("DBD_KillerAuraType", auraType)
-        self:SetNWFloat("DBD_KillerAuraEnd", endTime)
     end
 
     --[[    Setting Custom Stats    ]]
@@ -243,6 +228,14 @@ if SERVER then -- [[ SERVER SECTION ]] --
             self.SpawnHealth = creator:GetInfoNum("dbd_survivor_health", cvarHealth:GetDefault())
             self:SetMaxHealth(self.SpawnHealth)
             self:SetHealth(self.SpawnHealth)
+            self.DefaultRunSpeed = creator:GetInfoNum("dbd_survivor_speed_run", cvarSpeedRun:GetDefault())
+            self.DefaultWalkSpeed = creator:GetInfoNum("dbd_survivor_speed_walk", cvarSpeedWalk:GetDefault())
+            self.DefaultCrouchSpeed = creator:GetInfoNum("dbd_survivor_speed_crouch", cvarSpeedCrouch:GetDefault())
+            self.DefaultCrawlSpeed = creator:GetInfoNum("dbd_survivor_speed_crawl", cvarSpeedCrawl:GetDefault())
+            self.WalkSpeed = self.DefaultWalkSpeed
+            self.RunSpeed = self.DefaultRunSpeed
+            self.CrouchSpeed = self.DefaultCrouchSpeed
+            self.CrawlSpeed = self.DefaultCrawlSpeed
             self.Acceleration = creator:GetInfoNum("dbd_survivor_speed_acceleration", cvarSpeedAcceleration:GetDefault())
             self.Deceleration = self.Acceleration
             self:SetAcceleration(self.Acceleration)
@@ -289,6 +282,14 @@ if SERVER then -- [[ SERVER SECTION ]] --
             self.SpawnHealth = cvarHealth:GetInt()
             self:SetMaxHealth(self.SpawnHealth)
             self:SetHealth(self.SpawnHealth)
+            self.DefaultRunSpeed = cvarSpeedRun:GetFloat()
+            self.DefaultWalkSpeed = cvarSpeedWalk:GetFloat()
+            self.DefaultCrouchSpeed = cvarSpeedCrouch:GetFloat()
+            self.DefaultCrawlSpeed = cvarSpeedCrawl:GetFloat()
+            self.WalkSpeed = self.DefaultWalkSpeed
+            self.RunSpeed = self.DefaultRunSpeed
+            self.CrouchSpeed = self.DefaultCrouchSpeed
+            self.CrawlSpeed = self.DefaultCrawlSpeed
             self.Acceleration = cvarSpeedAcceleration:GetFloat()
             self.Deceleration = self.Acceleration
             self:SetAcceleration(self.Acceleration)
@@ -374,9 +375,6 @@ if SERVER then -- [[ SERVER SECTION ]] --
         end
 
         if self.HealthState == "dying" then return true end
-
-        -- Cancel locker hiding
-        if self.DBD_HidingState then self:DBD_ForceUnhide() end
 
         -- Cancel Objectives
         self.FindObjectiveCD = CurTime() + math.random(5, 10)
@@ -541,7 +539,6 @@ if SERVER then -- [[ SERVER SECTION ]] --
     end
 
     function ENT:HandleStuck()
-        if self.DBD_HidingState then return end
         local phys = self:GetPhysicsObject()
         if self:IsStuck() and phys:IsValid() and phys:IsPenetrating() then
             local nav = navmesh.GetNearestNavArea(self:GetPos(), true)
@@ -614,7 +611,6 @@ if SERVER then -- [[ SERVER SECTION ]] --
         self:SetNW2Int("DBD_SurvivorHealProgress", self.HealProgress)
         self:SetNW2Int("DBD_SurvivorRecoverCap", self.RecoverCap)
         self:SetNW2Entity("DBD_SurvivorHealer", self.Healers[1] or NULL)
-        self:SetNW2Int("DBD_SurvivorHealerCount", #self.Healers)
         self:SetNW2Entity("DBD_SurvivorObjective", self.ObjectiveEnt)
     end
 
@@ -779,7 +775,6 @@ if SERVER then -- [[ SERVER SECTION ]] --
                 ParticleEffect("blood_advisor_puncture", self:GetPos() + self:GetUp() * 40, Angle(0, 0, 0), self)
                 timer.Simple(0.25, function()
                     if enemy:IsValid() and enemy.Frenzy then
-                        enemy:CancelWipe()
                         enemy:RemoveAllGestures()
                         enemy:EndFrenzyCode()
                         enemy:FatigueCode()
@@ -968,26 +963,6 @@ if SERVER then -- [[ SERVER SECTION ]] --
     end
 
     function ENT:UpdateMovementAnimations()
-
-        -- Locker hiding: force closetidle while hidden
-        if self.DBD_HidingState == "hiding" then
-            self.GesturePrefix = nil
-            self.IdleAnimation = "closetidle"
-            self.WalkAnimation = "closetidle"
-            self.RunAnimation = "closetidle"
-            return
-        end
-
-        -- Hatch escape: force the fall animation so DrGBase doesn't override it.
-        if self.DBD_EscapingHatch then
-            local fallSeq = self.DBD_HatchFallSequence or "Fall"
-            self.GesturePrefix = nil
-            self.IdleAnimation = fallSeq
-            self.WalkAnimation = fallSeq
-            self.RunAnimation = fallSeq
-            self.JumpAnimation = fallSeq
-            return
-        end
 
         -- Gestures
         if self:IsOnGround() and not self:IsInAction() and self.HealthState ~= "dying" and (self:GetNWBool("DBDArtist_Swarmed", false) or self:IsOnFire()) then

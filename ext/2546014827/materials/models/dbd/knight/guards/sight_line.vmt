@@ -1,8 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/knight/guards/Sight_Line"
-	"$nocull" 1
-	"$translucent" 1
-	"$selfillum" 1
-      	 $detailblendmode 5  
-}

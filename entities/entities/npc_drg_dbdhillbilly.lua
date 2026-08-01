@@ -65,8 +65,6 @@ ENT.PowerCD = 0
 ENT.ChainsawCD = 0
 ENT.RevTimeAdd = 3
 ENT.RevTime = 0
-ENT.RevFraction = 0
-ENT.RevDrainMultiplier = 0.4
 ENT.MoveLimitCD = 0
 ENT.ChainsawDamageCD = 0
 ENT.MoveCancelCD = 0
@@ -81,17 +79,13 @@ ENT.OverHeated = false
 ENT.InitTempAdd = 0
 ENT.IncreaseTempAmount = 2
 ENT.TempDecreaseCD = 0
-ENT.TempLastUpdate = 0
+ENT.TempIncreaseCD = 0
 ENT.TemperatureRevAdd = 0
 ENT.ChainsawSoundCD = 0
 ENT.TemperatureResetCD = 0
 
 ENT.ChainsawSoundSet = 1
 ENT.ChainsawSound = nil
-ENT.ChainsawLayerSound = nil
-ENT.ChainsawLayerSounds = nil
-ENT.ChainsawLayerIndex = 0
-ENT.ChainsawRevSound = nil
 
 ENT.CSCooldownAmount = 5
 
@@ -280,13 +274,12 @@ function ENT:SetupFPVBase()
 
 	--- FPV Wep ---
 	self.FPVWep = ents.Create("prop_dbdfpv")
-	self.FPVBase:DeleteOnRemove(self.FPVWep)
-	self:DeleteOnRemove(self.FPVWep)
+	self.FPVBase:DeleteOnRemove(self.FPVMerge)
+	self:DeleteOnRemove(self.FPVMerge)
 	self.FPVWep:SetParent(self.FPVBase)
 	self.FPVWep:AddEffects( EF_BONEMERGE )
 	self.FPVWep:SetAngles(self.FPVBase:GetAngles())
 	self.FPVWep:SetPos(self.FPVBase:GetPos())
-	self.FPVWep:SetModel("models/dbd/wepmodels/hillbilly_wep1.mdl")
 
 	--- FPV Object ---
 	self.FPVObject = ents.Create("prop_dbdfpv")
@@ -334,8 +327,10 @@ function ENT:CustomInitialize_Personal()
 	self:ReactInCoroutine(function(self)
 	self:AddPatrolPos(self:GetPos())
 	self.BloodLustCD = CurTime() + 1
+	self.CsSound = CreateSound(self,"dbd/hillbilly/chainsawloop.wav")
+	self.CsSound:SetSoundLevel(80)
+	self.CsSound:PlayEx(1,100)
 	end)
-
 	self.WeaponEnt = ents.Create("prop_physics")
 
 	
@@ -358,8 +353,6 @@ function ENT:CustomInitialize_Personal()
 	self.ChainsawEnt:ResetSequence(1)
 	self.ChainsawEnt:SetSequence(1)
 
-	self.ChainsawSound = nil
-
 
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -379,10 +372,9 @@ function ENT:SetCustomStats()
 	self:SetMaxHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 	self:SetHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 
-	self.RunSpeed = Creator:GetInfoNum( "dbd_hillbilly_speed", 322 )
-	self.WalkSpeed = self.RunSpeed
-	self.DefaultRunSpeed = self.RunSpeed
-
+	self.WalkSpeed = Creator:GetInfoNum( "dbd_hillbilly_speed", 1 )
+	self.RunSpeed = Creator:GetInfoNum( "dbd_hillbilly_speed", 1 )
+	self.DefaultRunSpeed = Creator:GetInfoNum( "dbd_hillbilly_speed", 1 )
 	self.MeleeHitSpeedDecrease = Creator:GetInfoNum( "dbd_killer_wipespeed_decrease", 1 )
 	self.LungeSpeedAdd = Creator:GetInfoNum( "dbd_killer_lungespeedadd", 1 )
 	self.LungeTime = Creator:GetInfoNum( "dbd_killer_lungetime", 1 )
@@ -451,10 +443,10 @@ function ENT:SetCustomStats()
 
 	if Creator:GetInfoNum( "dbd_hillbilly_sprintpatrol", 1 ) == 0 then self.PatrolSprint = false else self.PatrolSprint = true end
 	
-	local lungespeed = self.LungeSpeedAdd*0.5
-	local meleedist = math.min(350,100+lungespeed)
-	meleedist = math.max(100,meleedist*self.LungeTime)
-	self.MeleeDist = math.min(350,meleedist)
+	local lungespeed = self.LungeSpeedAdd*0.1
+	local meleedist = math.min(220,100+lungespeed)
+	meleedist = math.max(45,meleedist*self.LungeTime)
+	self.MeleeDist = math.min(225,meleedist)
 	
 	end
 end
@@ -723,20 +715,13 @@ function ENT:DBD_PersonalNV()
 	self:SetNW2Bool('DBDNB_PerformingMori',self.PerformingMori) 
 
 	--------------- chainsaw bar value ------------------------
-	local revFraction = self.RevFraction or 0
-	if self.Revving then
-		local revRemaining = math.max(0, self.RevTime - CurTime())
-		revFraction = (self.RevTimeAdd > 0) and math.Clamp(1 - revRemaining / self.RevTimeAdd, 0, 1) or 0
-		self.RevFraction = revFraction
-	elseif not self.Sprinting then
-		self.RevFraction = math.Approach(self.RevFraction or 0, 0, FrameTime() * self.RevDrainMultiplier / math.max(self.RevTimeAdd, 0.001))
-		revFraction = self.RevFraction
-	end
+	local chargetime =  math.Round(self.RevTime-CurTime(),2)
 
 	self:SetNWBool('DBDHillbilly_Revving',self.Revving)
 	self:SetNWBool('DBDHillbilly_Sprinting',self.Sprinting)
 	self:SetNWBool('DBDHillbilly_OverHeated',self.OverHeated)
-	self:SetNWFloat('DBDHillbilly_RevFraction',revFraction)
+	self:SetNWInt('DBDHillbilly_RevTime',self.RevTimeAdd)
+	self:SetNWInt('DBDHillbilly_RevCD',chargetime)
 	self:SetNWInt('DBDHillbilly_PowerCD',self.PowerCD)
 	self:SetNWInt('DBDKiller_DispCD',self.DisplayCD)
 	--------------------- cs cooldown ------------------------------
@@ -749,7 +734,7 @@ function ENT:DBD_PersonalNV()
 	end
 	
 	
-	self:SetNWFloat('DBDHillbilly_Temp',self.Temperature)
+	self:SetNWInt('DBDHillbilly_Temp',math.Round(self.Temperature,0))
 
 end
 
@@ -959,6 +944,7 @@ function ENT:CancelChainsawOnMiss(enemy)
                     self:Custom_PlayForcedSequence("ChainsawSwing",0.37)
 					self:DBDFPV_ForcePlayerLook(1.6,true,true)
                     self:DoPropDamage()
+                    self:EmitSound("dbd/hillbilly/chainsawend"..math.random(1,4)..".mp3",90,100 + self.Temperature*0.5)
                 end
                 if IsValid(self) then
                     self.CancelChainsawMissActive = false
@@ -982,7 +968,6 @@ function ENT:CancelChainsawPossessor()
 	if self.Revving == true and !ply:KeyDown(IN_ATTACK2) then
 	
 	self:ChainsawEndCode()
-	self:PlayChainsawRevSound(false)
 	self.ChainsawCD = CurTime() + 0.5
 	self.ChainsawSoundCD = CurTime() + 0.5
 	self.PowerCD = CurTime() + 0.5
@@ -996,6 +981,7 @@ function ENT:CancelChainsawPossessor()
 	self:ChainsawEndCode()
 
 	self:DoPropDamage()
+	self:EmitSound("dbd/hillbilly/chainsawend"..math.random(1,4)..".mp3",90,100 + self.Temperature*0.5)
 	self.ChainsawCD = CurTime() + 3
 	self.ChainsawSoundCD = CurTime() + 3
 	end
@@ -1010,37 +996,34 @@ function ENT:CancelChainsawPossessor()
 	end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-function ENT:UpdateChainsawTemperature()
-	local now = CurTime()
-	local dt = math.Clamp(now - (self.TempLastUpdate or now), 0, 0.25)
-	self.TempLastUpdate = now
+function ENT:ChainsawIncreaseTemperature() 
+	if CurTime() > self.TempIncreaseCD and self:ChainsawOn() then
+	self.TempIncreaseCD = CurTime() + 1
+	self.Temperature = math.min(100,self.Temperature + self.IncreaseTempAmount + self.TemperatureRevAdd*0.33)
 
-	if self.Sprinting == true then
-		self.Temperature = math.min(100,self.Temperature + (self.IncreaseTempAmount + self.TemperatureRevAdd*0.33)*2*dt)
-		self.TemperatureRevAdd = math.min(25,self.TemperatureRevAdd + 2*dt)
-
-		if self.Temperature == 100 and self.OverHeated == false then
-			self.OverHeated = true
-			self.TemperatureRevAdd = 0
-			self:ChainsawEndCode(true)
-			self:EmitSound("dbd/hillbilly/overheat"..math.random(1,3)..".mp3",90,100)
-		end
-	elseif now > self.TempDecreaseCD and !self:ChainsawOn() then
-		local decreaseRate = math.max(0,self.CSCooldownAmount - self.TemperatureRevAdd*0.15 + 1)
-		self.Temperature = math.max(0,self.Temperature - decreaseRate*2*dt)
-
-		if self.Temperature == 0 and self.OverHeated == true then
-			self.OverHeated = false
-			self:EmitSound("dbd/hillbilly/reload"..math.random(1,3)..".mp3",90,100)
-		end
+	
+	if self.Temperature == 100 and self.OverHeated == false then 
+	self.OverHeated = true 
+	self.TemperatureRevAdd = 0
+	self:ChainsawEndCode()
+	self:EmitSound("dbd/hillbilly/overheat"..math.random(1,3)..".mp3",90,100)
+	end
+	
 	end
 end
-
-function ENT:ChainsawIncreaseTemperature()
-	self:UpdateChainsawTemperature()
-end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-function ENT:ChainsawDecreaseTemperature()
+function ENT:ChainsawDecreaseTemperature() --- haha copy and paste go brr
+	if CurTime() > self.TempDecreaseCD and !self:ChainsawOn() then
+	self.TempDecreaseCD = CurTime() +  1
+	self.Temperature = math.max(0,self.Temperature - self.CSCooldownAmount + self.TemperatureRevAdd*0.15 - 1)
+	
+	
+	if self.Temperature == 0 and self.OverHeated == true then 
+	self.OverHeated = false 
+	self:EmitSound("dbd/hillbilly/reload"..math.random(1,3)..".mp3",90,100)
+	end
+	
+	end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:ChainsawHeatTexture() 
@@ -1095,59 +1078,27 @@ function ENT:ChainsawOn()
 	return true else return false end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
-function ENT:ChainsawSoundCode()
-	if not self:ChainsawOn() then
-		if self.ChainsawSound and self.ChainsawSound:IsPlaying() then
-			self.ChainsawSound:Stop()
-		end
-		if self.ChainsawLayerSound and self.ChainsawLayerSound:IsPlaying() then
-			self.ChainsawLayerSound:Stop()
-		end
-		if self.ChainsawLayerSounds then
-			for _, sound in pairs(self.ChainsawLayerSounds) do
-				if sound and sound:IsPlaying() then sound:Stop() end
-			end
-		end
-		if self.ChainsawRevSound and self.ChainsawRevSound:IsPlaying() then
-			self.ChainsawRevSound:Stop()
-		end
-		self.ChainsawSound = nil
-		self.ChainsawLayerSound = nil
-		self.ChainsawLayerSounds = nil
-		self.ChainsawRevSound = nil
-		return
+function ENT:ChainsawSoundCode() 
+
+	if self.ChainsawSoundSet == 1 and CurTime() > self.ChainsawSoundCD and self:ChainsawOn() then
+	self.ChainsawSoundCD = CurTime() + 4.8
+	self:Custom_StopSound(self.ChainsawSound)
+	self.ChainsawSound = CreateSound( self, "dbd/hillbilly/chainsaw"..math.random(1,2)..".mp3" )
+	self.ChainsawSound:SetSoundLevel(100)
+	self.ChainsawSound:PlayEx(0.5,100 + self.Temperature*0.5 )
+	self.ChainsawSoundSet = 2
+	end
+	
+	if self.ChainsawSoundSet == 2 and CurTime() > self.ChainsawSoundCD and self:ChainsawOn() then
+	self.ChainsawSoundCD = CurTime() + 4.8
+	self:Custom_StopSound(self.ChainsawSound)
+	self.ChainsawSound:Stop()
+	self.ChainsawSound = CreateSound( self, "dbd/hillbilly/chainsaw"..math.random(1,2)..".mp3" )
+	self.ChainsawSound:SetSoundLevel(100)
+	self.ChainsawSound:PlayEx(0.5,100 + self.Temperature*0.5)
+	self.ChainsawSoundSet = 1
 	end
 
-	if not self.ChainsawSound then
-		local filter = RecipientFilter()
-		filter:AddAllPlayers()
-		self.ChainsawSound = CreateSound(self,"dbd/hillbilly/chainsawloop.wav",filter)
-		if self.ChainsawSound then
-			self.ChainsawSound:SetSoundLevel(100)
-			self.ChainsawSound:PlayEx(0.65, 100)
-		end
-		return
-	end
-
-	if not self.ChainsawSound:IsPlaying() then
-		self.ChainsawSound:PlayEx(0.65, 100)
-	end
-
-	self.ChainsawSound:ChangeVolume(0.65, 0.05)
-
-	if CurTime() > self.ChainsawSoundCD then
-		local filter = RecipientFilter()
-		filter:AddAllPlayers()
-		self.ChainsawSoundCD = CurTime() + 3.5
-		self.ChainsawLayerSounds = self.ChainsawLayerSounds or {}
-		self.ChainsawLayerIndex = (self.ChainsawLayerIndex or 0) % 4 + 1
-		self.ChainsawLayerSound = CreateSound(self,"dbd/hillbilly/chainsaw"..self.ChainsawLayerIndex..".mp3",filter)
-		if self.ChainsawLayerSound then
-			self.ChainsawLayerSound:SetSoundLevel(90)
-			self.ChainsawLayerSound:PlayEx(1,math.random(95,105))
-			self.ChainsawLayerSounds[#self.ChainsawLayerSounds + 1] = self.ChainsawLayerSound
-		end
-	end
 end
 ------------------------------------------------   
 function ENT:DoAfterCollideChecks() 
@@ -1183,31 +1134,15 @@ end
 
 function ENT:CollideCode()
 	self:DoPropDamage()
-	local wasSprinting = self.Sprinting
+	self.Sprinting = false
 	self:SetVelocity(Vector(0,0,0))
-	if self.loco then self.loco:SetVelocity(Vector(0,0,0)) end
 	self.RunSpeed = 0
 	self.WalkSpeed = 0
 	self.Deceleration = 8000
 	self.Acceleration = 0
-	self:SetDeceleration(self.Deceleration)
-	self:SetAcceleration(self.Acceleration)
-	self:ClearStuck()
-	if wasSprinting then
-		self:ChainsawEndCode()
-	else
-		self.Sprinting = false
-		self.PossessionMovement = POSSESSION_MOVE_8DIR
-		self.Deceleration = 2500
-		self.Acceleration = 2500
-		self.RunSpeed = self.DefaultRunSpeed
-		self.WalkSpeed = self.DefaultRunSpeed
-		self:SetDeceleration(self.Deceleration)
-		self:SetAcceleration(self.Acceleration)
-		self:SetDesiredSpeed(self.DefaultRunSpeed)
-		self:ClearStuck()
-	end
+	self:HandleStuck()
 	self.MoveLimitCD = CurTime() + 1
+	self:ChainsawEndCode()
 	self:Custom_PlaySequence("ChainsawSwing",0.42)
 	self:DBDFPV_ForcePlayerLook(1.6,true,true)
 	self:EmitSound("dbd/hillbilly/collide"..math.random(1,5)..".mp3",90,100)
@@ -1238,7 +1173,9 @@ function ENT:DoChainsawDamage()
 	v:TakeDamageInfo(dmg)
 	
 	
-	self:DoImpactSound()
+	self:ChainsawEndCode()
+	self:EmitSound("dbd/hillbilly/chainsawend"..math.random(1,4)..".mp3",90,100 + self.Temperature*0.5)
+	self:EmitSound("npc/manhack/grind_flesh"..math.random(1,3)..".wav",80,100)
 	self:CollideCode()
 	self:DoPropDamage()
 	end
@@ -1249,67 +1186,30 @@ function ENT:DoChainsawDamage()
 	
 end
 ------------------------------------------------
-function ENT:PlayChainsawEndSound()
-	local filter = RecipientFilter()
-	filter:AddAllPlayers()
-	self:EmitSound("dbd/hillbilly/chainsawend"..math.random(1,4)..".mp3",90,100,1,CHAN_AUTO,0,0,filter)
-end
-------------------------------------------------
-function ENT:ChainsawEndCode(suppressEndSound)
-	local wasSprinting = self.Sprinting
-	if wasSprinting and not suppressEndSound then
-		self:PlayChainsawEndSound()
-	end
-	if self:ChainsawOn() then
-		self.TempDecreaseCD = CurTime() + 3
-	end
-
+function ENT:ChainsawEndCode() 
 	self.OpenCD = CurTime() + 2
 	self.PowerCD = CurTime() + 2
 	self.MoveLimitCD = CurTime() + 1
 	self.BloodlustCD = CurTime() + 3 + self.BloodlustTime
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2
 	self.DoorCheckCD = CurTime() + 1
 	self.CloseRangeCD = CurTime() + math.random(3,9)
 	self.CanMelee = true
 	self.Sprinting = false
 	self.Revving = false
-	self.PossessionMovement = POSSESSION_MOVE_8DIR
 	self.RunAnimation = ACT_RUN
 	self.WalkAnimation = ACT_RUN
 	self:RemoveGesture(ACT_SPECIAL_ATTACK1)
 	self.Deceleration = 2500
-	self.Acceleration = 2500
-	self:SetDeceleration(self.Deceleration)
-	self:SetAcceleration(self.Acceleration)
-	self:ClearStuck()
 	self.RunAnimRate = 1
 	self.WalkAnimRate = 1
 	self.RunSpeed = self.DefaultRunSpeed
 	self.WalkSpeed = self.DefaultRunSpeed
-	self:SetDesiredSpeed(self.DefaultRunSpeed)
 	self.MoveLimitCD = CurTime() + 0.5
 	self.ChainsawEnt:ResetSequence(1)
 	self.ChainsawEnt:SetSequence(1)
-	if self.ChainsawSound and self.ChainsawSound:IsPlaying() then
-		self.ChainsawSound:Stop()
-	end
-	if self.ChainsawLayerSound and self.ChainsawLayerSound:IsPlaying() then
-		self.ChainsawLayerSound:Stop()
-	end
-	if self.ChainsawLayerSounds then
-		for _, sound in pairs(self.ChainsawLayerSounds) do
-			if sound and sound:IsPlaying() then sound:Stop() end
-		end
-	end
-	if self.ChainsawRevSound and self.ChainsawRevSound:IsPlaying() then
-		self.ChainsawRevSound:Stop()
-	end
-	self.ChainsawSound = nil
-	self.ChainsawLayerSound = nil
-	self.ChainsawLayerSounds = nil
-	self.ChainsawRevSound = nil
-	timer.Simple(1,function() if IsValid(self) then self.Acceleration = 2500 self:SetAcceleration(self.Acceleration) end end)
+	self:Custom_StopSound(self.ChainsawSound)
+	timer.Simple(1,function() if IsValid(self) then self.Acceleration = 2500 end end)
 	self.RunAnimRate = 1
 	self.WalkAnimRate = 1
 	
@@ -1331,32 +1231,11 @@ function ENT:IsInRangeBilly(Enemy)
 end
 
 ------------------------------------------------   
-function ENT:PlayChainsawRevSound(trackSound)
-	local path = "dbd/hillbilly/rev"..math.random(1,4)..".mp3"
-	local filter = RecipientFilter()
-	filter:AddAllPlayers()
-
-	if trackSound == false then
-		self:EmitSound(path,80,math.random(95,105),1,CHAN_AUTO,0,0,filter)
-		return
-	end
-
-	if self.ChainsawRevSound and self.ChainsawRevSound:IsPlaying() then
-		self.ChainsawRevSound:Stop()
-	end
-	self.ChainsawRevSound = CreateSound(self,path,filter)
-	if self.ChainsawRevSound then
-		self.ChainsawRevSound:SetSoundLevel(80)
-		self.ChainsawRevSound:PlayEx(1,math.random(95,105))
-	end
-end
-------------------------------------------------
 function ENT:RevChainsaw() 
 	self.ChainsawRevCharges = 100
-	local remaining = self.RevTimeAdd * (1 - math.Clamp(self.RevFraction or 0, 0, 1))
-	self.RevTime = CurTime() + remaining
-	self.PowerCD = CurTime() + remaining + 0.5
-	self.DoorCheckCD = CurTime() + remaining + 0.5
+	self.RevTime = CurTime() + self.RevTimeAdd
+	self.PowerCD = CurTime() + self.RevTimeAdd + 0.5
+	self.DoorCheckCD = CurTime() + self.RevTimeAdd + 0.5
 	self.CanMelee = false
 	self.Revving = true
 	self.BloodLustLevel = 0
@@ -1369,28 +1248,19 @@ function ENT:RevChainsaw()
 
 	self.RunAnimation = ACT_WALK_AIM
 	self.WalkAnimation = ACT_WALK_AIM
+	self.TempIncreaseCD = CurTime() + 2
+	self.Temperature = math.min(100,self.Temperature + 2 + self.TemperatureRevAdd)
+	self.TemperatureRevAdd = math.min(25,self.TemperatureRevAdd + 2)
 	self.RunAnimRate = math.min(1.25,self.RevSpeedMulti)
 	self.WalkAnimRate = math.min(1.25,self.RevSpeedMulti)
 	self.RunSpeed = self.DefaultRunSpeed*self.RevSpeedMulti
 	self.WalkSpeed = self.DefaultRunSpeed*self.RevSpeedMulti
 	self.ChainsawEnt:ResetSequence(2)
 	self.ChainsawEnt:SetSequence(2)
-	self:PlayChainsawRevSound(true)
+	self:EmitSound("dbd/hillbilly/rev"..math.random(1,4)..".mp3",80,math.random(95,105))
 	self.ChainsawSoundCD = CurTime() + 0.5
 end
-------------------------------------------------
-function ENT:PlayChainsawScreamSound()
-	local filter = RecipientFilter()
-	filter:AddAllPlayers()
-	if self.ScreamSoundSet == 1 then
-		self.ScreamSoundSet = 2
-		self:EmitSound("dbd/hillbilly/scream"..math.random(1,2)..".mp3",100,100,0.8,CHAN_AUTO,0,0,filter)
-	else
-		self.ScreamSoundSet = 1
-		self:EmitSound("dbd/hillbilly/scream"..math.random(3,4)..".mp3",100,100,0.8,CHAN_AUTO,0,0,filter)
-	end
-end
-------------------------------------------------
+------------------------------------------------   
 function ENT:DoChainsawSprint()
 	if self.Revving == true and CurTime() > self.RevTime then
 
@@ -1400,10 +1270,8 @@ function ENT:DoChainsawSprint()
 	self.DetectCollisionCD = CurTime() + 0.5
 	self.RevTime = CurTime() + 1
 	self.Deceleration = 8000
-	self:SetDeceleration(self.Deceleration)
 	self.Sprinting = true
 	self.Revving = false
-	self.RevFraction = 0
 	self.LimitMovement = true
 	self:RemoveGesture(ACT_SPECIAL_ATTACK1)
 	self.RunAnimation = ACT_RUN_AIM
@@ -1412,12 +1280,22 @@ function ENT:DoChainsawSprint()
 	self.WalkSpeed = self.DefaultRunSpeed*self.SprintMulti
 	self.Acceleration = 5000
 	self.Deceleration = 5000
-	self:SetAcceleration(self.Acceleration)
-	self:SetDeceleration(self.Deceleration)
 	self.RunAnimRate = self.SprintAnimRate
     self.WalkAnimRate = self.SprintAnimRate
 
-	self:PlayChainsawScreamSound()
+	if self.ScreamSoundSet == 1 then
+	self.ScreamSoundSet = 2
+	self.ScreamSound = CreateSound(self,"dbd/hillbilly/scream"..math.random(1,2)..".mp3")
+	self.ScreamSound:SetSoundLevel(100)
+	self.ScreamSound:PlayEx(0.8,100)	
+	end
+	
+	if self.ScreamSoundSet == 2 then
+	self.ScreamSoundSet = 1
+	self.ScreamSound = CreateSound(self,"dbd/hillbilly/scream"..math.random(3,4)..".mp3")
+	self.ScreamSound:SetSoundLevel(100)
+	self.ScreamSound:PlayEx(0.8,100)	
+	end
 
 	end
 	end
@@ -1512,9 +1390,10 @@ end
 function ENT:MissMeleeAttack()
 	if CurTime() > self.EndMeleeCD and self.IsMeleeAttacking == true then
 	self:EndMeleeAttack()
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2
 	self.OpenCD = CurTime() + 3
 	self:Custom_PlaySequence("Miss",1)
+	self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self:WeaponSwingEffect()
 	self.RunSpeed = self.DefaultRunSpeed 
 	self.WalkSpeed = self.DefaultRunSpeed
@@ -1548,6 +1427,7 @@ function ENT:CancelMeleePossessor()
 	if self.IsMeleeAttacking == true and !ply:KeyDown(IN_ATTACK) and CurTime() > self.MeleeDamageCD then
 	
 	self:Custom_PlaySequence("Miss",1)
+	self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self:WeaponSwingEffect()
 	self.RunAnimation = ACT_RUN
 	self.WalkAnimation = ACT_RUN
@@ -1555,7 +1435,7 @@ function ENT:CancelMeleePossessor()
 	self.RunSpeed = self.DefaultRunSpeed 
 	self.WalkSpeed = self.DefaultRunSpeed
 	self:EmitSound("dbd/hillbilly/swing"..math.random(1,2)..".mp3",80,100)
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2.25
 	self.PowerCD = CurTime() + 3
 	self.OpenCD = CurTime() + 3
 	self:DoPropDamage()
@@ -1573,11 +1453,11 @@ end
 ------------------------------------------------
 function ENT:DoMeleeDamageCode(v)
 	if self:NoWipeLimit(v) then
-	self.WipeTime = 2.55
+	self.WipeTime = 1.25
 	self.WipeGest = ACT_RELOAD_LOW
 
 	else
-	self.WipeTime = 2.55
+	self.WipeTime = 3
 	self.WipeGest = ACT_MELEE_ATTACK2
 	end
 	
@@ -1594,13 +1474,13 @@ function ENT:DoMeleeDamageCode(v)
 	
 	self:ResetBloodLust()
 	self:EmitSound("dbd/hillbilly/swing"..math.random(1,2)..".mp3",80,100)
-	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
-	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
-	self:EndMeleeAttack()
-	self:Custom_PlaySequence("Hit",1)
+	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self:AddGesture(self.WipeGest,false)
 	self:PlayFPVGesture(self.WipeGest)
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
 	self.WalkAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
+	self:EndMeleeAttack()
 	self.MeleeCD = CurTime() + cds
 	self:DoImpactSound()
 
@@ -1684,13 +1564,6 @@ function ENT:OnRemove()
 	
 	self:StopCustomSounds()
 	self:Custom_StopSound(self.ChainsawSound)
-	self:Custom_StopSound(self.ChainsawLayerSound)
-	self:Custom_StopSound(self.ChainsawRevSound)
-	if self.ChainsawLayerSounds then
-		for _, sound in pairs(self.ChainsawLayerSounds) do
-			self:Custom_StopSound(sound)
-		end
-	end
 	self:Custom_StopSound(self.CsSound)
 end
 ------------------------------------------------  

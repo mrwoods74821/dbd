@@ -1,0 +1,8 @@
+"VertexLitGeneric"
+{
+	"$baseTexture" "models/mj_dbd/hooks/dbd_hookwitch"
+	
+                 $halflambert "1"
+               
+}
+

@@ -1,5 +1,0 @@
-ENT.Base 			= "base_gmodentity"
-ENT.Type 			= "anim"
-ENT.PrintName 		= "The Host"
-ENT.Author 			= "Jmar"
-ENT.Purpose 		= "Used for Victim Data for the axe"

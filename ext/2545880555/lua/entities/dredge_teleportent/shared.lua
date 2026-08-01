@@ -1,5 +1,0 @@
-ENT.Base 			= "base_gmodentity"
-ENT.Type 			= "anim"
-ENT.PrintName 		= "TP ENT"
-ENT.Author 			= "Jmar"
-ENT.Purpose 		= "For Possessors"  

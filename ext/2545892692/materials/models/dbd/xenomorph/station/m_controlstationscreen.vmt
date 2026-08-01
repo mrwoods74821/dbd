@@ -1,8 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/xenomorph/station/m_controlstationscreen"
-	"$detail" "models/dbd/xenomorph/station/m_controlstationscreen"
-    	 $detailscale 1        
-       	 $detailblendfactor 0.5
-      	 $detailblendmode 5    
-}

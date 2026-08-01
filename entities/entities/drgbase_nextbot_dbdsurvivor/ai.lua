@@ -603,8 +603,8 @@ if SERVER then
 
         -- Is there an obstacle?
         local dist = self:GetSequenceMoveDist(self:LookupSequence(vaultType))
-        local min = self:OBBMins() * Vector(0.3, 0.3, 1)
-        local max = self:OBBMaxs() * Vector(0.3, 0.3, 0.5)
+        local min = self:OBBMins() * Vector(0.01, 0.01, 1)
+        local max = self:OBBMaxs() * Vector(0.01, 0.01, 0.5)
         local obstacle = util.TraceHull({
             mins = min,
             maxs = max,
@@ -712,26 +712,6 @@ if SERVER then
                         self.AbandonObjectiveTime = CurTime() + math.random(10, 20)
                     end
                 end
-            elseif self.ObjectiveEnt:GetClass() == "dbd_hatch" then
-                local hatch = self.ObjectiveEnt
-                if not IsValid(hatch) or not hatch:GetOpen() or hatch:GetClosed() or self.HealthState == "dying" then
-                    self:AI_AbandonObjective()
-                    return
-                end
-
-                if CurTime() + 10 > self.AbandonObjectiveTime then
-                    self.AbandonObjectiveTime = CurTime() + 9999
-                end
-
-                local run = true
-                local hatchPos = hatch:GetPos()
-                if self:IsInRange(hatchPos, DBD_RANGE_METER * 6) then run = false end
-                if not self:IsInRange(hatchPos, DBD_RANGE_METER * 1.5) then
-                    self:AddPatrolPos(hatchPos, run)
-                else
-                    self:FaceTowards(hatchPos)
-                    self.OnObjective = true
-                end
             elseif self.ObjectiveEnt ~= NULL then
                 -- Abandon non-existent objective
                 self:AI_AbandonObjective()
@@ -787,21 +767,6 @@ if SERVER then
                     if self:HasPatrol() then self:RemovePatrol(self:GetPatrol()) end
                 end
             end
-
-            -- Hatch escape (only when this is the last living survivor)
-            if ent:GetClass() == "dbd_hatch" and ent.GetOpen and ent:GetOpen() and not ent:GetClosed() and self.HealthState ~= "dying" then
-                if not DBD_NPCS then continue end
-                local alive = 0
-                for _, s in ipairs(DBD_NPCS.survivors) do
-                    if IsValid(s) and s:Health() > 0 and not s.DBD_Escaped then
-                        alive = alive + 1
-                    end
-                end
-                if alive == 1 then
-                    table.insert(objectives, ent)
-                    continue
-                end
-            end
         end
 
         if #objectives > 0 then
@@ -813,12 +778,6 @@ if SERVER then
             end)
 
             self.ObjectiveEnt = objectives[1]
-
-            -- Give the hatch objective a very long leash so the bot keeps running to it
-            if IsValid(self.ObjectiveEnt) and self.ObjectiveEnt:GetClass() == "dbd_hatch" then
-                self.AbandonObjectiveTime = CurTime() + 9999
-            end
-
             -- Check if our injured survivor want to help someone else, then we could help
             local objectiveGoal = self.ObjectiveEnt.ObjectiveEnt
             if (

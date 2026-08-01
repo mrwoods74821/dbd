@@ -43,10 +43,11 @@ if SERVER then -- [[ SERVER SECTION ]] --
         self.HealthState = "dying"
         self.HealProgress = 0
         self:SetMaxHealth(self.DyingTimeDefault)
-        -- Always reset the bleed-out timer to full on every down so the progress
-        -- bar never resumes from a previous dying state.
-        self:SetHealth(self.DyingTimeDefault)
-        self.DyingTime = self.DyingTimeDefault
+        if self.DyingTimeReset then
+            self:SetHealth(self.DyingTimeDefault)
+        else
+            self:SetHealth(self.DyingTime)
+        end
 
         self:EnableGodMode()
         self:ResetMovementSpeed()
@@ -142,11 +143,10 @@ if SERVER then -- [[ SERVER SECTION ]] --
             end
         end
 
-        -- Dying state auto-recovery: only progress while the survivor is still.
+        -- Dying state auto-recovery
         if CurTime() > self.RecoverCD then
             self.RecoverCD = CurTime() + self.RecoverRate
-            local moving = self:GetVelocity():Length2D() >= 10
-            if not moving and self.HealProgress < self.RecoverCap then
+            if self.HealProgress < self.RecoverCap then
                 self.HealProgress = self.HealProgress + 1
                 debugoverlay.Text(self:GetPos(), self.HealProgress, self.RecoverRate, true)
             end
@@ -201,8 +201,6 @@ if SERVER then -- [[ SERVER SECTION ]] --
             if not IsValid(self) then return end
             self.Moried = true
             self.CurrentAction = "dead"
-            self.HealthState = "dead"
-            self:SetNWString("DBD_SurvivorState", "dead")
             self:SetHealth(0)
             self:OnKilled(self.LastDamage)
         end)

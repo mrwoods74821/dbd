@@ -1,0 +1,6 @@
+"UnlitGeneric"
+{
+	"$basetexture" "hud/survivornbs/portraits/T_MT_charSelect_portrait_HUD"
+	"$alphatest" "1"
+	"$alphatestreference" "0.5"
+}

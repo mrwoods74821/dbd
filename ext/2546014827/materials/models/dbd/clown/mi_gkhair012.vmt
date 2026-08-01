@@ -1,6 +1,0 @@
-"VertexlitGeneric"
-{
-	"$basetexture" "models/dbd/clown/mi_gkhair012"
-	"$alphatest" 1
-	"$allowalphatocoverage" 1
-}

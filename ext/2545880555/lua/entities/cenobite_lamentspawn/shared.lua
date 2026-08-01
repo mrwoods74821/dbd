@@ -1,5 +1,0 @@
-ENT.Base 			= "base_gmodentity"
-ENT.Type 			= "anim"
-ENT.PrintName 		= "Lament Configuration"
-ENT.Author 			= "Jmar"
-ENT.Purpose 		= "Lament Pickup"  

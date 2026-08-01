@@ -1,0 +1,15 @@
+"VertexLitGeneric"
+{
+	"$baseTexture" "models/mj_dbd/hooks/dbd_meathook_spider"
+	"$bumpmap" "models/mj_dbd/hooks/dbd_meathook_spider_n"
+	
+	
+                 $halflambert "1"
+
+	 "$phong" "1" 
+                 "$phongexponent" "10"
+                 "$phongboost" "0.3"
+                 "$phongfresnelranges" "[.20 .20 .20]"
+
+}
+

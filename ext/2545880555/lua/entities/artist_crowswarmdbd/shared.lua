@@ -1,5 +1,0 @@
-ENT.Base 			= "base_gmodentity"
-ENT.Type 			= "ai"
-ENT.PrintName 		= "Crow Swarm"
-ENT.Author 			= "Jmar"
-ENT.Purpose 		= "Annoy Victim"

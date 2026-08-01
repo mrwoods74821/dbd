@@ -1057,7 +1057,6 @@ if SERVER then
 
     function ENT:ScreamDownSound()
         if self:IsValid() then
-            if self.DBD_RevealKillerAura then self:DBD_RevealKillerAura("scream", 2) end
             local filter = RecipientFilter()
             local pitchCorrection = 0
             if isnumber(self.SoundPitchCorrection) then pitchCorrection = self.SoundPitchCorrection end
@@ -1072,7 +1071,6 @@ if SERVER then
 
     function ENT:ScreamShortSound(override)
         if self:IsValid() and (CurTime() > self.MiscSoundCD or override) then
-            if self.DBD_RevealKillerAura then self:DBD_RevealKillerAura("scream", 2) end
             local filter = RecipientFilter()
             local pitchCorrection = 0
             if isnumber(self.SoundPitchCorrection) then pitchCorrection = self.SoundPitchCorrection end
@@ -1087,7 +1085,6 @@ if SERVER then
 
     function ENT:ScreamLongSound(override)
         if self:IsValid() and (CurTime() > self.MiscSoundCD or override) then
-            if self.DBD_RevealKillerAura then self:DBD_RevealKillerAura("scream", 2) end
             local filter = RecipientFilter()
             local pitchCorrection = 0
             if isnumber(self.SoundPitchCorrection) then pitchCorrection = self.SoundPitchCorrection end
@@ -1102,7 +1099,6 @@ if SERVER then
 
     function ENT:ScreamLongSoundTimed(duration)
         if self:IsValid() then
-            if self.DBD_RevealKillerAura then self:DBD_RevealKillerAura("scream", 2) end
             local filter = RecipientFilter()
             local pitchCorrection = 0
             if isnumber(self.SoundPitchCorrection) then pitchCorrection = self.SoundPitchCorrection end

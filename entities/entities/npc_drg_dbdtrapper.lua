@@ -24,8 +24,6 @@ ENT.OGFOV = 75
 -- Power --
 ENT.PlacingTrap = false
 ENT.TrapBarProg = 0
-ENT.TrapSetFraction = 0
-ENT.TrapSetDrainMultiplier = 0.4
 ENT.DisplayCD = 0
 ENT.PickUpCD = 0
 ENT.AITrapChanceDelay = 0
@@ -43,8 +41,8 @@ ENT.CanSelfTrap = false
 ENT.SelfTrapCD = 0
 ENT.SelfTrapCDTime = 15
 ENT.IsCaughtInTrap = false
-ENT.MaxTraps = 4
-ENT.Inventory = 2
+ENT.MaxTraps = 10
+ENT.Inventory = 10
 ENT.TrapDespawn = true
 ENT.AITrapManage = true
 ENT.AITrapManageMin = 40
@@ -185,7 +183,6 @@ function ENT:DBDFPV_ForcePlayerLook(dur,useview,usepos,cusang)
 		local base = self.FPVBase
 		local attn = base:LookupAttachment("CamDetails")
 		local att = base:GetAttachment(attn)
-		if not att then return end
 		local ang = att.Ang
 
 		if usepos then
@@ -253,13 +250,12 @@ function ENT:SetupFPVBase()
 
 	--- FPV Wep ---
 	self.FPVWep = ents.Create("prop_dbdfpv")
-	self.FPVBase:DeleteOnRemove(self.FPVWep)
-	self:DeleteOnRemove(self.FPVWep)
+	self.FPVBase:DeleteOnRemove(self.FPVMerge)
+	self:DeleteOnRemove(self.FPVMerge)
 	self.FPVWep:SetParent(self.FPVBase)
 	self.FPVWep:AddEffects( EF_BONEMERGE )
 	self.FPVWep:SetAngles(self.FPVBase:GetAngles())
 	self.FPVWep:SetPos(self.FPVBase:GetPos())
-	self.FPVWep:SetModel("models/dbd/wepmodels/trapper_wep1.mdl")
 	
 	
 	end
@@ -268,12 +264,17 @@ end
 function ENT:GetPossessorPos(tr) 
 	local pcam = self:GetNWEntity('DBDKiller_ViewCam',nil)
 	local viewent = self:GetNW2Entity('DBDOffice_ViewEnt',nil)
+	local cusview = self:GetNWEntity('DBDNB_CusViewEnt',nil)
 
 	if IsValid(pcam) then ----- if the killers Viewcam is active then use the viewcam
 	return pcam:GetPos(),pcam:GetAngles()
 	end
 
-	if !IsValid(pcam) then ------- if not then do regular view
+	if IsValid(cusview) then ----- if the killers FPV Force Cam is active then use the viewcam
+	return cusview:GetPos(),cusview:GetAngles()
+	end
+
+	if !IsValid(pcam) and !IsValid(cusview) then ------- if not then do regular view
 	return tr.HitPos, self:GetPossessor():EyeAngles()
 	end
 end
@@ -298,8 +299,8 @@ function ENT:CustomInitialize_Personal()
 	self.WeaponEnt:SetNW2Bool('DBDNB_IsNoDraw',false)
 
 	-- initialize inventory
-	self.MaxTraps = 4
-	self.Inventory = 2
+	self.MaxTraps = self.MaxTraps or 10
+	self.Inventory = self.MaxTraps
 	self.TrapDespawn = true
 	self.AITrapManageCD = CurTime() + math.random(self.AITrapManageMin, self.AITrapManageMax)
 end
@@ -321,10 +322,9 @@ function ENT:SetCustomStats()
 	self:SetMaxHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 	self:SetHealth(Creator:GetInfoNum( "dbd_killer_health", 1 ))
 
-	self.RunSpeed = Creator:GetInfoNum( "dbd_trapper_speed", 322 )
-	self.WalkSpeed = self.RunSpeed
-	self.DefaultRunSpeed = self.RunSpeed
-
+	self.WalkSpeed = Creator:GetInfoNum( "dbd_trapper_speed", 1 )
+	self.RunSpeed = Creator:GetInfoNum( "dbd_trapper_speed", 1 )
+	self.DefaultRunSpeed = Creator:GetInfoNum( "dbd_trapper_speed", 1 )
 	self.MeleeHitSpeedDecrease = Creator:GetInfoNum( "dbd_killer_wipespeed_decrease", 1 )
 	self.LungeSpeedAdd = Creator:GetInfoNum( "dbd_killer_lungespeedadd", 1 )
 	self.LungeTime = Creator:GetInfoNum( "dbd_killer_lungetime", 1 )
@@ -380,7 +380,7 @@ function ENT:SetCustomStats()
 	self.TrapTime = Creator:GetInfoNum( "dbd_trapper_traptime", 1 )
 	self.TrapDamage = Creator:GetInfoNum( "dbd_trapper_trapdamage", 1 )
 	self.SelfTrapCDTime = Creator:GetInfoNum( "dbd_trapper_selftrap_cd", 1 )
-	self.MaxTraps = 4
+	self.MaxTraps = Creator:GetInfoNum( "dbd_trapper_trapinventory", 10 )
 	self.TrapDespawn = Creator:GetInfoNum( "dbd_trapper_trap_despawn", 1 ) == 1
 	self.AITrapManage = Creator:GetInfoNum( "dbd_trapper_ai_trapmanage", 1 ) == 1
 	self.AITrapManageMin = Creator:GetInfoNum( "dbd_trapper_ai_trapmanage_min", 10 )
@@ -393,8 +393,8 @@ function ENT:SetCustomStats()
 
 	if Creator:GetInfoNum( "dbd_trapper_selftrap", 1 ) == 1 then self.CanSelfTrap = true else self.CanSelfTrap = false end
 
-	-- initialize inventory
-	self.Inventory = math.min(2, self.MaxTraps)
+	-- initialize inventory from ConVar
+	self.Inventory = self.MaxTraps
 
 	self:SetCosmeticsCreator(Creator)
 	if Creator:GetInfoNum( "dbd_trapper_power", 1 ) == 0 then self.HasPower = false else self.HasPower = true  end
@@ -404,10 +404,10 @@ function ENT:SetCustomStats()
 	if Creator:GetInfoNum( "dbd_trapper_team", 1 ) == 1 then self:JoinFaction("FACTION_DBD") end
 	
 	
-	local lungespeed = self.LungeSpeedAdd*0.5
-	local meleedist = math.min(350,100+lungespeed)
-	meleedist = math.max(100,meleedist*self.LungeTime)
-	self.MeleeDist = math.min(350,meleedist)
+	local lungespeed = self.LungeSpeedAdd*0.1
+	local meleedist = math.min(220,100+lungespeed)
+	meleedist = math.max(45,meleedist*self.LungeTime)
+	self.MeleeDist = math.min(225,meleedist)
 	end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -696,16 +696,8 @@ function ENT:DBD_PersonalNV()
 
 	-------------- Trap Set Bar ---------
 
-	local trapFraction = self.TrapSetFraction or 0
-	if self.PlacingTrap then
-		local trapRemaining = math.max(0, self.TrapBarProg - CurTime())
-		trapFraction = (self.TrapBarProg > 0) and math.Clamp(1 - trapRemaining / 2.8, 0, 1) or 0
-		self.TrapSetFraction = trapFraction
-	else
-		self.TrapSetFraction = math.Approach(self.TrapSetFraction or 0, 0, FrameTime() * self.TrapSetDrainMultiplier / 2.8)
-		trapFraction = self.TrapSetFraction
-	end
-	self:SetNWFloat('DBDTrapper_SetFraction',trapFraction)
+	local traptime =  math.Round(self.TrapBarProg-CurTime(),1)
+	self:SetNWInt('DBDTrapper_SetTime',traptime)
 
 end
 ------------------------------------------------   
@@ -748,8 +740,7 @@ function ENT:PossessorPickupTrap()
 					timer.Simple(0.25, function() if IsValid(pickupSound) then pickupSound:Stop() end end)
 					self.TrapPlaceCD = CurTime() + 1
 					self.TargetedTrap:Remove()
-					self:Custom_PlaySequence("pickup_beartrap")
-					self:DBDFPV_ForcePlayerLook(1,true,true)
+					self:DBDFPV_ForcePlayerLook(1,true,false)
 					self.MeleeCD = CurTime() + 1
 				end
 		end
@@ -907,18 +898,16 @@ function ENT:PlaceBearTrapCode()
 	if CurTime() > self.TrapPlaceCD then
 	self.PickUpCD = CurTime() + 3
 	self.PlacingTrap = true
-	local remaining = 2.8 * (1 - math.Clamp(self.TrapSetFraction or 0, 0, 1))
-	self.TrapBarProg = CurTime() + remaining
-	self.MeleeCD = CurTime() + remaining
-	self.DoorCheckCD = CurTime() + remaining
+	self.TrapBarProg = CurTime() + 2.8
+	self.MeleeCD = CurTime() + 2.8
+	self.DoorCheckCD = CurTime() + 2.8
 	self:Custom_PlaySequence("Settrap",0.7)	
 	local dur = self:SequenceDuration("Settrap")
 	self:DBDFPV_ForcePlayerLook(2.6,true,true)
 	self.DisplayCD = CurTime() + 3
 	
-	timer.Simple(remaining,function() if IsValid(self) then
-		self.PlacingTrap = false
-		self.TrapSetFraction = 0
+	timer.Simple(2.8,function() if IsValid(self) then 
+		self.PlacingTrap = false 
 		self.WalkSpeed = self.WalkSpeed + self.PlaceHasteSpeed
 		self.RunSpeed = self.RunSpeed + self.PlaceHasteSpeed
 		self.CurrentRunSpeed = self.RunSpeed + self.PlaceHasteSpeed
@@ -1036,8 +1025,9 @@ function ENT:MissMeleeAttack()
 	if CurTime() > self.EndMeleeCD and self.IsMeleeAttacking == true then
 	self:EndMeleeAttack()
 	self:WeaponSwingEffect()
+	self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self.OpenCD = CurTime() + 3
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2
 	self:Custom_PlaySequence("Miss",1)
 	self.RunSpeed = self.CurrentRunSpeed
 	self.WalkSpeed = self.CurrentWalkSpeed
@@ -1048,7 +1038,7 @@ function ENT:MissMeleeAttack()
 	timer.Simple(2,function() if IsValid(self) then self.IsWiping = false end end)
 	end
 end
-------------------------------------------------
+------------------------------------------------   
 function ENT:DoMeleeDamage()
 	if self.IsMeleeAttacking == true and CurTime() > self.MeleeDamageCD then
 		for k,v in pairs(ents.FindInSphere(self:GetPos() + self:GetAimVector()*20,self.MeleeAttackRange)) do 
@@ -1067,13 +1057,14 @@ function ENT:CancelMeleePossessor()
 	local ply = self:GetPossessor()
 	
 	if self.IsMeleeAttacking == true and !ply:KeyDown(IN_ATTACK) and CurTime() > self.MeleeDamageCD then
+	self:DBDFPV_ForcePlayerLook(1.4,true,false)
 	self:Custom_PlaySequence("Miss",1)
 	self:WeaponSwingEffect()
 	self:EndMeleeAttack()
 	self.RunSpeed = self.CurrentRunSpeed
 	self.WalkSpeed = self.CurrentWalkSpeed
 	self:EmitSound("dbd/trapper/swing"..math.random(1,3)..".mp3",80,100)
-	self.MeleeCD = CurTime() + 1.5
+	self.MeleeCD = CurTime() + 2.25
 	self:DoPropDamage()
 	self.IsWiping = true
 	timer.Simple(2,function() if IsValid(self) then self.IsWiping = false end end)
@@ -1089,11 +1080,11 @@ end
 ------------------------------------------------
 function ENT:DoMeleeDamageCode(v)
 	if self:NoWipeLimit(v) then
-		self.WipeTime = 2.55
+		self.WipeTime = 1.25
 		self.WipeGest = ACT_RELOAD_LOW
 
 	else
-		self.WipeTime = 2.55
+		self.WipeTime = 3
 		self.WipeGest = ACT_MELEE_ATTACK2
 	end
 
@@ -1110,17 +1101,21 @@ function ENT:DoMeleeDamageCode(v)
 	
 	self:ResetBloodLust()
 	self:EmitSound("dbd/trapper/swing"..math.random(1,3)..".mp3",80,100)
-	self.RunSpeed = self.MeleeHitCrawlSpeed or 45
-	self.WalkSpeed = self.MeleeHitCrawlSpeed or 45
-	self:EndMeleeAttack()
-	self:Custom_PlaySequence("Hit",1)
-	self:PlayFPVGesture(self.WipeGest)
+	self.RunSpeed =  self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	self.WalkSpeed = self.DefaultRunSpeed - self.MeleeHitSpeedDecrease
+	if self.StopWhileAttacking == true then
+		self:PlaySequence("hit",0.9)
+	else
+		self:AddGesture(self.WipeGest,false)
+		self:PlayFPVGesture(self.WipeGest)
+	end
 	self.RunAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
 	self.WalkAnimRate = math.min(0.15,self.MeleeHitSpeedDecrease*0.0012)
+	self:EndMeleeAttack()
 	self.MeleeCD = CurTime() + cds
 	self:DoImpactSound()
 	
-	timer.Simple(1.8,function() if IsValid(self) and self.IsWiping then
+	timer.Simple(1.8,function() if IsValid(self) and self.IsWiping and self.WipeGest == ACT_MELEE_ATTACK2 then
 	self:EmitSound("dbd/trapper/clean"..math.random(1,2)..".mp3",70,100)
 	end end)
 
