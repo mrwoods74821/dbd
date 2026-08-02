@@ -3,7 +3,8 @@ ENT.Base = "drgbase_nextbot"
 
 -- Misc --
 ENT.PrintName = "The Nurse"
-ENT.Category = "Dead by Daylight"
+ENT.Category = "Dead By Daylight"
+ENT.Spawnable = false
 ENT.Models = {"models/dbd/nurse_ref.mdl"}
 ENT.ModelScale = 1
 ENT.BloodColor = BLOOD_COLOR_RED

@@ -324,15 +324,6 @@ if SERVER then
 			return proj
 		else return self:CreateProjectile(str2) end
 	end
-	function ENT:CreateGrenade()
-		return self:CreateProjectile("proj_drg_grenade")
-	end
-	function ENT:CreateFlashGrenade()
-		return self:CreateProjectile("proj_drg_flashbang")
-	end
-	function ENT:CreateSmokeGrenade()
-		return self:CreateProjectile("proj_drg_smoke_grenade")
-	end
 	function ENT:CreateProp(model)
 		local prop = ents.Create("prop_physics")
 		if not IsValid(prop) then return NULL end

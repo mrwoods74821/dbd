@@ -1,7 +1,8 @@
 if not DrGBase then return end -- return if DrGBase isn't installed
 ENT.Base = "drgbase_nextbot_dbdsurvivor"
 ENT.PrintName = "#npc_drg_dbd_s03_claudette"
-ENT.Category = "Dead by Daylight - Survivors"
+ENT.Category = "Dead By Daylight"
+ENT.Spawnable = false
 ENT.Models = {
     "models/dbd/survivornbs/03claudette_morel/claudette_ref.mdl"
 }

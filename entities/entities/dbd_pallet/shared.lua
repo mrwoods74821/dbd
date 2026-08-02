@@ -3,8 +3,8 @@ ENT.Type 			= "ai"
 ENT.PrintName 		= "#dbd_pallet"
 ENT.Author 			= "The Villain"
 ENT.Purpose 		= "Stop Sign for the Killer"
-ENT.Category		= "Dead by Daylight - Survivors"
-ENT.Spawnable = true
+ENT.Category = "Dead By Daylight"
+ENT.Spawnable = false
 ENT.AdminSpawnable = false
 
 -- Main --

@@ -2,8 +2,8 @@ ENT.Type = "anim"
 ENT.Base = "base_gmodentity"
 ENT.PrintName = "DBD Hook"
 ENT.Author = "Elijah"
-ENT.Category = "Dead by Daylight"
-ENT.Spawnable = true
+ENT.Category = "Dead By Daylight"
+ENT.Spawnable = false
 ENT.AdminOnly = false
 ENT.IsDBDItem = true
 

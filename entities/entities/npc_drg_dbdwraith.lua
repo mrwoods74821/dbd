@@ -3,7 +3,8 @@ ENT.Base = "npc_drg_dbdkiller_base"
 
 -- Basic Setup --
 ENT.PrintName = "The Wraith"
-ENT.Category = "Dead by Daylight"
+ENT.Category = "Dead By Daylight"
+ENT.Spawnable = false
 ENT.Models = {"models/dbd/wraith_ref.mdl"}
 ENT.BloodColor = BLOOD_COLOR_RED
 ENT.Factions = {"FACTION_DBDWRAITH"}

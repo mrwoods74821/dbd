@@ -30,7 +30,7 @@ AddVehicle( {
 	Name = "Locker",
 	Model = "models/dbd/dbdnb_entities/dbd_locker.mdl",
 	Class = "prop_vehicle_prisoner_pod",
-	Category = "Dead By Daylight Nextbots",
+	Category = "Dead By Daylight",
 
 	Author = "JMAR",
 	Information = "Lockers to hide in",

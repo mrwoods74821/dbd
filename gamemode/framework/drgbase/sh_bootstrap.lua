@@ -133,7 +133,6 @@ IncludeRelativeFolder("", {
     "possession.lua",
     "resources.lua",
     "spawners.lua",
-    "spawnmenu.lua",
     "weapons.lua",
     "wrappers.lua",
 })

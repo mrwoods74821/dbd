@@ -1,5 +1,7 @@
 if not DrGBase then return end
 ENT.Base = "drgbase_nextbot"
+ENT.Category = "Dead By Daylight"
+ENT.Spawnable = false
 
 -- Stats --
 ENT.SpawnHealth = 1500
