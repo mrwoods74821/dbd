@@ -2,6 +2,11 @@
 if not SERVER then return end
 
 local files = {
+    "particles/drgbase.pcf",
+    "particles/impact_fx.pcf",
+    "particles/dbd/dbd_particles_fx.pcf",
+    "particles/dbdnurse_fx.pcf",
+    "particles/blood_impact.pcf",
     "materials/bloodpoint/altruism.png",
     "materials/bloodpoint/boldness.png",
     "materials/bloodpoint/brutality.png",

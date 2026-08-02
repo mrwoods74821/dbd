@@ -1,8 +1,4 @@
 -- BEGIN dbdnurse_setup.lua
-hook.Add("InitPostEntity", "DBD_NurseParticles", function()
-    game.AddParticles( "particles/dbdnurse_fx.pcf" )
-    PrecacheParticleSystem( "nurse_handparticle" )
-end)
 
 
 

@@ -12,12 +12,6 @@ end
 
 -- Premade particles --
 
-hook.Add("InitPostEntity", "DBD_DrGBaseParticles", function()
-    DrGBase.AddParticles("drgbase.pcf", {
-        "drg_plasma_ball",
-        "drg_smokescreen"
-    })
-end)
 
 -- Vanilla particles --
 

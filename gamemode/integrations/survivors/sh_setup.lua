@@ -151,18 +151,6 @@ if CLIENT then
 end
 
 -- Precahing Particles
-hook.Add("InitPostEntity", "DBD_SurvivorParticles", function()
-    game.AddParticles("particles/blood_impact.pcf")
-    PrecacheParticleSystem("blood_advisor_puncture")
-    PrecacheParticleSystem("blood_advisor_shrapnel_spray_1")
-
-    game.AddParticles("particles/impact_fx.pcf")
-    PrecacheParticleSystem("impact_wood")
-    PrecacheParticleSystem("impact_wood_cheap")
-
-    game.AddParticles("particles/dbd/dbd_particles_fx.pcf")
-    PrecacheParticleSystem("hatch_fog")
-end)
 
 -- Network Strings
 if SERVER then

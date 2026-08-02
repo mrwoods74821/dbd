@@ -21,6 +21,7 @@ local function IncludeShared(path)
     return include(path)
 end
 
+IncludeShared("sh_particles.lua")
 IncludeShared("framework/niknaks/sh_bootstrap.lua")
 IncludeShared("framework/drgbase/sh_bootstrap.lua")
 IncludeShared("integrations/survivors/sh_setup.lua")
