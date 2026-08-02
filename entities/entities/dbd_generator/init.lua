@@ -23,18 +23,26 @@ function ENT:OnRemove()
 end
 
 function ENT:SetAppearance()
-	local lampPos = self:GetPos() - self:GetForward() * 25
-	local filter = ents.GetAll()
-	table.RemoveByValue(filter, Entity(0))
+	local traceStart = self:GetPos() + Vector(0, 0, self:OBBMaxs().z + 8)
 	local trace = util.TraceLine({
-		start = lampPos,
-		endpos = lampPos + self:GetUp() * 200,
-		filter = filter
+		start = traceStart,
+		endpos = traceStart + Vector(0, 0, 32768),
+		filter = self,
+		mask = MASK_SOLID_BRUSHONLY
 	})
-	if not trace.Hit then
-		self:SetSkin(1)
-	else
+
+	local isIndoors = trace.Hit and not trace.HitSky
+	local lampBodygroup = self:FindBodygroupByName("lamp")
+
+	if lampBodygroup < 0 then
+		lampBodygroup = 1
+	end
+
+	if isIndoors then
 		self:SetSkin(2)
-		self:SetBodygroup(1, 1)
+		self:SetBodygroup(lampBodygroup, 1)
+	else
+		self:SetSkin(1)
+		self:SetBodygroup(lampBodygroup, 0)
 	end
 end
