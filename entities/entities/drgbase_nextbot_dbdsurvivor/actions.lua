@@ -162,23 +162,17 @@ if SERVER then -- [[ SERVER SECTION ]] --
     function ENT:Vault()
         if self:IsInFallStagger() or not self:IsOnGround() or self.VaultCD > CurTime() or self:IsInAction() then return end
         if not (self:IsPlayingSequence("VaultFast") or self:IsPlayingSequence("VaultMid") or self:IsPlayingSequence("VaultSlow")) then
-            if self:IsRunning() and not self:IsCrouching() then
-                local fastSpeed = self.DefaultRunSpeed * self.DefaultRunSpeed * 0.75
-                if self:GetVelocity():DistToSqr(vector_origin) >= fastSpeed then
-                    if self:CheckVault("VaultFast") then
-                        self.VaultMomentum = true
-                        self:EffortLightSound()
-                        self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
-                        self:RemoveAllGestures()
-                        self:Custom_PlaySequence("VaultFast", 1, 2)
-                    end
-                else
-                    if self:CheckVault("VaultMid") then
-                        self:EffortLightSound()
-                        self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
-                        self:RemoveAllGestures()
-                        self:Custom_PlaySequence("VaultMid", 1, 2)
-                    end
+            local possessor = self:IsPossessed() and self:GetPossessor() or NULL
+            local sprintHeld = IsValid(possessor) and possessor:KeyDown(IN_SPEED)
+            local wantsFastVault = (self:IsRunning() or sprintHeld) and not self:IsCrouching()
+
+            if wantsFastVault then
+                if self:CheckVault("VaultFast") then
+                    self.VaultMomentum = true
+                    self:EffortLightSound()
+                    self:GiveNotificationToEnemies(DBD_RANGE_METER * 32)
+                    self:RemoveAllGestures()
+                    self:Custom_PlaySequence("VaultFast", 1, 2)
                 end
             else
                 -- A stationary survivor can be held slightly farther from the
