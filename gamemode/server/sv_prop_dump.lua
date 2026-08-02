@@ -200,7 +200,7 @@ function DBD.PrintMapProps()
 
     lines[#lines + 1] = string.rep("-", 96)
     lines[#lines + 1] = string.format(
-        "%s KEYWORD MATCHES: generator, locker, crate (%d)",
+        "%s KEYWORD MATCHES: generator, locker, closet, crate, chest (%d)",
         PREFIX,
         #matches
     )
@@ -238,12 +238,6 @@ function DBD.PrintMapProps()
 
     return dynamicOK and staticOK, latestPath, archivePath
 end
-
-hook.Add("InitPostEntity", "DBD.PrintMapPropsOnLoad", function()
-    timer.Simple(0, function()
-        DBD.PrintMapProps()
-    end)
-end)
 
 concommand.Add("dbd_print_map_props", function(ply)
     if IsValid(ply) and not ply:IsSuperAdmin() then return end
