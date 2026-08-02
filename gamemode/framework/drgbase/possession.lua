@@ -71,24 +71,12 @@ if SERVER then
 		if ply:DrG_IsPossessing() then return false end
 	end)
 
-	-- IN_USE is the reliable server-side path for the E key. PlayerButtonDown can
-	-- miss the configured exit bind in some gamemode/input states.
-	hook.Add("KeyPress", "DBD_DrGBasePossessionExitOnUse", function(ply, key)
-		if key ~= IN_USE then return end
-		if not isfunction(ply.DrG_IsPossessing) or not ply:DrG_IsPossessing() then return end
-
-		local possessing = ply:DrG_Possessing()
-		if IsValid(possessing) and isfunction(possessing.Dispossess) then
-			possessing:Dispossess()
-		end
-	end)
-
 	hook.Add("EntityTakeDamage", "DrGBaseNextbotProtectPossessingPlayer", function(ent, dmg)
 		if ent:IsPlayer() and ent:DrG_IsPossessing() then return true end
 	end)
 
 	local function PlayerDeath(ply)
-		if ply:DrG_IsPossessing() then ply:DrG_Possessing():Dispossess() end
+		if ply:DrG_IsPossessing() then ply:DrG_Possessing():Dispossess(true) end
 	end
 	hook.Add("PlayerDeath", "DrGBasePossessionPlayerDeath", PlayerDeath)
 	hook.Add("PlayerSilentDeath", "DrGBasePossessionPlayerSilentDeath", PlayerDeath)
@@ -113,8 +101,6 @@ if SERVER then
 		if SERVER then
 			if button == ply:GetInfoNum("drgbase_possession_view", KEY_V) then
 				possessing:CycleViewPresets()
-			elseif button == KEY_E and IsValid(possessing) then
-				possessing:Dispossess()
 			elseif button == ply:GetInfoNum("drgbase_possession_lockon", KEY_L) and EnableLockOn:GetBool() then
 				local lockedOn = possessing:PossessionGetLockedOn()
 				local closest = possessing:PossessionFetchLockOn()
@@ -173,7 +159,6 @@ if SERVER then
 
 else
 
-	CreateClientConVar("drgbase_possession_exit", tostring(KEY_E), true, true)
 	CreateClientConVar("drgbase_possession_view", tostring(KEY_V), true, true)
 	CreateClientConVar("drgbase_possession_climb", tostring(KEY_C), true, true)
 	CreateClientConVar("drgbase_possession_lockon", tostring(KEY_L), true, true)

@@ -264,7 +264,7 @@ if SERVER then
 	function ENT:SetPossessionEnabled(bool)
 		--self:SetNW2Bool("DrGBasePossessionEnabled", bool)
 		self:SetNWBool("DrGBasePossessionEnabled", bool)
-		if not bool and self:IsPossessed() then self:Dispossess() end
+		if not bool and self:IsPossessed() then self:Dispossess(true) end
 	end
 
 	function ENT:PossessionLockOn(ent)
@@ -305,8 +305,9 @@ if SERVER then
 		return "ok"
 	end
 
-	function ENT:Dispossess()
+	function ENT:Dispossess(force)
 		if not self:IsPossessed() then return "not possessed" end
+		if force ~= true then return "locked" end
 		local ply = self:GetPossessor()
 		if not self:CanDispossess(ply) then return "not allowed" end
 		if not tobool(ply:GetInfoNum("drgbase_possession_teleport", 0)) then

@@ -126,7 +126,7 @@ function DBD.ClearSurvivors()
     for _, ent in ipairs(DBD.Survivors) do
         if IsValid(ent) then
             if ent:IsPossessed() then
-                ent:Dispossess()
+                ent:Dispossess(true)
             end
             ent:Remove()
         end
@@ -212,7 +212,7 @@ concommand.Add("dbd_possess_survivor", function(ply, cmd, args)
     if not IsValid(ent) then return end
 
     if ply:DrG_IsPossessing() then
-        ply:DrG_Possessing():Dispossess()
+        ply:DrG_Possessing():Dispossess(true)
     end
 
     local result = ent:Possess(ply)

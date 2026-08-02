@@ -403,7 +403,7 @@ function ENT:Initialize()
 	self:CallOnRemove("DrGBaseCallOnRemove", function(self)
 		table.RemoveByValue(DrGBase._SpawnedNextbots, self)
 		if isstring(self._DrGBaseIdleSound) then self:StopSound(self._DrGBaseIdleSound) end
-		if SERVER and self:IsPossessed() then self:Dispossess() end
+		if SERVER and self:IsPossessed() then self:Dispossess(true) end
 	end)
 	self:_BaseInitialize()
 	self:CustomInitialize()
