@@ -45,15 +45,10 @@ function ENT:Initialize()
         if not IsValid(self) then return end
 
         local mapName = string.lower(game.GetMap() or "")
-        local mapSpawns = DBD and DBD.MapLockerSpawns and DBD.MapLockerSpawns[mapName]
+        local mapData = DBD and DBD.MapInteractableSpawns and DBD.MapInteractableSpawns[mapName]
+        local mapSpawns = mapData and mapData.lockers
 
-        if not istable(mapSpawns) then
-            ErrorNoHalt(string.format(
-                "[DBD Lockers] No exact locker manifest exists for map %s.\n",
-                mapName
-            ))
-            return
-        end
+        if not istable(mapSpawns) then return end
 
         -- Prevent duplicate exact-placement populations.
         for _, populator in ipairs(ents.FindByClass("dbd_spawnlockers")) do
@@ -73,22 +68,8 @@ function ENT:Initialize()
             if IsValid(locker) then
                 locker.DBDLockerManifestIndex = index
                 self.SpawnedLockers[#self.SpawnedLockers + 1] = locker
-            else
-                ErrorNoHalt(string.format(
-                    "[DBD Lockers] Failed to spawn locker %d on %s at %s.\n",
-                    index,
-                    mapName,
-                    tostring(spawnData.pos)
-                ))
             end
         end
-
-        print(string.format(
-            "[DBD Lockers] Spawned %d/%d exact-position lockers on %s.",
-            #self.SpawnedLockers,
-            #mapSpawns,
-            mapName
-        ))
     end)
 end
 
