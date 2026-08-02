@@ -60,6 +60,8 @@ DBD.MapInteractableSpawns = {
             {pos = Vector(3924.000000000, -1544.000000000, -1.000000000), ang = Angle(0.000000000, 180.000000000, 0.000000000)},
             {pos = Vector(-707.001000000, -2464.000000000, 0.264648000), ang = Angle(0.000000000, 150.000000000, 0.000000000)},
             {pos = Vector(-669.001000000, 3493.000000000, 0.264648000), ang = Angle(0.000000000, 210.000000000, 0.000000000)},
+        },
+        basementhooks = {
             {pos = Vector(-3590.229980469, 3081.040039062, -331.000000000), ang = Angle(0.000000000, 0.000000000, 0.000000000)},
         },
     },
@@ -106,6 +108,8 @@ DBD.MapInteractableSpawns = {
             {pos = Vector(-10403.000000000, 11647.000000000, -15.980500221), ang = Angle(0.000000000, 90.000000000, 0.000000000)},
         },
         hooks = {
+        },
+        basementhooks = {
             {pos = Vector(4125.399902344, 1671.040039062, -267.000000000), ang = Angle(0.000000000, 0.000000000, 0.000000000)},
         },
     },
@@ -154,7 +158,7 @@ hook.Add("InitPostEntity", "DBD.SpawnExactMapInteractables", function()
             end
         end
 
-        for _, className in ipairs({"dbd_chest", "dbd_generator", "dbd_hook"}) do
+        for _, className in ipairs({"dbd_chest", "dbd_generator", "dbd_hook", "dbd_basementhook"}) do
             for _, entity in ipairs(ents.FindByClass(className)) do
                 if entity.DBDMapSpawned then
                     entity:Remove()
@@ -174,6 +178,10 @@ hook.Add("InitPostEntity", "DBD.SpawnExactMapInteractables", function()
             SpawnExactEntity("dbd_hook", spawnData, function(entity)
                 entity.DBDHookModelIndex = ((index - 1) % 6) + 1
             end)
+        end
+
+        for _, spawnData in ipairs(currentSpawns.basementhooks) do
+            SpawnExactEntity("dbd_basementhook", spawnData)
         end
     end)
 end)
