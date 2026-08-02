@@ -48,6 +48,20 @@ DBD.MapInteractableSpawns = {
             {pos = Vector(-3823.000000000, 1976.000000000, -1.000000000), ang = Angle(0.000000000, 180.000000000, 0.000000000)},
             {pos = Vector(-7264.000000000, 7656.000000000, 80.000000000), ang = Angle(0.000000000, 90.000000000, 0.000000000)},
         },
+        hooks = {
+            {pos = Vector(-3162.000000000, -518.000000000, 6.000000000), ang = Angle(0.000000000, 135.000000000, 0.000000000)},
+            {pos = Vector(1276.000000000, -794.000000000, 0.264648000), ang = Angle(0.000000000, 315.000000000, 0.000000000)},
+            {pos = Vector(2563.000000000, -1291.000000000, -1.000000000), ang = Angle(0.000000000, 105.000000000, 0.000000000)},
+            {pos = Vector(2851.000000000, 1253.000000000, -2.000000000), ang = Angle(0.000000000, 90.000000000, 0.000000000)},
+            {pos = Vector(7.999020000, 357.000000000, -2.000000000), ang = Angle(0.000000000, 90.000000000, 0.000000000)},
+            {pos = Vector(-4218.000000000, 1631.000000000, -3.000000000), ang = Angle(0.000000000, 0.000000000, 0.000000000)},
+            {pos = Vector(-852.001000000, -1509.000000000, -2.000000000), ang = Angle(0.000000000, 0.000000000, 0.000000000)},
+            {pos = Vector(-145.001000000, 2201.000000000, -4.000000000), ang = Angle(0.000000000, 345.000000000, 0.000000000)},
+            {pos = Vector(3924.000000000, -1544.000000000, -1.000000000), ang = Angle(0.000000000, 180.000000000, 0.000000000)},
+            {pos = Vector(-707.001000000, -2464.000000000, 0.264648000), ang = Angle(0.000000000, 150.000000000, 0.000000000)},
+            {pos = Vector(-669.001000000, 3493.000000000, 0.264648000), ang = Angle(0.000000000, 210.000000000, 0.000000000)},
+            {pos = Vector(-3590.229980469, 3081.040039062, -331.000000000), ang = Angle(0.000000000, 0.000000000, 0.000000000)},
+        },
     },
     dbd_autohavenwreckers = {
         lockers = {
@@ -91,19 +105,26 @@ DBD.MapInteractableSpawns = {
             {pos = Vector(-263.000000000, 5216.000000000, 63.000000000), ang = Angle(0.000000000, 183.000000000, 0.000000000)},
             {pos = Vector(-10403.000000000, 11647.000000000, -15.980500221), ang = Angle(0.000000000, 90.000000000, 0.000000000)},
         },
+        hooks = {
+            {pos = Vector(4125.399902344, 1671.040039062, -267.000000000), ang = Angle(0.000000000, 0.000000000, 0.000000000)},
+        },
     },
 }
 
-local function SpawnExactEntity(className, spawnData)
+local function SpawnExactEntity(className, spawnData, setup)
     local entity = ents.Create(className)
     if not IsValid(entity) then return NULL end
 
     entity:SetPos(spawnData.pos)
     entity:SetAngles(spawnData.ang)
     entity.DBDMapSpawned = true
+
+    if setup then
+        setup(entity)
+    end
+
     entity:Spawn()
     entity:Activate()
-
     entity:SetPos(spawnData.pos)
     entity:SetAngles(spawnData.ang)
 
@@ -133,7 +154,7 @@ hook.Add("InitPostEntity", "DBD.SpawnExactMapInteractables", function()
             end
         end
 
-        for _, className in ipairs({"dbd_chest", "dbd_generator"}) do
+        for _, className in ipairs({"dbd_chest", "dbd_generator", "dbd_hook"}) do
             for _, entity in ipairs(ents.FindByClass(className)) do
                 if entity.DBDMapSpawned then
                     entity:Remove()
@@ -147,6 +168,12 @@ hook.Add("InitPostEntity", "DBD.SpawnExactMapInteractables", function()
 
         for _, spawnData in ipairs(currentSpawns.generators) do
             SpawnExactEntity("dbd_generator", spawnData)
+        end
+
+        for index, spawnData in ipairs(currentSpawns.hooks) do
+            SpawnExactEntity("dbd_hook", spawnData, function(entity)
+                entity.DBDHookModelIndex = ((index - 1) % 6) + 1
+            end)
         end
     end)
 end)

@@ -3,7 +3,8 @@ Source: gm_autohavenwreckers
 Removed generators: 7
 Removed lockers: 26
 Removed chests: 2
-Total removed: 35
+Removed hooks: 1
+Total removed: 36
 
 [GENERATOR]
 bsp_index=64 model=models/props_dbdmap/structures/dbd_generator.mdl position=Vector(-563.000000000, 3015.000000000, 63.000000000) angles=Angle(0.000000000, 180.000000000, 0.000000000)
@@ -45,6 +46,9 @@ bsp_index=201 model=models/props_dbdmap/structures/dbd_closet.mdl position=Vecto
 [CHEST]
 bsp_index=3 model=models/props_dbdmap/structures/dbd_chest.mdl position=Vector(3797.629882812, 1546.000000000, -258.000000000) angles=Angle(0.000000000, 180.000000000, 0.000000000)
 bsp_index=4 model=models/props_dbdmap/structures/dbd_chest.mdl position=Vector(4416.629882812, 1849.000000000, -258.000000000) angles=Angle(0.000000000, 225.000000000, 0.000000000)
+
+[HOOK]
+bsp_index=2 model=models/props_dbdmap/structures/dbd_basementhook.mdl position=Vector(4125.399902344, 1671.040039062, -267.000000000) angles=Angle(0.000000000, 0.000000000, 0.000000000)
 
 [MAP-SPECIFIC PAK ALIASES]
 materials/maps/gm_autohavenwreckers/cubemapdefault.vtf -> materials/maps/dbd_autohavenwreckers/cubemapdefault.vtf

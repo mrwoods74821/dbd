@@ -3,7 +3,8 @@ Source: gm_macmillanestates
 Removed generators: 10
 Removed lockers: 23
 Removed chests: 7
-Total removed: 40
+Removed hooks: 12
+Total removed: 52
 
 [GENERATOR]
 bsp_index=65 model=models/props_dbdmap/structures/dbd_generator.mdl position=Vector(2803.000000000, -1708.000000000, 2.000000000) angles=Angle(0.000000000, 135.000000000, 0.000000000)
@@ -50,6 +51,20 @@ bsp_index=650 model=models/props_dbdmap/structures/dbd_chest.mdl position=Vector
 bsp_index=971 model=models/props_dbdmap/structures/dbd_chest.mdl position=Vector(-3232.000000000, -570.000000000, 318.000000000) angles=Angle(0.000000000, 90.000297546, 0.000000000)
 bsp_index=972 model=models/props_dbdmap/structures/dbd_chest.mdl position=Vector(-3299.000000000, 3259.000000000, -322.000000000) angles=Angle(0.000000000, 225.000000000, 0.000000000)
 bsp_index=973 model=models/props_dbdmap/structures/dbd_chest.mdl position=Vector(-3918.000000000, 2956.000000000, -322.000000000) angles=Angle(0.000000000, 180.000000000, 0.000000000)
+
+[HOOK]
+bsp_index=112 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(-3162.000000000, -518.000000000, 6.000000000) angles=Angle(0.000000000, 135.000000000, 0.000000000)
+bsp_index=113 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(1276.000000000, -794.000000000, 0.264648000) angles=Angle(0.000000000, 315.000000000, 0.000000000)
+bsp_index=114 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(2563.000000000, -1291.000000000, -1.000000000) angles=Angle(0.000000000, 105.000000000, 0.000000000)
+bsp_index=115 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(2851.000000000, 1253.000000000, -2.000000000) angles=Angle(0.000000000, 90.000000000, 0.000000000)
+bsp_index=116 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(7.999020000, 357.000000000, -2.000000000) angles=Angle(0.000000000, 90.000000000, 0.000000000)
+bsp_index=117 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(-4218.000000000, 1631.000000000, -3.000000000) angles=Angle(0.000000000, 0.000000000, 0.000000000)
+bsp_index=118 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(-852.001000000, -1509.000000000, -2.000000000) angles=Angle(0.000000000, 0.000000000, 0.000000000)
+bsp_index=119 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(-145.001000000, 2201.000000000, -4.000000000) angles=Angle(0.000000000, 345.000000000, 0.000000000)
+bsp_index=120 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(3924.000000000, -1544.000000000, -1.000000000) angles=Angle(0.000000000, 180.000000000, 0.000000000)
+bsp_index=121 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(-707.001000000, -2464.000000000, 0.264648000) angles=Angle(0.000000000, 150.000000000, 0.000000000)
+bsp_index=122 model=models/props_dbdmap/structures/dbd_meathook.mdl position=Vector(-669.001000000, 3493.000000000, 0.264648000) angles=Angle(0.000000000, 210.000000000, 0.000000000)
+bsp_index=75 model=models/props_dbdmap/structures/dbd_basementhook.mdl position=Vector(-3590.229980469, 3081.040039062, -331.000000000) angles=Angle(0.000000000, 0.000000000, 0.000000000)
 
 [MAP-SPECIFIC PAK ALIASES]
 materials/maps/gm_macmillanestates/dbdmap/terrain/dirtblend_wvt_patch.vmt -> materials/maps/dbd_macmilanestates/dbdmap/terrain/dirtblend_wvt_patch.vmt

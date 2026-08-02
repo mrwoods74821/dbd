@@ -9,7 +9,8 @@
     "generator": 10,
     "locker": 23,
     "chest": 7,
-    "total": 40
+    "hook": 12,
+    "total": 52
   },
   "removed_props": [
     {
@@ -869,6 +870,413 @@
       }
     },
     {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 112,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": -3162.0,
+        "y": -518.0,
+        "z": 6.0
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 135.0,
+        "roll": 0.0
+      },
+      "hammerid": "177099",
+      "keyvalues": {
+        "origin": "-3162 -518 6",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "0",
+        "fadescale": "-1",
+        "fademindist": "6000",
+        "fademaxdist": "9000",
+        "DefaultAnim": "Idle",
+        "angles": "0 135 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177099"
+      }
+    },
+    {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 113,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": 1276.0,
+        "y": -794.0,
+        "z": 0.264648
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 315.0,
+        "roll": 0.0
+      },
+      "hammerid": "177222",
+      "keyvalues": {
+        "origin": "1276 -794 0.264648",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "1",
+        "fadescale": "-1",
+        "fademindist": "6000",
+        "fademaxdist": "9000",
+        "DefaultAnim": "Idle",
+        "angles": "0 315 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177222"
+      }
+    },
+    {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 114,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": 2563.0,
+        "y": -1291.0,
+        "z": -1.0
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 105.0,
+        "roll": 0.0
+      },
+      "hammerid": "177242",
+      "keyvalues": {
+        "origin": "2563 -1291 -1",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "0",
+        "fadescale": "-1",
+        "fademindist": "6000",
+        "fademaxdist": "9000",
+        "DefaultAnim": "Idle",
+        "angles": "0 105 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177242"
+      }
+    },
+    {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 115,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": 2851.0,
+        "y": 1253.0,
+        "z": -2.0
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 90.0,
+        "roll": 0.0
+      },
+      "hammerid": "177258",
+      "keyvalues": {
+        "origin": "2851 1253 -2",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "0",
+        "fadescale": "-1",
+        "fademindist": "6000",
+        "fademaxdist": "9000",
+        "DefaultAnim": "Idle",
+        "angles": "0 90 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177258"
+      }
+    },
+    {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 116,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": 7.99902,
+        "y": 357.0,
+        "z": -2.0
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 90.0,
+        "roll": 0.0
+      },
+      "hammerid": "177274",
+      "keyvalues": {
+        "origin": "7.99902 357 -2",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "0",
+        "fadescale": "-1",
+        "fademindist": "4000",
+        "fademaxdist": "6000",
+        "DefaultAnim": "Idle",
+        "angles": "0 90 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177274"
+      }
+    },
+    {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 117,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": -4218.0,
+        "y": 1631.0,
+        "z": -3.0
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "roll": 0.0
+      },
+      "hammerid": "177290",
+      "keyvalues": {
+        "origin": "-4218 1631 -3",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "0",
+        "fadescale": "-1",
+        "fademindist": "6000",
+        "fademaxdist": "9000",
+        "DefaultAnim": "Idle",
+        "angles": "0 0 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177290"
+      }
+    },
+    {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 118,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": -852.001,
+        "y": -1509.0,
+        "z": -2.0
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "roll": 0.0
+      },
+      "hammerid": "177418",
+      "keyvalues": {
+        "origin": "-852.001 -1509 -2",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "1",
+        "fadescale": "-1",
+        "fademindist": "6000",
+        "fademaxdist": "9000",
+        "DefaultAnim": "Idle",
+        "angles": "0 0 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177418"
+      }
+    },
+    {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 119,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": -145.001,
+        "y": 2201.0,
+        "z": -4.0
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 345.0,
+        "roll": 0.0
+      },
+      "hammerid": "177454",
+      "keyvalues": {
+        "origin": "-145.001 2201 -4",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "0",
+        "fadescale": "-1",
+        "fademindist": "6000",
+        "fademaxdist": "9000",
+        "DefaultAnim": "Idle",
+        "angles": "0 345 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177454"
+      }
+    },
+    {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 120,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": 3924.0,
+        "y": -1544.0,
+        "z": -1.0
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 180.0,
+        "roll": 0.0
+      },
+      "hammerid": "177498",
+      "keyvalues": {
+        "origin": "3924 -1544 -1",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "1",
+        "fadescale": "-1",
+        "fademindist": "2500",
+        "fademaxdist": "3000",
+        "DefaultAnim": "Idle",
+        "angles": "0 180 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177498"
+      }
+    },
+    {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 121,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": -707.001,
+        "y": -2464.0,
+        "z": 0.264648
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 150.0,
+        "roll": 0.0
+      },
+      "hammerid": "177706",
+      "keyvalues": {
+        "origin": "-707.001 -2464 0.264648",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "0",
+        "fadescale": "-1",
+        "fademindist": "6000",
+        "fademaxdist": "9000",
+        "DefaultAnim": "Idle",
+        "angles": "0 150 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177706"
+      }
+    },
+    {
+      "kind": "hook",
+      "source": "entity_lump",
+      "bsp_index": 122,
+      "classname": "prop_dynamic",
+      "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+      "targetname": "",
+      "position": {
+        "x": -669.001,
+        "y": 3493.0,
+        "z": 0.264648
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 210.0,
+        "roll": 0.0
+      },
+      "hammerid": "177718",
+      "keyvalues": {
+        "origin": "-669.001 3493 0.264648",
+        "solid": "6",
+        "skin": "0",
+        "rendercolor": "255 255 255",
+        "renderamt": "255",
+        "model": "models/props_dbdmap/structures/dbd_meathook.mdl",
+        "MinAnimTime": "5",
+        "MaxAnimTime": "10",
+        "gmod_allowphysgun": "1",
+        "fadescale": "-1",
+        "fademindist": "6000",
+        "fademaxdist": "9000",
+        "DefaultAnim": "Idle",
+        "angles": "0 210 0",
+        "classname": "prop_dynamic",
+        "hammerid": "177718"
+      }
+    },
+    {
       "kind": "locker",
       "source": "entity_lump",
       "bsp_index": 123,
@@ -1199,6 +1607,25 @@
       "angles": {
         "pitch": 0.0,
         "yaw": 135.0,
+        "roll": 0.0
+      },
+      "static_prop_version": 6,
+      "record_size": 64
+    },
+    {
+      "kind": "hook",
+      "source": "static_prop_game_lump",
+      "bsp_index": 75,
+      "classname": "prop_static",
+      "model": "models/props_dbdmap/structures/dbd_basementhook.mdl",
+      "position": {
+        "x": -3590.22998046875,
+        "y": 3081.0400390625,
+        "z": -331.0
+      },
+      "angles": {
+        "pitch": 0.0,
+        "yaw": 0.0,
         "roll": 0.0
       },
       "static_prop_version": 6,
