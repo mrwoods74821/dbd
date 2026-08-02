@@ -181,10 +181,23 @@ if SERVER then -- [[ SERVER SECTION ]] --
                     end
                 end
             else
-                if self:CheckVault("VaultSlow") then
+                -- A stationary survivor can be held slightly farther from the
+                -- window by its collision hull than VaultSlow's root-motion
+                -- distance. Prefer the slow vault, then use the mid-vault reach
+                -- as a fallback so stopping at a valid window does not prevent
+                -- the vault from starting.
+                local vaultSequence = "VaultSlow"
+                local canVault = self:CheckVault(vaultSequence)
+
+                if not canVault then
+                    vaultSequence = "VaultMid"
+                    canVault = self:CheckVault(vaultSequence)
+                end
+
+                if canVault then
                     self:EffortLightSound()
                     self:RemoveAllGestures()
-                    self:Custom_PlaySequence("VaultSlow", 1, 2)
+                    self:Custom_PlaySequence(vaultSequence, 1, 2)
                 end
             end
         end
