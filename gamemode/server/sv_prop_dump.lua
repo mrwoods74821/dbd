@@ -2,7 +2,7 @@ DBD = DBD or {}
 
 local PREFIX = "[DBD Prop Dump]"
 local DATA_DIRECTORY = "dbd/map_props"
-local KEYWORDS = {"generator", "locker", "crate"}
+local KEYWORDS = {"generator", "locker", "closet", "crate", "chest"}
 
 local function FormatVector(value)
     value = isvector(value) and value or Vector(0, 0, 0)
